@@ -26,7 +26,7 @@ export default {
 
     if (site) {
       if (WELL_KNOWN.has(p)) return asset(env, request, `/_hosts/${site}${p}`, "application/json");
-      if (/^\/vneid\/(sso|ekyc)\//.test(p)) return asset(env, request, "/_hosts/vneid.html", "text/html; charset=utf-8");
+      if (/^\/vneid\/(sso|share-info|face-matching|biomatric-share-info|verify|create-account|sso-org|share-info-org|ekyc)\//.test(p)) return asset(env, request, "/_hosts/vneid.html", "text/html; charset=utf-8");
       return new Response("Not found", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
     }
 
