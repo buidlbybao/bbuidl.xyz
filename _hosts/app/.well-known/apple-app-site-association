@@ -1,1 +1,1 @@
-{"applinks":{"apps":[],"details":[{"appIDs":["L8L63BUGS7.com.acbs.trade"],"paths":["/vneid/sso/*","/vneid/ekyc/*"],"components":[{"/":"/vneid/sso/*"},{"/":"/vneid/ekyc/*"}]}]},"webcredentials":{"apps":["L8L63BUGS7.com.acbs.trade"]}}
+{"applinks":{"details":[{"appIDs":["L8L63BUGS7.com.acbs.trade"],"components":[{"/":"/vneid/sso/*","comment":"VNeID SSO callback - PROD"},{"/":"/vneid/ekyc/*","comment":"VNeID eKYC callback - PROD"}]}]}}

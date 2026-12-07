@@ -1,6 +1,6 @@
 // Host-based routing. bbuidl.xyz serves the static site unchanged;
 // app.bbuidl.xyz / app-uat.bbuidl.xyz serve ACBS universal-link files + VNeID fallback.
-const APP_HOSTS = { "app.bbuidl.xyz": "app", "app-uat.bbuidl.xyz": "app-uat" };
+const APP_HOSTS = { "app.bbuidl.xyz": "app", "app-uat.bbuidl.xyz": "app-uat", "app-pilot.bbuidl.xyz": "app-pilot" };
 const WELL_KNOWN = new Set(["/.well-known/apple-app-site-association", "/.well-known/assetlinks.json"]);
 
 async function asset(env, request, path, contentType) {
