@@ -1,0 +1,15 @@
+{
+  "name": "bbuidl-xyz",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "routes": [
+    { "pattern": "bbuidl.xyz", "custom_domain": true },
+    { "pattern": "app.bbuidl.xyz", "custom_domain": true },
+    { "pattern": "app-uat.bbuidl.xyz", "custom_domain": true }
+  ]
+}
