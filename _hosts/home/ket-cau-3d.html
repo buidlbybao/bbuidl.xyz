@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kết cấu 3D – thép theo bản vẽ Kiến Quang</title>
+<style>
+body{margin:0;font-family:-apple-system,Helvetica,Arial,sans-serif;background:#eef0f3;overflow:hidden}
+.panel{position:absolute;z-index:5;background:#fff;border-radius:10px;padding:12px 14px;box-shadow:0 2px 10px #0002;font-size:13.5px;max-height:94vh;overflow:auto}
+#ui{top:10px;left:10px;width:340px}
+#ui h1{font-size:16px;margin:0 0 4px}
+#ui h3{font-size:13.5px;margin:10px 0 4px}
+#ui label{display:flex;align-items:center;gap:6px;margin:2px 0;cursor:pointer}
+.sw{display:inline-block;min-width:22px;height:7px;border-radius:3px}
+button{margin:3px 3px 0 0;padding:5px 8px;border:1px solid #ccd;border-radius:7px;background:#f6f7f9;cursor:pointer;font-size:12.5px}
+button:hover{background:#e7ecf5} button.on{background:#1d2b4f;color:#fff;border-color:#1d2b4f}
+select{width:100%;padding:5px;font-size:13px;border-radius:7px;border:1px solid #ccd}
+#info{right:10px;top:10px;width:400px;display:none}
+#info h2{font-size:16px;margin:0 0 6px}
+#info table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0}
+#info td,#info th{border:1px solid #d5d9e0;padding:3px 5px;text-align:center}
+#info th{background:#f1f3f6}
+#info .ck{text-align:left}
+#info .warn{background:#fff4e5;border-left:3px solid #e08a00;padding:5px 8px;margin:6px 0;font-size:12.5px}
+#info .x{float:right;cursor:pointer;font-size:18px;line-height:14px}
+.small{font-size:12px;color:#555}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:0 6px}
+.mk{display:inline-block;min-width:15px;height:15px;border:1.5px solid currentColor;border-radius:50%;text-align:center;line-height:14px;font-size:10px;font-weight:700;padding:0 2px;box-sizing:border-box;margin-right:3px}
+.lbl{position:absolute;font-size:12.5px;font-weight:700;color:#1d2b4f;background:#ffffffd9;padding:1px 5px;border-radius:4px;pointer-events:none;transform:translate(-50%,-50%);white-space:nowrap}
+.lbl.ax{color:#fff;background:#1d2b4f;border-radius:50%;width:20px;height:20px;text-align:center;line-height:20px;padding:0}
+.lbl.tag{font-weight:600;font-size:12px;border:1.5px solid currentColor;background:#fffffff0}
+</style></head><body>
+<div id="ui" class="panel">
+<h1><a href="/" style="color:inherit;text-decoration:none">← Home</a> · Kết cấu 3D</h1>
+<div class="small">Kéo chuột để xoay · Cuộn để phóng to · Chuột phải để di chuyển · <b>Bấm vào cây thép</b> để xem số liệu · Đến gần một cấu kiện sẽ hiện ký hiệu thép ①②③.</div>
+
+<h3>Chọn cấu kiện để nghiệm thu</h3>
+<select id="pick"><option value="">— Toàn công trình —</option></select>
+<label style="margin-top:5px"><input type="checkbox" id="iso" checked> Chỉ hiện cấu kiện đang chọn</label>
+
+<h3>Tầng / đợt thi công</h3>
+<div id="floors"></div>
+<div><button data-upto="F0">Chỉ móng</button><button data-upto="S2">Đến sàn T2</button><button data-upto="S3">Đến sàn T3</button><button data-upto="ST">Đến sàn tum</button><button data-upto="SM">Toàn bộ</button></div>
+
+<h3>Lớp thép</h3>
+<div id="layers"></div>
+
+<h3>Công cụ</h3>
+<button id="explode">Tách 2 lớp lưới đài</button>
+<button id="reset">Nhìn toàn bộ</button>
+<button id="ortho">Nhìn từ trên xuống</button>
+<button id="sum">Tổng hợp thép</button>
+<hr>
+<div class="small">Số liệu lấy từ bộ bản vẽ kết cấu Kiến Quang REV-00 (TMC, KCM, KCC, KCB, KCS, KCL). Màu cam trong bảng thông tin đánh dấu chỗ <b>bản vẽ không ghi rõ hoặc tự mâu thuẫn</b>, mô hình vẽ gần đúng ở chỗ đó, cần hỏi Kiến Quang. Vị trí nối GM-2 là đề xuất, chưa có trên bản vẽ.</div>
+</div>
+<div id="info" class="panel"></div>
+<div id="labels"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const SCHED={"D-1": [["1", 16, "straight 12870", 13350, 2, 4, 84.28, 2], ["2", 16, "275 + 12870 + 275", 13900, 2, 4, 87.76, 2], ["3", 16, "hook 275 + 2325", 2600, 1, 2, 8.21, 2], ["4", 16, "straight 1550", 1550, 1, 2, 4.89, 2], ["5", 16, "hook 275 + 825", 1100, 1, 2, 3.47, 2], ["6", 6, "rect 150x300, hook 60", 1020, 81, 162, 36.68, 2]], "D-2": [["1", 16, "straight 7070", 7070, 2, 4, 44.64, 2], ["2", 16, "straight 3400", 3400, 1, 2, 10.73, 2], ["3", 16, "straight 2900", 2900, 2, 4, 18.31, 2], ["4", 16, "275 + 7070 + 275", 7620, 2, 4, 48.11, 2], ["5", 16, "275 + 3400 + 275", 3950, 1, 2, 12.47, 2], ["6", 16, "275 + 2900 + 275", 3450, 2, 4, 21.78, 2], ["7", 16, "hook 275 + 2325", 2600, 1, 2, 8.21, 2], ["8", 16, "straight 1550", 1550, 1, 2, 4.89, 2], ["9", 16, "hook 275 + 825", 1100, 1, 2, 3.47, 2], ["10", 6, "rect 150x300, hook 60", 1020, 62, 124, 28.07, 2], ["11", 6, "60 hook + 300 + 60 hook", 420, 19, 38, 3.54, 2]], "D-3": [["1", 16, "straight 12870", 13350, 2, 2, 42.14, 1], ["2", 16, "straight 1720", 1720, 1, 1, 2.71, 1], ["3", 16, "275 + 12870 + 275", 13900, 2, 2, 43.88, 1], ["4", 16, "hook 275 + 2275", 2550, 1, 1, 4.02, 1], ["5", 16, "straight 1550", 1550, 1, 1, 2.45, 1], ["6", 16, "hook 275 + 825", 1100, 1, 1, 1.74, 1], ["7", 6, "rect 150x300, hook 60", 1020, 82, 82, 18.56, 1]], "D-4": [["1", 16, "straight 7070", 7070, 2, 2, 22.32, 1], ["2", 16, "straight 3200", 3200, 1, 1, 5.05, 1], ["3", 16, "straight 2900", 2900, 2, 2, 9.15, 1], ["4", 16, "straight 1720", 1720, 1, 1, 2.71, 1], ["5", 16, "275 + 7070 + 275", 7620, 2, 2, 24.05, 1], ["6", 16, "275 + 3200 + 275", 3750, 1, 1, 5.92, 1], ["7", 16, "275 + 2900 + 275", 3450, 2, 2, 10.89, 1], ["8", 16, "hook 275 + 2275", 2550, 1, 1, 4.02, 1], ["9", 16, "straight 1550", 1550, 1, 1, 2.45, 1], ["10", 16, "hook 275 + 825", 1100, 1, 1, 1.74, 1], ["11", 6, "rect 150x300, hook 60", 1020, 63, 63, 14.26, 1], ["12", 6, "60 hook + 300 + 60 hook", 420, 19, 19, 1.77, 1]], "D-5": [["1", 16, "straight 4820", 4820, 2, 4, 30.43, 2], ["2", 16, "300 + 4820 + 300", 5420, 2, 4, 34.22, 2], ["3", 6, "rect 150x300, hook 60", 1020, 32, 64, 14.49, 2]], "N-1": [["1", 16, "straight 3970", 3970, 2, 36, 225.58, 18], ["2", 16, "straight 2620", 2620, 1, 18, 74.43, 18], ["3", 16, "275 + 3970 + 275", 4520, 2, 36, 256.83, 18], ["4", 16, "hook 275 + 1125", 1400, 2, 36, 79.55, 18], ["5", 6, "rect 150x300, hook 60", 1020, 27, 486, 110.03, 18]], "T-1": [["1", 16, "straight 5820", 5820, 2, 4, 36.74, 2], ["2", 16, "300 + 5820 + 300", 6420, 2, 4, 40.53, 2], ["3", 6, "rect 150x300, hook 60", 1020, 39, 78, 17.66, 2]], "T-2": [["1", 16, "straight 3200", 3200, 2, 6, 30.3, 3], ["2", 16, "300 + 3200 + 300", 3800, 2, 6, 35.99, 3], ["3", 6, "rect 150x300, hook 60", 1020, 22, 66, 14.94, 3]], "T-3": [["1", 16, "straight 1700", 1700, 2, 4, 10.73, 2], ["2", 16, "250 + 1700 + 250", 2200, 2, 4, 13.89, 2], ["3", 6, "rect 170x250, hook 60", 960, 12, 24, 5.11, 2]], "P-1": [["1", 16, "straight 3970", 3970, 1, 3, 18.8, 3], ["2", 16, "300 + 3970 + 300", 4570, 1, 3, 21.64, 3], ["3", 6, "60 hook + 300 + 60 hook", 420, 27, 81, 7.55, 3]], "P-2": [["1", 16, "straight 950", 950, 1, 2, 3.0, 2], ["2", 16, "300 + 950 + 300", 1550, 1, 2, 4.89, 2], ["3", 6, "60 hook + 300 + 60 hook", 420, 7, 14, 1.31, 2]], "P-3": [["1", 16, "straight 2900", 2900, 2, 2, 9.15, 1], ["2", 16, "300 + 2900 + 300", 3500, 2, 2, 11.05, 1], ["3", 6, "rect 150x300, hook 60", 1020, 20, 20, 4.53, 1]], "P-4": [["1", 16, "straight 2770", 2770, 2, 2, 8.74, 1], ["2", 16, "300 + 2770 + 300", 3370, 2, 2, 10.64, 1], ["3", 6, "rect 150x300, hook 60", 1020, 19, 19, 4.3, 1]], "C-1 (Tầng 1)": [["1", 16, "straight 4280", 4280, 6, 12, 81.06, 2], ["S1", 6, "closed tie 250 x 150, 2 hooks 60 (drawn '150 [250] 60')", 920, 25, 50, 10.21, 2]], "C-1 (Tầng 2)": [["1", 16, "straight 3880", 3880, 4, 8, 48.99, 2], ["1a", 16, "L: 150 hook + 3370 straight", 3520, 2, 4, 22.22, 2], ["S1", 6, "closed tie 250 x 150, 2 hooks 60 (drawn '150 [250] 60')", 920, 21, 42, 8.58, 2]], "C-1 (Tầng 3)": [["1", 16, "L: 150 hook + 3375 straight", 3525, 4, 8, 44.51, 2], ["S1", 6, "closed tie 150 x 150, 2 hooks 60 (drawn '150 [150] 60')", 720, 21, 42, 6.71, 2]], "C-2 (Tầng 1)": [["1", 16, "straight 4280", 4280, 6, 12, 81.06, 2], ["S1", 6, "closed tie 250 x 150, 2 hooks 60 (drawn '150 [250] 60')", 920, 25, 50, 10.21, 2]], "C-2 (Tầng 2)": [["1", 16, "straight 3880", 3880, 4, 8, 48.99, 2], ["1a", 16, "L: 150 hook + 3370 straight", 3520, 2, 4, 22.22, 2], ["S1", 6, "closed tie 250 x 150, 2 hooks 60 (drawn '150 [250] 60')", 920, 21, 42, 8.58, 2]], "C-2 (Tầng 3)": [["1", 16, "L: 150 hook + 3375 straight", 3525, 4, 8, 44.51, 2], ["S1", 6, "closed tie 150 x 150, 2 hooks 60 (drawn '150 [150] 60')", 720, 21, 42, 6.71, 2]], "C-4 (Tầng 1)": [["1", 16, "straight 4280", 4280, 4, 8, 54.04, 2], ["S1", 6, "closed tie 150 x 150, 2 hooks 60 (drawn '150 [150] 60')", 720, 25, 50, 7.99, 2]], "C-4 (Tầng 2)": [["1", 16, "straight 3880", 3880, 4, 8, 48.99, 2], ["S1", 6, "closed tie 150 x 150, 2 hooks 60 (drawn '150 [150] 60')", 720, 21, 42, 6.71, 2]], "C-4 (Tầng 3)": [["1", 16, "L: 150 hook + 3375 straight", 3525, 4, 8, 44.51, 2], ["S1", 6, "closed tie 150 x 150, 2 hooks 60 (drawn '150 [150] 60')", 720, 21, 42, 6.71, 2]], "C-3 (Tầng 1)": [["1", 16, "straight 4280", 4280, 6, 24, 162.13, 4], ["S1", 6, "closed tie 250 x 150, 2 hooks 60 (drawn '150 [250] 60')", 920, 25, 100, 20.42, 4]], "C-3 (Tầng 2)": [["1", 16, "straight 3880", 3880, 4, 16, 97.98, 4], ["1a", 16, "L: 150 hook + 3370 straight", 3520, 2, 8, 44.45, 4], ["S1", 6, "closed tie 250 x 150, 2 hooks 60 (drawn '150 [250] 60')", 920, 21, 84, 17.15, 4]], "C-3 (Tầng 3)": [["1", 16, "straight 3880", 3880, 4, 16, 97.98, 4], ["S1", 6, "closed tie 150 x 150, 2 hooks 60 (drawn '150 [150] 60')", 720, 21, 84, 13.42, 4]], "C-3 (Tầng 4)": [["1", 16, "L: 150 hook + 3375 straight", 3525, 4, 16, 89.02, 4], ["S1", 6, "closed tie 150 x 150, 2 hooks 60 (drawn '150 [150] 60')", 720, 21, 84, 13.42, 4]], "C-5 (Tầng 4)": [["1", 16, "L: 150 hook + 3375 straight", 3525, 4, 8, 44.51, 2], ["S1", 6, "closed tie 150 x 150, 2 hooks 60 (drawn '150 [150] 60')", 720, 21, 42, 6.71, 2]], "SÀN TẦNG 2": [["1", 10, "thẳng 12890", 13190, 5, 5, 40.66, 1], ["2", 10, "thẳng 7090", 7090, 15, 15, 65.57, 1], ["3", 10, "thẳng 2920", 2920, 15, 15, 27.0, 1], ["4", 10, "thẳng 3990", 3990, 48, 48, 118.08, 1], ["5", 10, "thẳng 1240", 1240, 15, 15, 11.47, 1], ["6", 10, "100 + 12890 + 100", 13390, 5, 5, 41.28, 1], ["7", 10, "100 + 7090 + 100", 7290, 15, 15, 67.42, 1], ["8", 10, "100 + 2920 + 100", 3120, 15, 15, 28.85, 1], ["9", 10, "100 + 3990 + 100", 4190, 48, 48, 124.0, 1], ["10", 10, "100 + 1240 + 100", 1440, 15, 15, 13.32, 1]], "SÀN TẦNG 3": [["1", 10, "thẳng 12890", 13190, 5, 5, 40.66, 1], ["2", 10, "thẳng 7090", 7090, 15, 15, 65.57, 1], ["3", 10, "thẳng 2920", 2920, 15, 15, 27.0, 1], ["4", 10, "thẳng 3990", 3990, 48, 48, 118.08, 1], ["5", 10, "thẳng 1240", 1240, 15, 15, 11.47, 1], ["6", 10, "100 + 12890 + 100", 13390, 5, 5, 41.28, 1], ["7", 10, "100 + 7090 + 100", 7290, 15, 15, 67.42, 1], ["8", 10, "100 + 2920 + 100", 3120, 15, 15, 28.85, 1], ["9", 10, "100 + 3990 + 100", 4190, 48, 48, 124.0, 1], ["10", 10, "100 + 1240 + 100", 1440, 15, 15, 13.32, 1]], "SÀN TẦNG TUM": [["1", 10, "thẳng 12890", 13190, 5, 5, 40.66, 1], ["2", 10, "thẳng 7090", 7090, 15, 15, 65.57, 1], ["3", 10, "thẳng 2920", 2920, 15, 15, 27.0, 1], ["4", 10, "thẳng 3990", 3990, 48, 48, 118.08, 1], ["5", 10, "thẳng 1240", 1240, 15, 15, 11.47, 1], ["6", 10, "100 + 12890 + 100", 13390, 5, 5, 41.28, 1], ["7", 10, "100 + 7090 + 100", 7290, 15, 15, 67.42, 1], ["8", 10, "100 + 2920 + 100", 3120, 15, 15, 28.85, 1], ["9", 10, "100 + 3990 + 100", 4190, 48, 48, 124.0, 1], ["10", 10, "100 + 1240 + 100", 1440, 15, 15, 13.32, 1]], "SÀN MÁI": [["1", 10, "thẳng 4840", 4840, 11, 11, 32.82, 1], ["2", 10, "thẳng 2940", 2940, 10, 10, 18.13, 1], ["3", 10, "thẳng 1270", 1270, 10, 10, 7.83, 1], ["4", 10, "thẳng 3990", 3990, 19, 19, 46.74, 1], ["5", 10, "thẳng 1440", 1440, 6, 6, 5.33, 1], ["6", 10, "thẳng 1170", 1170, 6, 6, 4.33, 1], ["7", 10, "100 + 4840 + 100", 5040, 11, 11, 34.18, 1], ["8", 10, "100 + 2940 + 100", 3140, 10, 10, 19.36, 1], ["9", 10, "100 + 1270 + 100", 1470, 10, 10, 9.06, 1], ["10", 10, "100 + 3990 + 100", 4190, 19, 19, 49.08, 1], ["11", 10, "100 + 1440 + 100", 1640, 6, 6, 6.07, 1], ["12", 10, "100 + 1170 + 100", 1370, 6, 6, 5.07, 1]], "DT-1": [["1", 16, "250 + 1050 + 250", 1550, 2, 2, 4.89, 1], ["2", 16, "250 + 1050 + 250", 1550, 2, 2, 4.89, 1], ["3", 6, "170 + 250 + 60", 960, 7, 7, 1.49, 1]], "LT-600E": [["1", 10, "straight 950", 950, 2, 6, 3.51, 3], ["2", 6, "tie 60/90/60", 210, 8, 24, 1.12, 3]], "LT-700E": [["1", 10, "straight 1050", 1050, 2, 6, 3.88, 3], ["2", 6, "tie 60/90/60", 210, 8, 24, 1.12, 3]], "LT-900F": [["1", 10, "straight 1250", 1250, 2, 4, 3.08, 2], ["2", 6, "tie 60/150/60", 270, 10, 20, 1.2, 2]], "LT-900E": [["1", 10, "straight 1250", 1250, 2, 8, 6.17, 4], ["2", 6, "tie 60/90/60", 210, 10, 40, 1.86, 4]], "LT-1660E": [["1", 12, "straight 2010", 2010, 2, 4, 7.14, 2], ["2", 6, "tie 60/90/60", 210, 15, 30, 1.4, 2]], "LT-1720E": [["1", 12, "straight 2070", 2070, 2, 2, 3.68, 1], ["2", 6, "tie 60/90/60", 210, 15, 15, 0.7, 1]], "LT-2600F": [["1", 14, "straight 2950", 2950, 4, 4, 14.26, 1], ["2", 6, "closed stirrup 150x160, hook 60", 740, 21, 21, 3.45, 1]], "LT-2800E": [["1", 14, "straight 3150", 3150, 2, 2, 7.61, 1], ["2", 6, "tie 60/90/60", 210, 22, 22, 1.03, 1]], "LT-2820F": [["1", 14, "straight 3170", 3170, 4, 4, 15.32, 1], ["2", 6, "closed stirrup 150x160, hook 60", 740, 22, 22, 3.61, 1]]};
+// Đơn vị mm. p=[x dọc nhà từ trục 1, y từ trục A sang B, z cao độ (±0.000)]
+const S=0.001;
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0xeef0f3);
+const camera=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,0.01,300);
+const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setSize(innerWidth,innerHeight); renderer.setPixelRatio(Math.min(2,devicePixelRatio));
+document.body.appendChild(renderer.domElement);
+const controls=new THREE.OrbitControls(camera,renderer.domElement); controls.enableDamping=true;
+scene.add(new THREE.HemisphereLight(0xffffff,0x667788,0.9));
+const dl=new THREE.DirectionalLight(0xffffff,0.7); dl.position.set(5,10,-6); scene.add(dl);
+
+// ---------- Lớp
+const LAYERS=[
+ ['bot','Ø14 lưới đáy đài ①②',0x1f6feb],['top','Ø12 lưới trên đài ③④',0x1a9e3a],['ring','Ø12 vòng hông đài ⑤',0xe08a00],
+ ['gm18','Ø18 thép dọc GM-3',0xc2185b],['gm16','Ø16 thép dọc GM-1, 2, 4, 5',0xe5484d],['stir8','Ø8 đai giằng GM-1, 2, 3',0x5f6b7a],['stir6','Ø6 đai giằng GM-4, 5',0xa7adb5],
+ ['lap','Đoạn nối GM-2 (đề xuất)',0xffd400],['slab0','Ø10 sàn trệt a250 (KCM-04)',0x00a3a3],
+ ['col','Ø16 thép dọc cột (và sắt chờ)',0x7b3fe4],['colstir','Ø6 đai cột',0xc3a6f5],
+ ['beam','Ø16 thép dọc dầm',0xd9480f],['beamstir','Ø6 đai dầm',0x868e96],
+ ['slabB','Ø10 sàn lớp dưới a200',0x3bc9db],['slabT','Ø10 sàn lớp trên a200',0x0b7285],
+ ['lintel','Thép lanh tô (Ø10, Ø12, Ø14)',0x8f5b2e],['lintelstir','Ø6 đai lanh tô',0xc9a27e],
+ ['stair','Thép thang bộ (minh họa)',0x495057],
+ ['concrete','Bê tông (trong suốt)',0xc9ccd2],['pile','Đầu cọc',0x9a9a9a],['tags','Ký hiệu thép ①②③…',0xffffff],
+];
+const LC={}; LAYERS.forEach(l=>LC[l[0]]=l[2]);
+const groups={}; LAYERS.map(l=>l[0]).concat(['axis']).forEach(k=>{groups[k]=new THREE.Group();scene.add(groups[k]);});
+const FLOORS=[['F0','Móng (đài, giằng, sàn trệt)'],['C1','Cột tầng 1 + lanh tô + thang (−0,050 → +3,750)'],['S2','Dầm + sàn tầng 2 (+3,750)'],
+ ['C2','Cột tầng 2 + lanh tô + thang (+3,750 → +7,150)'],['S3','Dầm + sàn tầng 3 (+7,150)'],['C3','Cột tầng 3 + lanh tô + thang (+7,150 → +10,550)'],
+ ['ST','Dầm + sàn tum (+10,550)'],['CT','Cột tum + lanh tô (+10,550 → +13,950)'],['SM','Dầm + sàn mái (+13,950)']];
+const floorOn={}; FLOORS.forEach(f=>floorOn[f[0]]=true);
+
+const mats={};
+function mat(c,op){const k=c+'_'+(op||1); if(!mats[k]) mats[k]=new THREE.MeshStandardMaterial({color:c,roughness:.55,metalness:.25,transparent:!!op,opacity:op||1,depthWrite:!op}); return mats[k];}
+function V(p){return new THREE.Vector3(p[0]*S,p[2]*S,p[1]*S);}
+const HEX=c=>'#'+c.toString(16).padStart(6,'0');
+
+// ---------- Thanh thép (vẽ gộp để chạy nhanh)
+const BARS=[], elemObjs=[], ELEM={}, labels=[];
+function bar(points,dia,color,group,info,elem,closed,meta){
+  const pts=points.map(V); if(closed) pts.push(pts[0].clone());
+  const b={pts,r:dia/2*S,color:color==null?LC[group]:color,group,info,elem,meta:meta||null,inst:[]};
+  BARS.push(b); return b;
+}
+function box(x0,x1,y0,y1,z0,z1,color,op,group,elem){
+  const geo=new THREE.BoxGeometry((x1-x0)*S,(z1-z0)*S,(y1-y0)*S);
+  const m=new THREE.Mesh(geo,mat(color,op)); m.position.set((x0+x1)/2*S,(z0+z1)/2*S,(y0+y1)/2*S); m.renderOrder=-1;
+  const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:0x8899aa})); e.position.copy(m.position);
+  const g=new THREE.Group(); g.add(m); g.add(e); groups[group||'concrete'].add(g); g.userData.elem=elem; elemObjs.push(g); return g;
+}
+function slabIncl(p0,p1,w,t,elem){ // bản nghiêng: p0,p1 là tâm mặt dưới đầu/cuối (mm), rộng w theo x
+  const a=V(p0),b=V(p1),d=b.clone().sub(a),L=d.length();
+  const geo=new THREE.BoxGeometry(w*S,t*S,L); const m=new THREE.Mesh(geo,mat(0xc9ccd2,0.2));
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),d.clone().normalize());
+  const n=new THREE.Vector3(0,1,0).applyQuaternion(m.quaternion);
+  m.position.copy(a).add(b).multiplyScalar(.5).add(n.multiplyScalar(t*S/2));
+  const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:0x8899aa})); e.position.copy(m.position); e.quaternion.copy(m.quaternion);
+  const g=new THREE.Group(); g.add(m); g.add(e); groups.concrete.add(g); g.userData.elem=elem; elemObjs.push(g);
+}
+function label(html,p,cls,elem,color,maxD){
+  const d=document.createElement('div'); d.className='lbl '+(cls||''); d.innerHTML=html; if(color) d.style.color=color;
+  document.getElementById('labels').appendChild(d); labels.push({d,v:V(p),elem,tag:cls==='tag',maxD:maxD||1e9});
+}
+const MK=n=>`<span class="mk">${n}</span>`;
+let TAGD=6;
+const TAGDE={gm1:16,gm2:16,slab:18};
+function tag(n,text,p,color,elem,maxD){label((n!==0&&n!==''&&n!=null?MK(n):'')+text,p,'tag',elem,typeof color==='number'?HEX(color):color,maxD||TAGDE[elem]||TAGD);}
+function name(text,p,elem){label(text,p,'',elem,null,12);}
+function addElem(id,title,bounds,html,floor){ELEM[id]={title,bounds,html,floor};}
+const ELEM_FLOOR=e=>{const el=ELEM[e]||PENDING[e];return el?el.floor:'F0';};
+const PENDING={}; function pre(id,floor){PENDING[id]={floor};}
+function spread(a,b,n){const r=[];for(let i=0;i<n;i++)r.push(n===1?(a+b)/2:a+(b-a)*i/(n-1));return r;}
+function warn(t){return `<div class="warn">⚠ ${t}</div>`;}
+function VN(s){return String(s).replace(/\(drawn[^)]*\)/,'').replace(/closed (tie|stirrup)/,'đai kín').replace(/^rect/,'đai').replace(/^tie/,'đai 1 nhánh').replace(/60 hook \+ (\d+) \+ 60 hook/,'đai 1 nhánh 60 + $1 + 60').replace(/2 hooks 60/,'móc 60').replace(/hook (\d+)/g,'móc $1').replace(/(\d+) hook/g,'móc $1').replace(/straight/g,'thẳng').replace(/^L: /,'').replace(/ x /g,'×').replace(/(\d)x(\d)/g,'$1×$2').trim();}
+function sched(key,note){
+  const rows=SCHED[key]; if(!rows) return '';
+  return `<div class="small" style="margin-top:6px"><b>Bảng thống kê: ${key}</b> (SL = ${rows[0][7]})${note?' · '+note:''}</div><table><tr><th>KH</th><th>Ø</th><th>Hình dạng</th><th>Cắt</th><th>1 CK</th><th>T.Bộ</th><th>kg</th></tr>`+
+   rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td style="font-size:11.5px">${VN(r[2])}</td><td>${r[3]}</td><td><b>${r[4]}</b></td><td>${r[5]}</td><td>${r[6]}</td></tr>`).join('')+'</table>';
+}
+
+// ===== Trục
+const AX={1:0,2:2400,3:5400,4:8020,5:11070,6:13920};
+const yA=0,yB=4020,xEndA=14920,xEndB=15090;
+const TOP=-400,CAPBOT=-1100,GMBOT=-1000,GM45BOT=-850;
+for(const k in AX) label(k,[AX[k],-1000,TOP],'ax');
+label('7',[xEndA,-1000,TOP],'ax'); label('A',[-1000,yA,TOP],'ax'); label('B',[-1000,yB,TOP],'ax');
+const axm=new THREE.LineDashedMaterial({color:0x5566aa,dashSize:.15,gapSize:.08});
+function axline(a,b){const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(a),V(b)]),axm);l.computeLineDistances();groups.axis.add(l);}
+for(const k in AX) axline([AX[k],-800,TOP],[AX[k],yB+800,TOP]);
+axline([xEndA,-800,TOP],[xEndA,yA+300,TOP]); axline([-800,yA,TOP],[xEndB+600,yA,TOP]); axline([-800,yB,TOP],[xEndB+600,yB,TOP]);
+// cao độ
+[[-50,'−0,050'],[3750,'+3,750'],[7150,'+7,150'],[10550,'+10,550'],[13950,'+13,950']].forEach(([z,t])=>label(t,[-900,yB+600,z],'',null,null,1e9));
+
+const addElemF=(id,t,b,h)=>addElem(id,t,[b[0],b[1],b[2],b[3],-1100,-400],h,'F0');
+const LV={1:-50,2:3750,3:7150,4:10550,5:13950}, CR=16;
+function towardC(x,y,cx,cy,d){const dx=Math.sign(cx-x)*d, dy=Math.sign(cy-y)*d; return [x+dx,y+dy];}
+// ===== Dữ liệu thép (KCM-08 + KCM-06)
+// X = cây chạy theo trục A/B (rải theo chiều vào nhà); Y = cây chạy ngang nhà
+const CAPT={
+ 'M-1':{Lx:1500,Ly:750, rows:[
+   {st:1,d:14,dir:'X',lay:'bot',n:6, a:150,len:1730,sh:'150 | 1430 | 150',kg:50.17},
+   {st:2,d:14,dir:'Y',lay:'bot',n:8, a:200,len:980, sh:'150 | 680 | 150', kg:37.90},
+   {st:3,d:12,dir:'X',lay:'top',n:6, a:150,len:2530,sh:'550 | 1430 | 550',kg:53.91},
+   {st:4,d:12,dir:'Y',lay:'top',n:8, a:200,len:1780,sh:'550 | 680 | 550', kg:50.57},
+   {st:5,d:12,dir:'R',n:1,len:4460,sh:'vòng 1430×680, nối 120',kg:15.84}], piles:2, sl:4, starter:'nhô 600 trên −0,050. Mặt cắt M-1 (KCM-06) ghi số khác các đài còn lại – hỏi KQ'},
+ 'M-2':{Lx:750,Ly:750, rows:[
+   {st:1,d:14,dir:'X',lay:'bot',n:6,a:150,len:980, sh:'150 | 680 | 150',kg:7.11},
+   {st:2,d:14,dir:'Y',lay:'bot',n:6,a:150,len:980, sh:'150 | 680 | 150',kg:7.11},
+   {st:3,d:12,dir:'X',lay:'top',n:6,a:150,len:1780,sh:'550 | 680 | 550',kg:9.48},
+   {st:4,d:12,dir:'Y',lay:'top',n:6,a:150,len:1780,sh:'550 | 680 | 550',kg:9.48},
+   {st:5,d:12,dir:'R',n:1,len:2960,sh:'vòng 680×680, nối 120',kg:2.63}], piles:1, sl:1, starter:'600 trên −0,050'},
+ 'M-3':{Lx:1500,Ly:1025, rows:[
+   {st:1,d:14,dir:'X',lay:'bot',n:6, a:200,len:1730,sh:'150 | 1430 | 150',kg:50.17},
+   {st:2,d:14,dir:'Y',lay:'bot',n:11,a:150,len:1255,sh:'150 | 955 | 150', kg:66.73},
+   {st:3,d:12,dir:'X',lay:'top',n:6, a:200,len:2530,sh:'550 | 1430 | 550',kg:53.91},
+   {st:4,d:12,dir:'Y',lay:'top',n:11,a:150,len:2055,sh:'550 | 955 | 550', kg:80.28},
+   {st:5,d:12,dir:'R',n:1,len:5010,sh:'vòng 1430×955, nối 120',kg:17.79}], piles:2, sl:4, starter:'600 trên −0,050'},
+ 'M-4':{Lx:750,Ly:1025, rows:[
+   {st:1,d:14,dir:'X',lay:'bot',n:7,a:150,len:980, sh:'150 | 680 | 150',kg:8.29},
+   {st:2,d:14,dir:'Y',lay:'bot',n:6,a:150,len:1255,sh:'150 | 955 | 150',kg:9.10},
+   {st:3,d:12,dir:'X',lay:'top',n:7,a:150,len:1780,sh:'550 | 680 | 550',kg:11.06},
+   {st:4,d:12,dir:'Y',lay:'top',n:6,a:150,len:2055,sh:'550 | 955 | 550',kg:10.95},
+   {st:5,d:12,dir:'R',n:1,len:3510,sh:'vòng 680×955, nối 120',kg:3.12}], piles:1, sl:1, starter:'600 trên −0,050'},
+};
+const CAPS=[['A2','M-1',2,600,900,'A','C1'],['A3','M-1',3,700,800,'A','C2'],['A4','M-1',4,800,700,'A','C3'],['A5','M-1',5,700,800,'A','C3'],['A6','M-2',6,475,275,'A','C4'],
+            ['B2','M-3',2,600,900,'B','C1'],['B3','M-3',3,700,800,'B','C2'],['B4','M-3',4,800,700,'B','C3'],['B5','M-3',5,700,800,'B','C3'],['B6','M-4',6,475,275,'B','C4']];
+const COLOR={14:0x1f6feb,12:0x1a9e3a,ring:0xe08a00,18:0xc2185b,16:0xe5484d,8:0x5f6b7a,6:0xa7adb5,col:0x7b3fe4,colstir:0xc3a6f5,10:0x00a3a3};
+const C=35;
+
+// ---------- ĐÀI
+CAPS.forEach(([name,type,ax,l,r,row,colName])=>{
+  const t=CAPT[type], x0=AX[ax]-l, x1=AX[ax]+r;
+  const y0=row==='A'?yA:yB-t.Ly, y1=row==='A'?yA+t.Ly:yB, eid='cap'+name;
+  box(x0,x1,y0,y1,CAPBOT,TOP,0xb8bcc4,0.16,'concrete',eid);
+  box(x0-100,x1+100,y0-100,y1+100,CAPBOT-100,CAPBOT,0xdddddd,0.35,'concrete',eid);
+  const outY=row==='A'?y0-250:y1+250;
+  label(`${name} · ${type}`,[(x0+x1)/2,outY,TOP+180],'',eid,null,14);
+  const zb=CAPBOT+100+20, zt=TOP-35-10, ix0=x0+C, ix1=x1-C, iy0=y0+C, iy1=y1-C;
+  t.rows.forEach(rw=>{
+    const col=rw.dir==='R'?COLOR.ring:COLOR[rw.d], g=rw.dir==='R'?'ring':rw.lay;
+    const base=`<b>${name} · đài ${type} · ký hiệu ${rw.st}</b><br>`;
+    if(rw.dir==='R'){
+      const zr=(CAPBOT+TOP)/2, rc=C-8;
+      bar([[x0+rc,y0+rc,zr],[x1-rc,y0+rc,zr],[x1-rc,y1-rc,zr],[x0+rc,y1-rc,zr],[x0+rc,y0+rc+120,zr]],12,col,g,
+        base+`Vòng hông <b>1Ø12</b> quanh 4 mặt bên<br>${rw.sh} · cắt ${rw.len}`,eid);
+      tag(5,`1Ø12 vòng hông, nối 120`,[x0-320,(y0+y1)/2,zr],HEX(col),eid);
+      return;
+    }
+    const isBot=rw.lay==='bot', z=isBot?(rw.dir==='X'?zb:zb+14):(rw.dir==='X'?zt:zt-12), hook=isBot?150:-550;
+    const what=`Lưới <b>${isBot?'đáy':'trên'}</b> ${rw.n}Ø${rw.d} a${rw.a}, chạy ${rw.dir==='X'?'dọc trục '+row:'ngang nhà'}<br>Hình dạng ${rw.sh} (bẻ ${isBot?'lên 150':'xuống 550'}) · cắt ${rw.len}`;
+    if(rw.dir==='X') spread(iy0,iy1,rw.n).forEach((y,i)=>bar([[ix0,y,z+hook],[ix0,y,z],[ix1,y,z],[ix1,y,z+hook]],rw.d,col,g,base+what+`<br>Cây ${i+1}/${rw.n}`,eid));
+    else spread(ix0,ix1,rw.n).forEach((x,i)=>bar([[x,iy0,z+hook],[x,iy0,z],[x,iy1,z],[x,iy1,z+hook]],rw.d,col,g,base+what+`<br>Cây ${i+1}/${rw.n}`,eid));
+    const txt=`${rw.n}Ø${rw.d} a${rw.a} · ${isBot?'đáy':'trên'} · ${rw.dir==='X'?'dọc trục':'ngang nhà'}`;
+    const p=rw.dir==='X'?[x1+320,(y0+y1)/2,isBot?z-40:z+140]:[(x0+x1)/2+(isBot?-350:350),outY,isBot?z-120:z+140];
+    tag(rw.st,txt,p,HEX(col),eid);
+  });
+  const pc=t.piles===2?[x0+t.Lx*0.25,x0+t.Lx*0.75]:[(x0+x1)/2];
+  pc.forEach(px=>{const py=(y0+y1)/2; box(px-125,px+125,py-125,py+125,CAPBOT-800,CAPBOT+100,0x9a9a9a,0.5,'pile',eid);});
+  const rowsHtml=t.rows.map(rw=>`<tr><td><span class="mk" style="color:${HEX(rw.dir==='R'?COLOR.ring:COLOR[rw.d])}">${rw.st}</span></td><td>Ø${rw.d}</td><td>${rw.dir==='R'?'vòng hông':(rw.lay==='bot'?'đáy':'trên')+(rw.dir==='X'?', dọc trục':', ngang nhà')}</td><td><b>${rw.n}</b></td><td>${rw.a?('a'+rw.a):'—'}</td><td>${rw.sh}</td><td>${rw.len}</td></tr>`).join('');
+  addElemF(eid,`Đài ${name} (${type})`,[x0,x1,y0,y1],
+   `<h2>Đài ${name} · ${type}</h2><div class="small">Kích thước ${t.Lx} × ${t.Ly} × cao 700 · mặt −0,400, đáy −1,100 · ${t.piles} cọc · từ trục ${ax} ra 2 mép: <b>${l} | ${r}</b> · cột ${colName}</div>
+   <table><tr><th>KH</th><th>Ø</th><th>Lớp</th><th>Số cây</th><th>K/c</th><th>Hình dạng</th><th>Cắt</th></tr>${rowsHtml}</table>
+   <b>Kiểm ngoài công trường</b><table>
+   <tr><td class="ck">☐ Lưới đáy Ø14: ${t.rows[0].n} cây dọc trục + ${t.rows[1].n} cây ngang nhà, đầu bẻ lên 150</td></tr>
+   <tr><td class="ck">☐ Lưới trên Ø12: ${t.rows[2].n} + ${t.rows[3].n} cây, đầu bẻ xuống 550</td></tr>
+   <tr><td class="ck">☐ Vòng hông 1Ø12, đoạn chồng ≥ 120</td></tr>
+   <tr><td class="ck">☐ Lưới đáy nằm <b>trên</b> đầu cọc (cọc ngàm 100), thép neo cọc ~400</td></tr>
+   <tr><td class="ck">☐ Lớp bảo vệ mép ≈ 35 · bê tông lót B7.5 dày 100</td></tr>
+   <tr><td class="ck">☐ Không đếm thép giằng (Ø16 / Ø18 trong khung đai) vào lưới đài</td></tr>
+   <tr><td class="ck">☐ Sắt chờ cột ${colName}: ${t.starter}</td></tr></table>`);
+});
+
+// ---------- GIẰNG
+const GMT={
+ 'GM-1':{d:16,st:8,w:300,h:600,hook:550,rows:[[1,'3Ø16','dưới, bẻ lên 150',15650,3,74.1],[2,'3Ø16','trên, bẻ xuống 550',16450,3,77.89],[3,'Ø8 a150','đai 250×550, móc 80',1760,99,68.75]],grp:'gm16',sg:'stir8',L:14920},
+ 'GM-2':{d:16,st:8,w:300,h:600,hook:550,rows:[[1,'3Ø16','dưới, bẻ lên 150',15840,3,75.0],[2,'3Ø16','trên, bẻ xuống 550',16640,3,78.79],[3,'Ø8 a150','đai 250×550, móc 80',1760,101,70.14]],grp:'gm16',sg:'stir8',L:15090},
+ 'GM-3':{d:18,st:8,w:300,h:600,hook:550,rows:[[1,'3Ø18','dưới, bẻ lên 150',4270,'3 / dầm (15)',127.9],[2,'3Ø18','trên, bẻ xuống 550',5070,'3 / dầm (15)',151.92],[3,'Ø8 a150','đai 250×550, móc 80',1760,'27 / dầm (135)',93.75]],grp:'gm18',sg:'stir8',L:4020},
+ 'GM-4':{d:16,st:6,w:250,h:450,hook:400,rows:[[1,'3Ø16','dưới, bẻ lên 150',4270,3,20.2],[2,'3Ø16','trên, bẻ xuống 400',4770,3,22.59],[3,'Ø6 a150','đai 200×400, móc 60',1320,27,7.91]],grp:'gm16',sg:'stir6',L:4020},
+ 'GM-5':{d:16,st:6,w:250,h:450,hook:400,rows:[[1,'3Ø16','dưới, bẻ lên 150',4275,3,20.2],[2,'3Ø16','trên, bẻ xuống 400',4775,3,22.61],[3,'Ø6 a150','đai 200×400, móc 60',1320,27,7.91]],grp:'gm16',sg:'stir6',L:4025},
+};
+function gmHtml(type,where,extra){
+  const t=GMT[type];
+  return `<h2>${type} · ${where}</h2><div class="small">Tiết diện ${t.w}×${t.h} · mặt −0,400, đáy ${t.h===600?'−1,000':'−0,850'} · bê tông lót 100, rộng hơn mỗi bên 100 (KCM-07)</div>
+  <table><tr><th>KH</th><th>Thép</th><th>Vị trí</th><th>Cắt</th><th>Số cây</th></tr>${t.rows.map(r=>`<tr><td><span class="mk" style="color:${HEX(r[0]===3?COLOR[t.st]:COLOR[t.d])}">${r[0]}</span></td><td><b>${r[1]}</b></td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('')}</table>
+  <b>Kiểm ngoài công trường</b><table>
+  <tr><td class="ck">☐ Trên 3 cây, dưới 3 cây, đúng <b>Ø${t.d}</b>${t.d===18?' (to hơn Ø16 của GM-1/GM-2)':''}</td></tr>
+  <tr><td class="ck">☐ Đai Ø${t.st} a150 · 1,5 m có 11 đai</td></tr>
+  <tr><td class="ck">☐ Hai đầu: trên bẻ xuống ${t.hook}, dưới bẻ lên 150</td></tr>
+  <tr><td class="ck">☐ Cốp pha lòng ${t.w}×${t.h}</td></tr>${extra||''}</table>`;
+}
+function stirrup(pts,dia,color,group,info,elem){bar(pts,dia,color,group,info,elem,true);}
+function beamX(id,type,y0,y1,xs,xe,where,extra){
+  const t=GMT[type], zb=GMBOT, cy=[y0+40,(y0+y1)/2,y1-40], zt=TOP-40, zbb=zb+40;
+  box(xs,xe,y0,y1,zb,TOP,0xc9ccd2,0.12,'concrete',id); box(xs,xe,y0-100,y1+100,zb-100,zb,0xdddddd,0.3,'concrete',id);
+  cy.forEach((y,i)=>{
+    bar([[xs+25,y,zbb+150],[xs+25,y,zbb],[xe-25,y,zbb],[xe-25,y,zbb+150]],t.d,COLOR[t.d],t.grp,`<b>${type} · ký hiệu 1</b><br>Thép <b>dưới</b> 3Ø${t.d}, cây ${i+1}/3<br>Bẻ lên 150 · cắt ${t.rows[0][3]} (đã gồm 1 đoạn nối 480)`,id);
+    bar([[xs+25,y,zt-t.hook],[xs+25,y,zt],[xe-25,y,zt],[xe-25,y,zt-t.hook]],t.d,COLOR[t.d],t.grp,`<b>${type} · ký hiệu 2</b><br>Thép <b>trên</b> 3Ø${t.d}, cây ${i+1}/3<br>Bẻ xuống ${t.hook} · cắt ${t.rows[1][3]} (đã gồm 1 đoạn nối 480)`,id);
+  });
+  const n=t.rows[2][4], sp=(xe-xs-100)/(n-1);
+  for(let i=0;i<n;i++){const x=xs+50+i*sp; stirrup([[x,y0+25,zb+25],[x,y1-25,zb+25],[x,y1-25,TOP-25],[x,y0+25,TOP-25]],t.st,COLOR[t.st],t.sg,`<b>${type} · ký hiệu 3</b><br>Đai Ø${t.st} a150, ${n} cái · cắt ${t.rows[2][3]}`,id);}
+  const out=y0<1000?y0-280:y1+280;
+  [1200,6700,12500].forEach(x=>{
+    tag(2,`3Ø${t.d} trên`,[x,out,TOP-40],HEX(COLOR[t.d]),id);
+    tag(3,`Ø${t.st} a150`,[x+500,out,(TOP+zb)/2],HEX(COLOR[t.st]),id);
+    tag(1,`3Ø${t.d} dưới`,[x,out,zb+40],HEX(COLOR[t.d]),id);
+  });
+  label(`${type} · 3Ø${t.d} + 3Ø${t.d}`,[7000,out,TOP+180],'',id,null,22);
+  addElemF(id,`${type} (${where})`,[xs,xe,y0,y1],gmHtml(type,where,extra));
+}
+function beamY(id,type,xc,ys,ye,where,extra){
+  const t=GMT[type], x0=xc-t.w/2, x1=xc+t.w/2, zb=t.h===600?GMBOT:GM45BOT;
+  box(x0,x1,ys,ye,zb,TOP,0xc9ccd2,0.12,'concrete',id); box(x0-100,x1+100,ys,ye,zb-100,zb,0xdddddd,0.3,'concrete',id);
+  const cx=[x0+40,xc,x1-40], zt=TOP-40-16, zbb=zb+40+16;
+  cx.forEach((x,i)=>{
+    bar([[x,ys+25,zbb+150],[x,ys+25,zbb],[x,ye-25,zbb],[x,ye-25,zbb+150]],t.d,COLOR[t.d],t.grp,`<b>${type} · ký hiệu 1</b><br>Thép <b>dưới</b> 3Ø${t.d}, cây ${i+1}/3<br>Bẻ lên 150 · cắt ${t.rows[0][3]}<br>Chạy xuyên qua đài tới sát mặt ngoài GM-1/GM-2`,id);
+    bar([[x,ys+25,zt-t.hook],[x,ys+25,zt],[x,ye-25,zt],[x,ye-25,zt-t.hook]],t.d,COLOR[t.d],t.grp,`<b>${type} · ký hiệu 2</b><br>Thép <b>trên</b> 3Ø${t.d}, cây ${i+1}/3<br>Bẻ xuống ${t.hook} · cắt ${t.rows[1][3]}`,id);
+  });
+  const n=27, sp=(ye-ys-100)/(n-1);
+  for(let i=0;i<n;i++){const y=ys+50+i*sp; stirrup([[x0+25,y,zb+25],[x1-25,y,zb+25],[x1-25,y,TOP-25],[x0+25,y,TOP-25]],t.st,COLOR[t.st],t.sg,`<b>${type} · ký hiệu 3</b><br>Đai Ø${t.st} a150, 27 cái/dầm · cắt ${t.rows[2][3]}`,id);}
+  const ox=x1+330;
+  tag(2,`3Ø${t.d} trên`,[ox,2010,TOP-40],HEX(COLOR[t.d]),id);
+  tag(3,`Ø${t.st} a150`,[ox,2400,(TOP+zb)/2],HEX(COLOR[t.st]),id);
+  tag(1,`3Ø${t.d} dưới`,[ox,2010,zb+40],HEX(COLOR[t.d]),id);
+  label(`${type} · 3Ø${t.d} + 3Ø${t.d}`,[ox+150,1500,TOP+180],'',id,null,14);
+  addElemF(id,`${type} (${where})`,[x0,x1,ys,ye],gmHtml(type,where,extra));
+}
+beamX('gm1','GM-1',yA,yA+300,0,xEndA,'trục A, dài 14,92 m','<tr><td class="ck">☐ Có nối: mỗi cây nối 1 lần, chồng ≥ 480 (30d). Vị trí nối: <b>chờ Kiến Quang</b></td></tr>');
+beamX('gm2','GM-2',yB-300,yB,0,xEndB,'trục B, dài 15,09 m','<tr><td class="ck">☐ Có nối: mỗi cây nối 1 lần, chồng ≥ 480. Đề xuất nối trong đài B3, B4, B5 (vàng) – <b>chờ KQ duyệt</b></td></tr>');
+[2,3,4,5,6].forEach(a=>beamY('gm3_'+a,'GM-3',AX[a],yA,yB,`trục ${a}`,'<tr><td class="ck">☐ Không nối (cây 4,27 / 5,07 m). Thép chạy xuyên qua đài tới sát mặt ngoài GM-1/GM-2 rồi mới bẻ</td></tr>'));
+beamY('gm4','GM-4',125,yA,yB,'trục 1','<tr><td class="ck">☐ Không nối · góc A1, B1 có cột T1 đứng trên giằng (chờ KQ)</td></tr>');
+beamY('gm5','GM-5',(xEndA+xEndB)/2-125,yA,yB,'trục 7 (xiên, mô hình vẽ thẳng)','<tr><td class="ck">☐ Không nối · góc B7 không có đài (hỏi KQ đai tăng cường)</td></tr>');
+
+// Đoạn nối GM-2 đề xuất
+[[5000,yB-40,'B3'],[7500,yB-150,'B4'],[10600,yB-260,'B5']].forEach(([x,y,c],i)=>{
+  [GMBOT+40,TOP-40].forEach(z=>bar([[x,y,z],[x+480,y,z]],26,0xffd400,'lap',`<b>GM-2 · đoạn nối cây ${i+1}</b><br>Chồng 480 (30d), trong đài ${c}<br><b>Đề xuất, chờ Kiến Quang duyệt</b>`,'gm2'));
+  tag(0,`nối 480 (đề xuất)`,[x+240,yB+280,GMBOT-120],'#a08400','gm2');
+});
+
+
+// ---------- SẮT CHỜ CỘT (KCM-01 vị trí; KCM-05/06 ⑥ thép chờ, ⑦ đai Ø6a100) – bẻ xiên vào trong để nối với thép cột tầng 1
+const FCOLS=[['A2','C1',2400,300,6],['B2','C1',2400,300,6],['A3','C2',5300,300,6],['B3','C2',5300,300,6],['A4','C3',7820,300,6],['B4','C3',7820,300,6],['A5','C3',10970,300,6],['B5','C3',10970,300,6],['A6','C4',13720,200,4],['B6','C4',13720,200,4]];
+FCOLS.forEach(([pos,ct,x0,bx,nb])=>{
+  const by=200, row=pos[0], y0=row==='A'?yA:yB-by, eid='cap'+pos, zt=-50+600, zb=CAPBOT+150;
+  const xs=bx===300?[x0+35,x0+150,x0+265]:[x0+35,x0+165], ys=[y0+35,y0+165], cx=x0+bx/2, cy=y0+100;
+  const info=`<b>Sắt chờ cột ${ct} tại ${pos} · ký hiệu 6</b><br>${nb}Ø16, cột ${bx}×${by}<br>Nhô 600 trên mặt nền −0,050 (KCM-05), bẻ xiên vào trong để nối chồng với thép cột tầng 1<br>Chân cắm xuống đáy đài, bẻ ngang`;
+  xs.forEach(x=>ys.forEach(y=>{const [ox,oy]=towardC(x,y,cx,cy,CR);
+    bar([[x+(x<cx?-150:x>cx?150:0),y+(x===cx?(y<cy?-150:150):0),zb],[x,y,zb],[x,y,-200],[ox,oy,-50],[ox,oy,zt]],16,COLOR.col,'col',info,eid);}));
+  for(let z=TOP+50;z<=-100;z+=100) stirrup([[x0+20,y0+20,z],[x0+bx-20,y0+20,z],[x0+bx-20,y0+by-20,z],[x0+20,y0+by-20,z]],6,COLOR.colstir,'colstir',`<b>Cột ${ct} tại ${pos} · ký hiệu 7</b><br>Đai Ø6 a100 đoạn cổ cột trong móng`,eid);
+  const oy=row==='A'?y0-200:y0+by+200;
+  tag(6,`${nb}Ø16 chờ ${ct}, nhô 600`,[cx,oy,zt+60],HEX(COLOR.col),eid);
+  tag(7,`đai Ø6 a100`,[x0-300,oy,TOP+250],'#7b3fe4',eid);
+});
+['A1','B1'].forEach(pos=>{const y0=pos[0]==='A'?yA:yB-200; box(0,200,y0,y0+200,TOP,-50,0xe8b4b4,0.25,'concrete','gm4');
+  tag(0,'T1: chưa có chi tiết thép',[100,pos[0]==='A'?-260:4280,-100],'#c92a2a','gm4');});
+
+// ---------- SÀN TRỆT (KCM-04, KCM-08): dày 100, Ø10a250; ① 61 cây dài 3990 (ngang nhà), ② 14 cây dài 15290 (dọc nhà)
+const ZS=-100;
+box(0,xEndB,0,yB,-150,-50,0xd9e6e6,0.12,'slab0','slab');
+spread(150,xEndA-150,61).forEach((x,i)=>bar([[x,15,ZS-5],[x,4005,ZS-5]],10,COLOR[10],'slab0',`<b>Sàn trệt · ký hiệu 1</b><br>Ø10 a250, thẳng, dài 3990<br>61 cây · cây ${i+1}/61<br>Thép lớp dưới (nét liền trên KCM-04)`,'slab'));
+spread(260,yB-260,14).forEach((y,i)=>bar([[50,y,ZS+5],[xEndA,y,ZS+5]],10,COLOR[10],'slab0',`<b>Sàn trệt · ký hiệu 2</b><br>Ø10 a250, thẳng, dài 14990 (cắt 15290, có nối)<br>14 cây · cây ${i+1}/14<br>Thép lớp trên (nét đứt trên KCM-04)`,'slab'));
+tag(1,'Ø10 a250 · 61 cây',[7600,-300,ZS],HEX(COLOR[10]),'slab');
+tag(2,'Ø10 a250 · 14 cây',[7600,yB+300,ZS],HEX(COLOR[10]),'slab');
+addElemF('slab','Sàn trệt (đợt sau)',[0,xEndB,0,yB],`<h2>Sàn trệt · dày 100</h2><div class="small">KCM-04 + KCM-08. Mặt sàn −0,050. <b>Không nghiệm thu đợt móng này.</b> Cao độ đặt lưới trong mô hình là gần đúng.</div>
+<table><tr><th>KH</th><th>Thép</th><th>Dài</th><th>Số cây</th><th>kg</th></tr>
+<tr><td>1</td><td>Ø10 a250</td><td>3990</td><td>61</td><td>150,06</td></tr><tr><td>2</td><td>Ø10 a250</td><td>15290</td><td>14</td><td>131,98</td></tr></table>
+<b>Kiểm</b><table><tr><td class="ck">☐ Khoảng cách 250 hai phương, đúng Ø10</td></tr><tr><td class="ck">☐ Nền đã lấp, đầm chặt trước khi đặt thép</td></tr><tr><td class="ck">☐ Kê thép đúng cao độ, lớp bảo vệ</td></tr></table>`);
+
+
+
+// ================= PHẦN THÂN =================
+
+const FLC={1:'C1',2:'C2',3:'C3',4:'CT'}, FLS={2:'S2',3:'S3',4:'ST',5:'SM'};
+const STN={1:'tầng 1',2:'tầng 2',3:'tầng 3',4:'tum'};
+const LT_LV={1:'−0,050',2:'+3,750',3:'+7,150',4:'+10,550',5:'+13,950'};
+
+// ---------- CỘT (KCC-01..08)
+// vị trí theo KCC-01..05: [vị trí, loại, hàng, x0 tầng 1-2 (rộng w12), w12, x0 tầng 3-4 (rộng 200), bên bị cắt]
+const COLP=[
+ ['A2','C-1','A',2400,300,2400,'R'],['B2','C-1','B',2400,300,2400,'R'],
+ ['A3','C-2','A',5300,300,5300,'R'],['B3','C-2','B',5300,300,5300,'R'],
+ ['A4','C-3','A',7820,300,7920,'L'],['B4','C-3','B',7820,300,7920,'L'],
+ ['A5','C-3','A',10970,300,10970,'R'],['B5','C-3','B',10970,300,10970,'R'],
+ ['A6','C-4','A',13720,200,13720,null],['B6','C-4','B',13720,200,13720,null],
+ ['A35','C-5','A',null,null,6300,null],['B35','C-5','B',null,null,6300,null]];
+// tầng có cột theo loại (KCC-06/07)
+const COLST={'C-1':[1,2,3],'C-2':[1,2,3],'C-4':[1,2,3],'C-3':[1,2,3,4],'C-5':[4]};
+const LAP=480;
+function colSec(cp,st){ // trả về {x0,w}
+  const [pos,type,row,x12,w12,x34]=cp;
+  if(type==='C-4') return {x0:x12,w:200};
+  if(st<=2) return {x0:x12,w:w12};
+  return {x0:x34,w:200};
+}
+function colBars(cp,st){ // danh sách thanh: {x,y,mk}
+  const [pos,type,row,x12,w12,x34,cut]=cp, s=colSec(cp,st), y0=row==='A'?0:3820, ys=[y0+35,y0+165];
+  const xs=s.w===300?[s.x0+35,s.x0+150,s.x0+265]:[s.x0+35,s.x0+165];
+  const out=[];
+  if(s.w===300&&st===1){ xs.forEach(x=>ys.forEach(y=>out.push({x,y,mk:'1'}))); }
+  else if(s.w===300&&st===2){ // 4Ø16 (1) tiếp tục lên + 2Ø16 (1a) dừng ở +7,150 bên bị cắt
+    const keep=cut==='L'?[xs[1],xs[2]]:[xs[0],xs[1]], drop=cut==='L'?xs[0]:xs[2];
+    keep.forEach(x=>ys.forEach(y=>out.push({x,y,mk:'1'}))); ys.forEach(y=>out.push({x:drop,y,mk:'1a'}));
+  } else xs.forEach(x=>ys.forEach(y=>out.push({x,y,mk:'1'})));
+  return out;
+}
+COLP.forEach(cp=>{
+  const [pos,type,row]=cp, sts=COLST[type];
+  sts.forEach(st=>{
+    const id=`col_${pos}_${st}`, z0=LV[st], z1=LV[st+1], H=z1-z0, s=colSec(cp,st), y0=row==='A'?0:3820;
+    const floor=FLC[st], key=`${type} (Tầng ${st})`, top=(st===sts[sts.length-1]);
+    pre(id,floor);
+    box(s.x0,s.x0+s.w,y0,y0+200,z0,z1-350,0xc9ccd2,0.12,'concrete',id);
+    const cx=s.x0+s.w/2, cy=y0+100;
+    const bars=colBars(cp,st); const nb={}; bars.forEach(b=>nb[b.mk]=(nb[b.mk]||0)+1);
+    bars.forEach(b=>{
+      const isTop=top||b.mk==='1a';
+      let pts;
+      if(isTop){ const [hx,hy]=towardC(b.x,b.y,cx,cy,150); pts=[[b.x,b.y,z0],[b.x,b.y,z1-25],[hx,hy,z1-25]]; }
+      else { const [ox,oy]=towardC(b.x,b.y,cx,cy,CR); pts=[[b.x,b.y,z0],[b.x,b.y,z1-150],[ox,oy,z1],[ox,oy,z1+LAP]]; }
+      const len=isTop?(b.mk==='1a'?3520:3525):(st===1?4280:3880);
+      bar(pts,16,null,'col',`<b>Cột ${type} tại ${pos.length>2?pos[0]+' (trục 3–4)':pos} · ${STN[st]} · ký hiệu ${b.mk}</b><br>${nb[b.mk]}Ø16 · cắt ${len}<br>${isTop?'Đầu trên bẻ móc 150 vào trong lõi cột':'Nhô lên trên sàn '+LT_LV[st+1]+' đoạn 480 để nối chồng, bẻ xiên vào trong'}`,id,false,{k:key,mk:b.mk});
+    });
+    if(type==='C-5'){ // thép chờ cấy trên dầm D-3/D-4
+      bars.forEach(b=>{const [ox,oy]=towardC(b.x,b.y,cx,cy,CR); bar([[ox,oy,z0-325],[ox,oy,z0+LAP]],16,null,'col',`<b>C-5 tại ${pos[0]} · thép chờ cấy trong dầm</b><br>4Ø16, nhô lên 480 (KCC-07 ghi "THÉP CHỜ")<br><b>Bảng KCC-08 không có dòng riêng cho thép chờ này</b>`,id,false,{k:'C-5 chờ',mk:'chờ'});});
+    }
+    // đai: vùng dày @100 hai đầu (600 ở tầng 1, 550 các tầng khác), giữa @200; vùng nút dầm 300 không ghi
+    const dz=st===1?600:550, zone=H-300, nd=st===1?7:6, nm=st===1?11:9;
+    const zs=[]; for(let i=0;i<nd;i++) zs.push(z0+50+i*100); for(let i=0;i<nd;i++) zs.push(z0+zone-50-i*100);
+    spread(z0+dz+100,z0+zone-dz-100,nm).forEach(z=>zs.push(z));
+    const tw=s.w===300?'250×150':'150×150';
+    zs.forEach(z=>bar([[s.x0+25,y0+25,z],[s.x0+s.w-25,y0+25,z],[s.x0+s.w-25,y0+175,z],[s.x0+25,y0+175,z]],6,null,'colstir',
+      `<b>Cột ${type} · ${STN[st]} · đai S1</b><br>Ø6 ${tw} · ${zs.length} đai/cột<br>Dày a100 trong ${dz} hai đầu, giữa a200`,id,true,{k:key,mk:'S1'}));
+    const oy=row==='A'?y0-260:y0+460;
+    const txt=Object.keys(nb).map(k=>`${nb[k]}Ø16${k==='1a'?' (1a)':''}`).join(' + ');
+    tag('1',txt,[cx,oy,z0+H*0.55],LC.col,id); tag('S1',`Ø6 a100/a200`,[cx+350,oy,z0+300],0x9775fa,id);
+    name(`${type} · ${pos.length>2?pos[0]+' trục 3–4':pos}`,[cx,oy,z0+H*0.8],id);
+    const notes=[];
+    if(st>=3&&cp[4]===300) notes.push(`Từ ${STN[st]} cột thu nhỏ còn 200×200 (phần ${cp[6]==='L'?'bên trái':'bên phải'} dừng ở sàn dưới).`);
+    if(st===2&&cp[4]===300) notes.push(`2Ø16 (1a) ở phía bị cắt, chỉ đi hết tầng 2 rồi bẻ móc. Mô hình đặt 1a ở phía cột bị thu (theo logic tiết diện, bản vẽ không ghi rõ phía).`);
+    if(type==='C-5') notes.push('Vị trí C-5 (x 6300–6500) chỉ ghi trên KCC-04; KCC-05 không có kích thước định vị.');
+    if(pos==='A4'||pos==='B4') notes.push('Trục 4: tầng 1–2 cột lệch 200 sang trái trục (mép phải cách trục 100), từ tầng 3 còn 200×200 nằm bên phải (7920–8120).');
+    addElem(id,`Cột ${type} ${pos.length>2?pos[0]+' (trục 3–4)':pos} · ${STN[st]}`,[s.x0-300,s.x0+s.w+300,y0-300,y0+500,z0,z1],
+     `<h2>Cột ${type} tại ${pos.length>2?pos[0]+' (giữa trục 3–4)':pos} · ${STN[st]}</h2><div class="small">${s.w}×200 · từ ${LT_LV[st]} đến ${LT_LV[st+1]} · KCC-06/07</div>${sched(key)}
+     <b>Kiểm ngoài công trường</b><table>
+     <tr><td class="ck">☐ Đúng ${txt}, vị trí cây theo tiết diện</td></tr>
+     <tr><td class="ck">☐ Nối chồng với thép tầng dưới ≥ 480 (30d), ngay trên mặt sàn</td></tr>
+     <tr><td class="ck">☐ Đai Ø6: a100 trong ${dz} sát sàn và sát dầm, giữa a200 · đủ ${zs.length} đai</td></tr>
+     <tr><td class="ck">☐ ${top?'Đầu trên bẻ móc 150 vào lõi':'Thép nhô lên trên sàn '+LT_LV[st+1]+' ≥ 480 để nối'}</td></tr>
+     <tr><td class="ck">☐ Cốp pha ${s.w}×200, thẳng đứng, lớp bảo vệ</td></tr></table>`+notes.map(warn).join('')+
+     warn('Đai: mặt cắt ghi "S1 Ø6@100", mặt đứng ghi giữa cột a200. Vùng nút dầm (~300) bản vẽ không ghi đai.'),floor);
+  });
+});
+// T1 (A1, B1): chỉ có trên KCC-01, không có chi tiết
+['A1','B1'].forEach(pos=>{const id='colT1_'+pos, y0=pos[0]==='A'?0:3820; pre(id,'C1');
+  box(0,200,y0,y0+200,-50,3750-350,0xe8b4b4,0.25,'concrete',id);
+  name('T1 · chưa có chi tiết',[100,pos[0]==='A'?-260:4280,1800],id);
+  addElem(id,`Cột T1 ${pos} · tầng 1`,[-300,500,y0-300,y0+500,-50,3750],`<h2>Cột T1 tại ${pos}</h2>`+warn('T1 chỉ có trên KCC-01 (200×200). Không có chi tiết thép, không có trong bảng KCC-08, không có dầm tầng 2 đỡ ở trục 1. <b>Hỏi Kiến Quang trước khi làm.</b>'),'C1');});
+
+// ---------- DẦM (KCB-01..10)
+function beam(o){ // o: id,key,floor,dir,top,h,spans[{a0,a1,c0,c1}],bars[{mk,n,d,lay,a0,a1,h0,h1,c0,c1}],stirs[{mk,a0,a1,n,c0,c1,single,dims}],title,html
+  const P=(a,c,z)=>o.dir==='x'?[a,c,z]:[c,a,z];
+  pre(o.id,o.floor);
+  const H=o.h||350, zt=o.top, zb=zt-H;
+  o.spans.forEach(s=>{const [x0,y0]=P(s.a0,s.c0,0),[x1,y1]=P(s.a1,s.c1,0); box(Math.min(x0,x1),Math.max(x0,x1),Math.min(y0,y1),Math.max(y0,y1),zb,zt,0xc9ccd2,0.12,'concrete',o.id);});
+  const C0=Math.min(...o.spans.map(s=>s.c0)),C1=Math.max(...o.spans.map(s=>s.c1));
+  const cnt={}; o.bars.forEach(b=>cnt[b.mk]=(cnt[b.mk]||0)+b.n);
+  o.bars.forEach(b=>{
+    const c0=b.c0??C0, c1=b.c1??C1, cs=b.n===2?[c0+40,c1-40]:b.n===3?[c0+40,(c0+c1)/2,c1-40]:[(c0+c1)/2];
+    const top=b.lay==='t', z=top?zt-40:zb+40, dz=top?-1:1;
+    cs.forEach((c,i)=>{
+      const pts=[]; if(b.h0) pts.push(P(b.a0,c,z+dz*b.h0)); pts.push(P(b.a0,c,z),P(b.a1,c,z)); if(b.h1) pts.push(P(b.a1,c,z+dz*b.h1));
+      bar(pts,b.d||16,null,'beam',`<b>${o.title} · ký hiệu ${b.mk}</b><br>${b.n}Ø${b.d||16} ${top?'lớp trên':'lớp dưới'}${b.note?' · '+b.note:''}<br>Hình dạng: ${b.h0?b.h0+' + ':''}${b.a1-b.a0}${b.h1?' + '+b.h1:''}`,o.id,false,{k:o.key,mk:b.mk});
+    });
+  });
+  o.stirs.forEach(s=>{
+    const c0=s.c0??C0, c1=s.c1??C1;
+    spread(s.a0,s.a1,s.n).forEach(a=>{
+      if(s.single){const c=(c0+c1)/2; bar([P(a,c-30,zb+25+30),P(a,c,zb+25),P(a,c,zt-25),P(a,c-30,zt-25-30)],6,null,'beamstir',`<b>${o.title} · ký hiệu ${s.mk}</b><br>Đai 1 nhánh Ø6 a150 (60 + 300 + 60) · ${s.n} cái ở đoạn này`,o.id,false,{k:o.key,mk:s.mk});}
+      else bar([P(a,c0+25,zb+25),P(a,c1-25,zb+25),P(a,c1-25,zt-25),P(a,c0+25,zt-25)],6,null,'beamstir',`<b>${o.title} · ký hiệu ${s.mk}</b><br>Đai kín Ø6 ${s.dims||'150×300'} · a${s.sp||150}${s.dense?' (dày a100)':''} · ${s.n} cái ở đoạn này`,o.id,true,{k:o.key,mk:s.mk});
+    });
+  });
+  // ký hiệu
+  const A0=Math.min(...o.spans.map(s=>s.a0)),A1=Math.max(...o.spans.map(s=>s.a1));
+  const out=(o.dir==='x'?(C0<2000?C0-280:C1+280):C1+300);
+  const seen={};
+  o.bars.forEach(b=>{ if(seen[b.mk])return; seen[b.mk]=1; const a=(b.a0+b.a1)/2;
+    tag(b.mk,`${cnt[b.mk]}Ø${b.d||16} ${b.lay==='t'?'trên':'dưới'}`,P(a,out,b.lay==='t'?zt+40:zb-40),LC.beam,o.id,o.tagD);});
+  o.stirs.forEach(s=>{ if(seen['s'+s.mk])return; seen['s'+s.mk]=1; tag(s.mk,`Ø6 a${s.sp||150}`,P((s.a0+s.a1)/2,out,(zt+zb)/2),0x5f6b7a,o.id,o.tagD);});
+  name(o.title,P((A0+A1)/2,out,zt+220),o.id);
+  const [bx0,by0]=P(A0,C0,0),[bx1,by1]=P(A1,C1,0);
+  addElem(o.id,o.title,[Math.min(bx0,bx1),Math.max(bx0,bx1),Math.min(by0,by1),Math.max(by0,by1),zb-200,zt+200],
+   `<h2>${o.title}</h2><div class="small">${o.sub||''}</div>${sched(o.key)}<b>Kiểm ngoài công trường</b><table>${(o.checks||[]).map(c=>`<tr><td class="ck">☐ ${c}</td></tr>`).join('')}</table>${(o.warns||[]).map(warn).join('')}`,o.floor);
+}
+const W200=(c0)=>({c0,c1:c0+200});
+// ---- D-1 / D-2 (tầng 2, 3) và D-3 / D-4 (tum): dầm biên trục A, B, từ đầu công-xôn x=1000 đến trục 6
+const DCHK=['Đúng 2Ø16 dưới chạy suốt, 2Ø16 trên chạy suốt (bẻ xuống 275 ở đầu công-xôn và cột cuối)','Thép tăng cường trên đúng vị trí và chiều dài (đo từ mép trục)','Đai Ø6 a150 suốt dầm, đủ số đai từng nhịp','Đoạn công-xôn 1400 trước trục 2: thép trên bẻ xuống ở đầu mút','Cốp pha 200×350 (đoạn 4–5 trục B rộng 100)'];
+const SPAN200=[[1050,2350,11],[2700,5300,17],[5600,7820,15],[8120,10970,19],[11270,13720,16]];
+[2,3].forEach(f=>{
+  const zt=LV[f], fl=FLS[f], tn='tầng '+f;
+  beam({id:`D1_${f}`,key:'D-1',floor:fl,dir:'x',top:zt,title:`D-1 · trục A · sàn ${tn}`,sub:'200×350 · x 1000 → 13920 (công-xôn 1400 + 4 nhịp) · KCB-05',tagD:16,
+    spans:[{a0:1000,a1:13920,c0:0,c1:200}],
+    bars:[{mk:'1',n:2,lay:'b',a0:1025,a1:13895,note:'chạy suốt, cắt 13350 (gồm 1 đoạn nối 480)'},{mk:'2',n:2,lay:'t',a0:1025,a1:13895,h0:275,h1:275,note:'chạy suốt, cắt 13900 (gồm 1 nối 480)'},
+      {mk:'3',n:1,lay:'t',a0:1025,a1:3350,h0:275,note:'tăng cường: đầu công-xôn → qua trục 2 đoạn 950'},{mk:'4',n:1,lay:'t',a0:4650,a1:6200,note:'tăng cường trên gối trục 3: 750 trái, 800 phải'},{mk:'5',n:1,lay:'t',a0:13070,a1:13895,h1:275,note:'tăng cường gối cuối trục 6: vào nhịp 850'}],
+    stirs:SPAN200.map(([a0,a1,n])=>({mk:'6',a0,a1,n})),checks:DCHK,
+    warns:['Chi tiết KCB-05 vẽ 11+17+15+19+16 = <b>78 đai</b>, bảng KCB-09 ghi <b>81</b>. Mô hình vẽ theo chi tiết.','Thanh 1, 2 dài 12,87 m: bảng cộng sẵn 1 đoạn nối 480 nhưng <b>không ghi vị trí nối</b>.']});
+  beam({id:`D2_${f}`,key:'D-2',floor:fl,dir:'x',top:zt,title:`D-2 · trục B · sàn ${tn}`,sub:'200×350, đoạn 4–5 (cạnh lỗ thang) 100×350 · KCB-06',tagD:16,
+    spans:[{a0:1000,a1:8120,c0:3820,c1:4020},{a0:8120,a1:10970,c0:3920,c1:4020},{a0:10970,a1:13920,c0:3820,c1:4020}],
+    bars:[{mk:'1',n:2,lay:'b',a0:1025,a1:8095,c0:3820,c1:4020,note:'công-xôn → cột trục 4'},{mk:'4',n:2,lay:'t',a0:1025,a1:8095,h0:275,h1:275,c0:3820,c1:4020},
+      {mk:'7',n:1,lay:'t',a0:1025,a1:3350,h0:275,c0:3820,c1:4020},{mk:'8',n:1,lay:'t',a0:4650,a1:6200,c0:3820,c1:4020},
+      {mk:'5',n:1,lay:'t',a0:7845,a1:11245,h0:275,h1:275,c0:3920,c1:4020,note:'đoạn dầm 100 cạnh lỗ thang'},{mk:'2',n:1,lay:'b',a0:7845,a1:11245,c0:3920,c1:4020,note:'đoạn dầm 100'},
+      {mk:'6',n:2,lay:'t',a0:10995,a1:13895,h0:275,h1:275,c0:3820,c1:4020},{mk:'3',n:2,lay:'b',a0:10995,a1:13895,c0:3820,c1:4020},{mk:'9',n:1,lay:'t',a0:13070,a1:13895,h1:275,c0:3820,c1:4020}],
+    stirs:[[1050,2350,11],[2700,5300,17],[5600,7820,15],[11270,13720,16]].map(([a0,a1,n])=>({mk:'10',a0,a1,n,c0:3820,c1:4020})).concat([{mk:'11',a0:8120,a1:10970,n:19,c0:3920,c1:4020,single:true}]),
+    checks:['Nhịp công-xôn → trục 4: 2Ø16 dưới (1), 2Ø16 trên (4)','Đoạn 4–5 rộng 100: 1Ø16 trên (5), 1Ø16 dưới (2), đai 1 nhánh (11)','Nhịp 5–6: 2Ø16 trên (6), 2Ø16 dưới (3)','Tăng cường trên 7, 8, 9 đúng vị trí','Đai kín Ø6 a150 (10), đủ số đai'],
+    warns:['Chi tiết vẽ 11+17+15+16 = <b>59 đai kín</b>, bảng ghi <b>62</b>. Đai 1 nhánh 19 khớp.']});
+  beam({id:`P1_${f}`,key:'P-1',floor:fl,dir:'y',top:zt,title:`P-1 · mép công-xôn x=1000 · sàn ${tn}`,sub:'100×350 · từ trục A đến B · KCB-06',
+    spans:[{a0:0,a1:4020,c0:1000,c1:1100}],bars:[{mk:'1',n:1,lay:'b',a0:25,a1:3995},{mk:'2',n:1,lay:'t',a0:25,a1:3995,h0:300,h1:300}],
+    stirs:[{mk:'3',a0:250,a1:3770,n:27,single:true}],checks:['1Ø16 trên (bẻ 300 hai đầu), 1Ø16 dưới','Đai 1 nhánh Ø6 a150, 27 cái']});
+});
+// N-1: dầm ngang A→B
+const NCHK=['2Ø16 dưới (1) + 1Ø16 dưới giữa nhịp (2) cách mép gối 500','2Ø16 trên (3) bẻ xuống 275 vào cột','Tăng cường trên (4): mỗi đầu 1Ø16 dài 1125 từ mép, bẻ 275','Đai Ø6: a100 trong 950 sát mỗi gối (10 cái), giữa a200 (7 cái) · tổng 27'];
+function N1(id,floor,xc0,zt,title){
+  beam({id,key:'N-1',floor,dir:'y',top:zt,title,sub:'200×350 · dài 4,02 m · KCB-05 (SL 18 cho cả công trình)',
+   spans:[{a0:0,a1:4020,c0:xc0,c1:xc0+200}],
+   bars:[{mk:'1',n:2,lay:'b',a0:25,a1:3995},{mk:'3',n:2,lay:'t',a0:25,a1:3995,h0:275,h1:275},{mk:'4',n:1,lay:'t',a0:25,a1:1150,h0:275,note:'đầu trục A'},{mk:'4',n:1,lay:'t',a0:2870,a1:3995,h1:275,note:'đầu trục B'},{mk:'2',n:1,lay:'b',a0:700,a1:3320}],
+   stirs:[{mk:'5',a0:250,a1:1150,n:10,sp:100,dense:1},{mk:'5',a0:1350,a1:2670,n:7,sp:200},{mk:'5',a0:2870,a1:3770,n:10,sp:100,dense:1}],checks:NCHK});
+}
+const NX={2:2400,3:5300,4:7920,5:10970,6:13720};
+[2,3,4].forEach(f=>{const zt=LV[f],fl=FLS[f]; [2,3,4,5,6].forEach(a=>N1(`N1_${f}_${a}`,fl,NX[a],zt,`N-1 · trục ${a} · sàn ${f===4?'tum':'tầng '+f}`));});
+[[6300,'x 6300'],[7920,'trục 4'],[10970,'trục 5']].forEach(([x,t])=>N1(`N1_5_${x}`,'SM',x,LV[5],`N-1 · ${t} · sàn mái`));
+// dầm đơn giản (bảng KCB-10): 1 dưới thẳng, 2 trên bẻ 2 đầu, 3 đai
+function simple(o){ // id,key,floor,dir,a0,a1,c0,c1,top,h,n,hook,nst,single,dims,title,sub,warns
+  const n=o.n||2;
+  beam({id:o.id,key:o.key,floor:o.floor,dir:o.dir,top:o.top,h:o.h,title:o.title,sub:o.sub,
+    spans:[{a0:o.a0,a1:o.a1,c0:o.c0,c1:o.c1}],
+    bars:[{mk:'1',n,lay:'b',a0:o.a0+25,a1:o.a1-25},{mk:'2',n,lay:'t',a0:o.a0+25,a1:o.a1-25,h0:o.hook,h1:o.hook}],
+    stirs:[{mk:'3',a0:o.a0+75,a1:o.a1-75,n:o.nst,single:o.single,dims:o.dims}],
+    checks:[`${n}Ø16 dưới thẳng, ${n}Ø16 trên bẻ ${o.hook} hai đầu`,`Đai Ø6 a150, ${o.nst} cái`,`Cốp pha ${o.sec||'200×350'}`],warns:o.warns});
+}
+[2,3].forEach(f=>simple({id:`T1_${f}`,key:'T-1',floor:FLS[f],dir:'x',a0:5300,a1:11170,c0:1070,c1:1270,top:LV[f],hook:300,nst:39,
+  title:`T-1 · dầm thang · sàn tầng ${f}`,sub:'200×350 · chạy từ cột trục 3 đến trục 5 (mép 5300 → 11170, dài 5,87 m), cách trục A 1070 · KCB-07',
+  warns:['Mặt bằng KCB-01/02 chỉ ghi tên T1 ở nhịp 4–5; đoạn nhịp 3–4 vẽ nét đứt. Chiều dài 5,87 m theo bảng KCB-10 cho thấy dầm chạy suốt trục 3 → 5.']}));
+simple({id:'P2_3',key:'P-2',floor:'S3',dir:'x',a0:5300,a1:6300,c0:2920,c1:3020,top:LV[3],n:1,hook:300,nst:7,single:true,sec:'100×350',title:'P-2 · cạnh lỗ hộp kỹ thuật · sàn tầng 3',sub:'100×350 · y 2920–3020, x 5300 → 6300 (vị trí đo trên bản vẽ) · KCB-06'});
+simple({id:'P3_3',key:'P-3',floor:'S3',dir:'y',a0:1070,a1:4020,c0:6300,c1:6500,top:LV[3],hook:300,nst:20,title:'P-3 · sàn tầng 3',sub:'200×350 · x 6300–6500, từ T-1 đến trục B (2,95 m) · KCB-06',
+  warns:['Mặt bằng KCB-02 ghi <b>P3-22X35</b>, mặt cắt P-3 vẽ <b>200×350</b>. Mô hình theo mặt cắt. Vị trí x đo trên bản vẽ, không có kích thước.']});
+simple({id:'P1_4x',key:'P-1',floor:'ST',dir:'y',a0:0,a1:4020,c0:1000,c1:1100,top:LV[4],n:1,hook:300,nst:27,single:true,sec:'100×350',title:'P-1 · mép công-xôn x=1000 · sàn tum',sub:'100×350 · KCB-06'});
+simple({id:'P2_4',key:'P-2',floor:'ST',dir:'y',a0:3020,a1:4020,c0:6300,c1:6400,top:LV[4],n:1,hook:300,nst:7,single:true,sec:'100×350',title:'P-2 · cạnh lỗ hộp kỹ thuật · sàn tum',sub:'100×350 · x 6300–6400, y 3020 → 4020 (đo trên bản vẽ) · KCB-06'});
+simple({id:'P4_4',key:'P-4',floor:'ST',dir:'x',a0:5300,a1:8120,c0:2820,c1:3020,top:LV[4],hook:300,nst:19,title:'P-4 · sàn tum',sub:'200×350 · nhịp 3–4, y 2820–3020 · KCB-06'});
+simple({id:'T2_4',key:'T-2',floor:'ST',dir:'x',a0:7920,a1:11170,c0:1070,c1:1270,top:LV[4],hook:300,nst:22,title:'T-2 · dầm thang · sàn tum',sub:'200×350 · nhịp 4–5 (3,25 m) · KCB-07'});
+// tum: D-3 (A), D-4 (B)
+beam({id:'D3_4',key:'D-3',floor:'ST',dir:'x',top:LV[4],title:'D-3 · trục A · sàn tum',sub:'200×350 · KCB-07',tagD:16,
+  spans:[{a0:1000,a1:13920,c0:0,c1:200}],
+  bars:[{mk:'1',n:2,lay:'b',a0:1025,a1:13895,note:'chạy suốt, cắt 13350 (gồm 1 nối 480)'},{mk:'3',n:2,lay:'t',a0:1025,a1:13895,h0:275,h1:275},{mk:'4',n:1,lay:'t',a0:1025,a1:3300,h0:275},
+    {mk:'5',n:1,lay:'t',a0:4600,a1:6150,note:'gối trục 3: 800 trái, 750 phải'},{mk:'2',n:1,lay:'b',a0:5850,a1:7570,note:'tăng cường dưới nhịp 3–4 (đỡ cột C-5)'},{mk:'6',n:1,lay:'t',a0:13070,a1:13895,h1:275}],
+  stirs:[[1050,2350,11],[2600,5300,18],[5500,7920,16],[8120,10970,19],[11170,13720,17]].map(([a0,a1,n])=>({mk:'7',a0,a1,n})),checks:DCHK.concat(['Nhịp 3–4 có thêm 1Ø16 dưới (2) – chỗ cột C-5 đứng']),
+  warns:['Chi tiết vẽ 81 đai, bảng ghi 82.','Cột C-5 cấy lên dầm này ở x 6300–6500: kiểm thép chờ C-5.']});
+beam({id:'D4_4',key:'D-4',floor:'ST',dir:'x',top:LV[4],title:'D-4 · trục B · sàn tum',sub:'200×350, đoạn 4–5 rộng 100 · KCB-08',tagD:16,
+  spans:[{a0:1000,a1:8120,c0:3820,c1:4020},{a0:8120,a1:10970,c0:3920,c1:4020},{a0:10970,a1:13920,c0:3820,c1:4020}],
+  bars:[{mk:'1',n:2,lay:'b',a0:1025,a1:8095,c0:3820,c1:4020},{mk:'5',n:2,lay:'t',a0:1025,a1:8095,h0:275,h1:275,c0:3820,c1:4020},{mk:'8',n:1,lay:'t',a0:1025,a1:3300,h0:275,c0:3820,c1:4020},
+    {mk:'9',n:1,lay:'t',a0:4600,a1:6150,c0:3820,c1:4020},{mk:'4',n:1,lay:'b',a0:5850,a1:7570,c0:3820,c1:4020},
+    {mk:'6',n:1,lay:'t',a0:7945,a1:11145,h0:275,h1:275,c0:3920,c1:4020},{mk:'2',n:1,lay:'b',a0:7945,a1:11145,c0:3920,c1:4020},
+    {mk:'7',n:2,lay:'t',a0:10995,a1:13895,h0:275,h1:275,c0:3820,c1:4020},{mk:'3',n:2,lay:'b',a0:10995,a1:13895,c0:3820,c1:4020},{mk:'10',n:1,lay:'t',a0:13070,a1:13895,h1:275,c0:3820,c1:4020}],
+  stirs:[[1050,2350,11],[2600,5300,18],[5500,7920,16],[11170,13720,17]].map(([a0,a1,n])=>({mk:'11',a0,a1,n,c0:3820,c1:4020})).concat([{mk:'12',a0:8120,a1:10970,n:19,c0:3920,c1:4020,single:true}]),
+  checks:['Công-xôn → trục 4: 2Ø16 dưới (1), 2Ø16 trên (5), tăng cường 8, 9 và 1Ø16 dưới (4) nhịp 3–4','Đoạn 4–5 rộng 100: 1Ø16 trên (6), 1Ø16 dưới (2), đai 1 nhánh (12)','Nhịp 5–6: 2Ø16 trên (7), 2Ø16 dưới (3), tăng cường (10)','Đai kín Ø6 a150 (11)'],
+  warns:['Chi tiết vẽ 62 đai kín, bảng ghi 63.','KCB-08 ghi "XEM CHI TIẾT GIA CƯỜNG" ở công-xôn nhưng bộ bản vẽ không có chi tiết này. <b>Hỏi Kiến Quang.</b>']});
+// mái
+['A','B'].forEach(r=>simple({id:'D5_'+r,key:'D-5',floor:'SM',dir:'x',a0:6300,a1:11170,c0:r==='A'?0:3820,c1:r==='A'?200:4020,top:LV[5],hook:300,nst:32,title:`D-5 · trục ${r} · sàn mái`,sub:'200×350 · x 6300 → 11170 (4,87 m) · KCB-06'}));
+[[1270,1470],[2820,3020]].forEach(([c0,c1],i)=>simple({id:'T2_5_'+i,key:'T-2',floor:'SM',dir:'x',a0:7920,a1:11170,c0,c1,top:LV[5],hook:300,nst:22,title:`T-2 · ${i?'phía B':'phía A'} lỗ mái · sàn mái`,sub:`200×350 · y ${c0}–${c1} · KCB-07`}));
+[[9050,9270],[9870,10090]].forEach(([c0,c1],i)=>{simple({id:'T3_'+i,key:'T-3',floor:'SM',dir:'y',a0:1270,a1:3020,c0,c1,top:LV[5],h:300,hook:250,nst:12,dims:'170×250',sec:'220×300',
+  title:`T-3 · ${i?'phải':'trái'} lỗ mái · sàn mái`,sub:`Mặt cắt 220×300 · x ${c0}–${c1}, sát mép lỗ mái 600 (x 9270–9870) · dài 1,75 m giữa 2 dầm T-2 · KCB-07`,warns:['Mặt bằng KCB-04 ghi <b>T3-10X30</b>, mặt cắt T-3 vẽ <b>220×300</b> (đai 170×250). Mô hình theo mặt cắt. <b>Hỏi Kiến Quang.</b>']});});
+
+// ---------- SÀN (KCS-01..05): Ø10 a200 hai lớp, dày 120 (chú thích KCB)
+function slabMesh(id,key,floor,top,outline,opens,rows,title,sub,warns){
+  pre(id,floor);
+  box(outline[0],outline[1],outline[2],outline[3],top-120,top,0xd6e4ea,0.10,'concrete',id);
+  opens.forEach(o=>{const g=new THREE.Group(); const m=new THREE.LineBasicMaterial({color:0xd1242f});
+    [[[o[0],o[2]],[o[1],o[3]]],[[o[0],o[3]],[o[1],o[2]]],[[o[0],o[2]],[o[1],o[2]]],[[o[1],o[2]],[o[1],o[3]]],[[o[1],o[3]],[o[0],o[3]]],[[o[0],o[3]],[o[0],o[2]]]].forEach(([a,b])=>g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([V([a[0],a[1],top+5]),V([b[0],b[1],top+5])]),m)));
+    groups.concrete.add(g); g.userData.elem=id; elemObjs.push(g);});
+  const cnt={}; rows.forEach(r=>cnt[r.mk]=r.pos.length);
+  rows.forEach(r=>{
+    const T=r.lay==='t', z=T?(r.dir==='x'?top-20:top-30):(r.dir==='x'?top-100:top-90), g=T?'slabT':'slabB';
+    r.pos.forEach((c,i)=>{
+      const P=(a)=>r.dir==='x'?[a,c,z]:[c,a,z];
+      const pts=T?[[...P(r.a0).slice(0,2),z-100],P(r.a0),P(r.a1),[...P(r.a1).slice(0,2),z-100]]:[P(r.a0),P(r.a1)];
+      bar(pts,10,null,g,`<b>${title} · ký hiệu ${r.mk}</b><br>Ø10 a200 · ${T?'lớp trên, 2 đầu bẻ xuống 100':'lớp dưới, thẳng'} · chạy ${r.dir==='x'?'dọc nhà':'ngang nhà'}<br>Dài ${r.a1-r.a0} · ${r.pos.length} cây · cây ${i+1}/${r.pos.length}`,id,false,{k:key,mk:r.mk});
+    });
+    const c=r.pos[Math.floor(r.pos.length/2)], a=(r.a0+r.a1)/2;
+    tag(r.mk,`${r.pos.length}Ø10 a200 ${T?'trên':'dưới'}`,r.dir==='x'?[a+(T?400:-400),c,z+(T?80:-80)]:[c,a+(T?300:-300),z+(T?80:-80)],T?LC.slabT:0x1098ad,id,14);
+  });
+  name(title,[(outline[0]+outline[1])/2,outline[3]+500,top+300],id);
+  addElem(id,title,[outline[0],outline[1],outline[2],outline[3],top-400,top+400],`<h2>${title}</h2><div class="small">${sub}</div>${sched(key)}
+  <b>Kiểm ngoài công trường</b><table><tr><td class="ck">☐ Lưới dưới Ø10 a200 hai phương, kê cách đáy 15</td></tr><tr><td class="ck">☐ Lưới trên Ø10 a200 hai phương, đầu bẻ xuống 100, có chân ghế giữ cao độ</td></tr>
+  <tr><td class="ck">☐ Đếm số cây từng ký hiệu theo bảng (cột 1 CK)</td></tr><tr><td class="ck">☐ Khu vệ sinh / ban công hạ cốt 50 đúng phạm vi</td></tr><tr><td class="ck">☐ Lỗ thang, lỗ hộp kỹ thuật đúng kích thước, cắt thép theo thực tế (ghi chú bản vẽ)</td></tr></table>`+
+  (warns||[]).map(warn).join('')+warn('Bản vẽ thép sàn chỉ ghi chiều dày "Hs"; mô hình lấy 120 theo chú thích mặt bằng kết cấu KCB. Vị trí từng cây là chia đều theo số cây trong bảng.'),floor);
+}
+function even(a,b,n){return spread(a,b,n).map(v=>Math.round(v));}
+const SLROWS=()=>{
+  const r=[], y1=[100,300,500,700,900], y2=even(1100,3900,15);
+  const x4=even(1100,8020,34).concat(even(11080,13820,14)), x5=even(8200,10890,15);
+  [['b','1','6'],['t','6','6']].forEach(()=>{});
+  [['b',0],['t',5]].forEach(([lay,o])=>{
+    r.push({mk:String(1+o),lay,dir:'x',a0:1015,a1:13905,pos:y1});
+    r.push({mk:String(2+o),lay,dir:'x',a0:1015,a1:8105,pos:y2});
+    r.push({mk:String(3+o),lay,dir:'x',a0:10985,a1:13905,pos:y2});
+    r.push({mk:String(4+o),lay,dir:'y',a0:15,a1:4005,pos:lay==='t'?x4.map(x=>x+60):x4});
+    r.push({mk:String(5+o),lay,dir:'y',a0:15,a1:1255,pos:lay==='t'?x5.map(x=>x+60):x5});
+  });
+  return r;
+};
+const STAIR_OPEN=[8120,10970,1270,3920], SHAFT=[5500,6300,3020,3820];
+slabMesh('SL_2','SÀN TẦNG 2','S2',LV[2],[1000,13920,0,4020],[STAIR_OPEN],SLROWS(),'Sàn tầng 2 (+3,750)','KCS-01 · dày 120 · khu WC, ban công hạ còn +3,700',
+  ['Thanh 1 (và 6): hình dạng 12890 nhưng chiều dài cắt 13190 (dư 300, có thể là đoạn nối) – bản vẽ không ghi.']);
+slabMesh('SL_3','SÀN TẦNG 3','S3',LV[3],[1000,13920,0,4020],[STAIR_OPEN,SHAFT],SLROWS(),'Sàn tầng 3 (+7,150)','KCS-02 · dày 120 · khu WC hạ còn +7,100',
+  ['Bảng KCS-05 dùng <b>cùng số cây</b> cho tầng 2, 3, tum, không trừ lỗ hộp kỹ thuật 800×800 → thép qua lỗ cắt theo thực tế.']);
+slabMesh('SL_4','SÀN TẦNG TUM','ST',LV[4],[1000,13920,0,4020],[STAIR_OPEN,SHAFT],SLROWS(),'Sàn tum (+10,550)','KCS-03 · dày 120',
+  ['KCB-03 ghi cao độ sàn tum <b>+10,500</b> (gần như toàn bộ sàn vẽ ký hiệu hạ cốt 50), chiếu nghỉ thang +10,550; cột KCC ghi +10,550. Mô hình vẽ mặt sàn tại +10,550.']);
+(()=>{ const r=[]; const yx1=[100,300,500,700,900,1100,3020,3220,3420,3620,3820], y23=even(1300,2990,10);
+  const x4=even(6400,9180,13).concat(even(9960,11080,6)), x56=even(9310,9830,6);
+  [['b',0],['t',6]].forEach(([lay,o])=>{
+    r.push({mk:String(1+o),lay,dir:'x',a0:6315,a1:11155,pos:yx1});
+    r.push({mk:String(2+o),lay,dir:'x',a0:6315,a1:9255,pos:y23});
+    r.push({mk:String(3+o),lay,dir:'x',a0:9885,a1:11155,pos:y23});
+    r.push({mk:String(4+o),lay,dir:'y',a0:15,a1:4005,pos:lay==='t'?x4.map(x=>x+60):x4});
+    r.push({mk:String(5+o),lay,dir:'y',a0:15,a1:1455,pos:x56});
+    r.push({mk:String(6+o),lay,dir:'y',a0:2835,a1:4005,pos:x56});
+  });
+  slabMesh('SL_5','SÀN MÁI','SM',LV[5],[6300,11170,0,4020],[[9270,9870,1470,2820]],r,'Sàn mái (+13,950)','KCS-04 · dày 120 · lỗ mái 600×1350',
+   ['Số cây ký hiệu 2, 3, 8, 9 (10 cây) và 5, 6, 11, 12 (6 cây) trong bảng nhiều hơn chỗ đặt theo a200 (khoảng 7 và 3–4 cây). Mô hình đặt đúng số cây trong bảng.']);})();
+
+// ---------- LANH TÔ (KCL-01..05)
+const LTT={ '600E':{L:1000,b:100,h:140,d:10,nb:1,nt:8},'700E':{L:1100,b:100,h:140,d:10,nb:1,nt:8},'900E':{L:1300,b:100,h:140,d:10,nb:1,nt:10},
+ '1660E':{L:2060,b:100,h:140,d:12,nb:1,nt:15},'1720E':{L:2120,b:100,h:140,d:12,nb:1,nt:15},'2800E':{L:3200,b:100,h:140,d:14,nb:1,nt:22},
+ '2600F':{L:3000,b:200,h:210,d:14,nb:2,nt:21},'2820F':{L:3220,b:200,h:210,d:14,nb:2,nt:22},'900F':{L:1300,b:200,h:70,d:10,nb:2,nt:10,flat:1}};
+// [tầng, loại, phương (x: chạy dọc nhà / y: ngang nhà), toạ độ tường, đầu lỗ, cuối lỗ]
+const LTS=[[1,'2800E','y',5350,586,3385],[1,'1720E','y',13868,275,1995],
+ [2,'2600F','y',2500,684,3284],[2,'900E','y',5450,226,1125],[2,'600E','x',2745,5499,6101],[2,'700E','y',6550,1894,2596],[2,'700E','x',2745,6649,7349],[2,'900E','y',11020,226,1125],[2,'1660E','y',13868,1154,2813],
+ [3,'2820F','y',2500,275,3096],[3,'900E','y',5348,226,1125],[3,'600E','x',2945,5499,6101],[3,'600E','y',6350,2993,3595],[3,'700E','y',6649,1395,2094],[3,'900E','y',11020,226,1125],[3,'1660E','y',13868,1154,2813],
+ [4,'900F','y',8019,275,1175],[4,'900F','y',11070,275,1175]];
+LTS.forEach(([st,ty,dir,c,o0,o1],i)=>{
+  const t=LTT[ty], id=`LT_${i}`, floor=FLC[st], mid=(o0+o1)/2, a0=mid-t.L/2, a1=mid+t.L/2, zb=LV[st]+2200, zt=zb+t.h, key='LT-'+ty;
+  const P=(a,cc,z)=>dir==='x'?[a,cc,z]:[cc,a,z]; pre(id,floor);
+  const [x0,y0]=P(a0,c-t.b/2,0),[x1,y1]=P(a1,c+t.b/2,0);
+  box(Math.min(x0,x1),Math.max(x0,x1),Math.min(y0,y1),Math.max(y0,y1),zb,zt,0xd9c2a7,0.25,'concrete',id);
+  const cs=t.nb===2?[c-t.b/2+40,c+t.b/2-40]:[c];
+  const zs=t.flat?[zb+35]:[zb+30,zt-30];
+  zs.forEach(z=>cs.forEach(cc=>bar([P(a0+25,cc,z),P(a1-25,cc,z)],t.d,null,'lintel',`<b>${key} · ký hiệu 1</b><br>Ø${t.d} thẳng dài ${t.L-50} · ${cs.length*zs.length} cây/lanh tô`,id,false,{k:key,mk:'1'})));
+  spread(a0+75,a1-75,t.nt).forEach(a=>{
+    if(t.nb===2&&!t.flat) bar([P(a,c-t.b/2+25,zb+25),P(a,c+t.b/2-25,zb+25),P(a,c+t.b/2-25,zt-25),P(a,c-t.b/2+25,zt-25)],6,null,'lintelstir',`<b>${key} · ký hiệu 2</b><br>Đai kín Ø6 a150 (150×160) · ${t.nt} cái`,id,true,{k:key,mk:'2'});
+    else if(t.flat) bar([P(a,c-75,zb+60),P(a,c-75,zb+35),P(a,c+75,zb+35),P(a,c+75,zb+60)],6,null,'lintelstir',`<b>${key} · ký hiệu 2</b><br>Đai Ø6 a150 (60/150/60) · ${t.nt} cái`,id,false,{k:key,mk:'2'});
+    else bar([P(a,c-20,zb+30),P(a,c,zb+25),P(a,c,zt-25),P(a,c+20,zt-30)],6,null,'lintelstir',`<b>${key} · ký hiệu 2</b><br>Đai 1 nhánh Ø6 a150 (60/90/60) · ${t.nt} cái`,id,false,{k:key,mk:'2'});
+  });
+  const [tx,ty2]=P(mid,c+(dir==='x'?250:300),0);
+  tag(1,`${cs.length*zs.length}Ø${t.d}`,[tx,ty2,zt+60],LC.lintel,id); tag(2,`Ø6 a150`,[tx,ty2,zb-60],0xa07a52,id);
+  name(key,[tx,ty2,zt+260],id);
+  addElem(id,`${key} · ${STN[st]} · ${dir==='x'?'tường y≈'+c:'tường x≈'+c}`,[Math.min(x0,x1)-400,Math.max(x0,x1)+400,Math.min(y0,y1)-400,Math.max(y0,y1)+400,zb-300,zt+300],
+   `<h2>Lanh tô ${key} · ${STN[st]}</h2><div class="small">${t.b}×${t.h} · dài ${t.L} (lỗ ${ty.replace(/[EF]/,'')} + gối 200 mỗi bên) · KCL-0${st===4?4:st} / KCL-05</div>${sched(key)}
+   <b>Kiểm</b><table><tr><td class="ck">☐ ${cs.length*zs.length}Ø${t.d} dài ${t.L-50}</td></tr><tr><td class="ck">☐ Đai Ø6 a150, ${t.nt} cái</td></tr><tr><td class="ck">☐ Gối lên tường mỗi bên ≥ 200</td></tr></table>`+
+   warn('KCL không ghi cao độ lanh tô: mô hình đặt đáy lanh tô cao hơn sàn 2,2 m. Vị trí đo trên mặt bằng (±25 mm), bản vẽ không ghi kích thước lỗ cửa.'),floor);
+});
+
+// ---------- THANG BỘ (KCS-06) – chỉ có mặt bằng, dựng minh họa
+[1,2,3].forEach(st=>{
+  const id='ST_'+st, floor=FLC[st], z0=LV[st], z1=LV[st+1], zm=(z0+z1)/2; pre(id,floor);
+  const yS=1270, yL=3020, yE=3920;  // chân thang, đầu chiếu nghỉ, mép lỗ
+  const fl=[{x0:8120,x1:9020,ya:yS,za:z0,yb:yL,zb:zm,mk:'2',side:'trái'},{x0:10070,x1:10970,ya:yL,za:zm,yb:yS,zb:z1,mk:'4',side:'phải'}];
+  fl.forEach(f=>{
+    slabIncl([(f.x0+f.x1)/2,f.ya,f.za-100],[(f.x0+f.x1)/2,f.yb,f.zb-100],f.x1-f.x0,100,id);
+    even(f.x0+75,f.x1-75,7).forEach(x=>bar([[x,f.ya,f.za-80],[x,f.yb,f.zb-80]],10,null,'stair',`<b>Thang ${STN[st]} · vế ${f.side} · ký hiệu ${f.mk}</b><br>Ø10 a150 lớp dưới, chạy dọc vế thang`,id,false,{k:'thang',mk:f.mk}));
+    if(f.mk==='2'){const L=Math.hypot(f.yb-f.ya,f.zb-f.za), t=750/L, y2=f.ya+(f.yb-f.ya)*t, z2=f.za+(f.zb-f.za)*t;
+      even(f.x0+75,f.x1-75,7).forEach(x=>bar([[x,f.ya-150,f.za-300],[x,f.ya,f.za-25],[x,y2,z2-25]],10,null,'stair',`<b>Thang ${STN[st]} · vế trái · ký hiệu 1</b><br>Ø10 a150 lớp trên, ngắn ~750 ở chân vế, móc xuống dầm chân thang`,id,false,{k:'thang',mk:'1'}));}
+    for(let i=0;i<8;i++){const t=(i+0.5)/8, y=f.ya+(f.yb-f.ya)*t, z=f.za+(f.zb-f.za)*t; bar([[f.x0+25,y,z-35],[f.x1-25,y,z-35]],10,null,'stair',`<b>Thang · ký hiệu 5</b><br>Thép ngang vế thang, lớp trên (nét đứt)<br><b>Bản vẽ không ghi đường kính, khoảng cách</b>`,id,false,{k:'thang',mk:'5'});}
+  });
+  box(8120,10970,yL,yE,zm-100,zm,0xc9ccd2,0.2,'concrete',id);
+  even(yL+75,yE-75,7).forEach(y=>bar([[8145,y,zm-80],[10945,y,zm-80]],10,null,'stair',`<b>Thang ${STN[st]} · chiếu nghỉ · ký hiệu 3</b><br>Ø10 a150 lớp dưới`,id,false,{k:'thang',mk:'3'}));
+  tag(2,'Ø10 a150 vế trái',[8570,2100,(z0+zm)/2-300],LC.stair,id); tag(4,'Ø10 vế phải',[10520,2100,(zm+z1)/2-300],LC.stair,id); tag(3,'Ø10 a150 chiếu nghỉ',[9545,yE+300,zm],LC.stair,id);
+  if(st===1){ // DT-1
+    box(8020,9120,yS-210,yS+210,z0-400,z0-300,0xc9ccd2,0.2,'concrete',id); box(8020,9120,yS-110,yS+110,z0-300,z0,0xc9ccd2,0.2,'concrete',id);
+    [[yS-70,'b'],[yS+70,'b'],[yS-70,'t'],[yS+70,'t']].forEach(([y,l])=>{const z=l==='b'?z0-360:z0-40, s=l==='b'?1:-1; bar([[8045,y,z+s*250],[8045,y,z],[9095,y,z],[9095,y,z+s*250]],16,null,'stair',`<b>DT-1 · ký hiệu ${l==='b'?1:2}</b><br>2Ø16 ${l==='b'?'dưới':'trên'}, U 250 + 1050 + 250`,id,false,{k:'DT-1',mk:l==='b'?'1':'2'});});
+    even(8170,8970,7).forEach(x=>bar([[x,yS-85,z0-375],[x,yS+85,z0-375],[x,yS+85,z0-125],[x,yS-85,z0-125]],6,null,'stair',`<b>DT-1 · ký hiệu 3</b><br>Đai Ø6 a150 (170×250) · 7 cái`,id,true,{k:'DT-1',mk:'3'}));
+    tag('DT-1','2Ø16 + 2Ø16, đai Ø6 a150',[8570,yS-500,z0-200],LC.stair,id);
+  }
+  name(`Thang ${STN[st]} → ${st===3?'tum':'tầng '+(st+1)}`,[9545,900,zm+600],id);
+  addElem(id,`Thang bộ ${STN[st]} → ${st===3?'tum':'tầng '+(st+1)}`,[8000,11100,1000,4100,z0,z1],
+   `<h2>Thang bộ ${STN[st]} → ${st===3?'tum':'tầng '+(st+1)}</h2><div class="small">KCS-06 · bản thang dày 100 · thép Ø10 a150 (ký hiệu 1, 2, 3)</div>${st===1?sched('DT-1','dầm chân thang DT-1 tại −0,050'):''}`+
+   warn('<b>KCS-06 chỉ có mặt bằng thang</b>: không có mặt cắt, không ghi số bậc, chiều cao bậc, cao độ chiếu nghỉ; ký hiệu 4, 5 không có trong chú thích; không có bảng thống kê bản thang. Mô hình thang chỉ để <b>minh họa</b> (2 vế 900, chiếu nghỉ giữa tầng). <b>Không dùng để đếm thép – xin Kiến Quang mặt cắt thang.</b>'),floor);
+});
+
+// ---------- Tổng hợp
+function SUMMARY(){
+  const sumKey=(pred)=>Object.keys(SCHED).filter(pred).reduce((s,k)=>s+SCHED[k].reduce((a,r)=>a+r[6],0),0);
+  const rows=[['Cột (KCC-08)',sumKey(k=>/^C-/.test(k))],['Dầm (KCB-09, 10)',sumKey(k=>/^[DNPT]-/.test(k))],['Sàn tầng 2, 3, tum, mái (KCS-05)',sumKey(k=>/^SÀN/.test(k))],['Lanh tô (KCL-05)',sumKey(k=>/^LT-/.test(k))],['Dầm thang DT-1 (KCS-06)',sumKey(k=>k==='DT-1')]];
+  const tot=rows.reduce((a,r)=>a+r[1],0);
+  return `<h2>Tổng hợp thép phần thân</h2><table><tr><th>Hạng mục</th><th>kg</th></tr>${rows.map(r=>`<tr><td class="ck">${r[0]}</td><td>${r[1].toFixed(1)}</td></tr>`).join('')}<tr><th>Cộng</th><th>${tot.toFixed(1)}</th></tr></table>
+  <div class="small">Cộng theo từng dòng bảng thống kê. Móng xem bảng KCM-08. Bản thang chưa có bảng thống kê.</div>`+
+  warn('Các điểm cần hỏi Kiến Quang: cột T1 không có chi tiết; mặt cắt thang; chi tiết gia cường công-xôn D-4; P-3 (22 hay 20 rộng), T-3 (10×30 hay 22×30); cao độ sàn tum +10,500 hay +10,550; số đai D-1…D-4 lệch giữa chi tiết và bảng; vị trí nối thép dầm biên 12,87 m.');
+}
+
+
+// ===== Dựng thép gộp
+const cyl=new THREE.CylinderGeometry(1,1,1,8), sph=new THREE.SphereGeometry(1,8,6), up=new THREE.Vector3(0,1,0);
+const baseMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.55,metalness:.25});
+const ZERO=new THREE.Matrix4().makeScale(0,0,0);
+const meshes=[];
+(function build(){
+  const byG={}; BARS.forEach((b,i)=>{b.id=i;(byG[b.group]=byG[b.group]||[]).push(b);});
+  const q=new THREE.Quaternion(), sc=new THREE.Vector3(), pos=new THREE.Vector3(), col=new THREE.Color();
+  for(const g in byG){
+    let nC=0,nS=0; byG[g].forEach(b=>{nC+=b.pts.length-1; if(b.r>=0.0035) nS+=Math.max(0,b.pts.length-2);});
+    const mc=new THREE.InstancedMesh(cyl,baseMat,nC), ms=nS?new THREE.InstancedMesh(sph,baseMat,nS):null;
+    [mc,ms].forEach(m=>{if(!m)return; m.frustumCulled=false; m.userData.barOf=[]; groups[g].add(m); meshes.push(m);});
+    let ic=0,is=0;
+    byG[g].forEach(b=>{
+      col.setHex(b.color);
+      for(let i=0;i<b.pts.length-1;i++){
+        const a=b.pts[i],c=b.pts[i+1],d=c.clone().sub(a),L=d.length();
+        q.setFromUnitVectors(up,L>1e-9?d.clone().normalize():up); pos.copy(a).add(c).multiplyScalar(.5); sc.set(b.r,Math.max(L,1e-6),b.r);
+        const m=new THREE.Matrix4().compose(pos,q,sc); mc.setMatrixAt(ic,m); mc.setColorAt(ic,col); mc.userData.barOf[ic]=b.id; b.inst.push([mc,ic,m]); ic++;
+        if(ms&&i>0&&b.r>=0.0035){const m2=new THREE.Matrix4().compose(a,new THREE.Quaternion(),new THREE.Vector3(b.r,b.r,b.r)); ms.setMatrixAt(is,m2); ms.setColorAt(is,col); ms.userData.barOf[is]=b.id; b.inst.push([ms,is,m2]); is++;}
+      }
+    });
+  }
+})();
+
+// ===== Giao diện
+const ui=document.getElementById('ui'), info=document.getElementById('info'), pick=document.getElementById('pick');
+const fl=document.getElementById('floors');
+FLOORS.forEach(([k,t])=>{const l=document.createElement('label');l.innerHTML=`<input type="checkbox" data-f="${k}" checked> ${t}`;fl.appendChild(l);});
+fl.querySelectorAll('input').forEach(c=>c.onchange=()=>{floorOn[c.dataset.f]=c.checked;applyVis();});
+ui.querySelectorAll('button[data-upto]').forEach(b=>b.onclick=()=>{let on=true;FLOORS.forEach(([k])=>{floorOn[k]=on;fl.querySelector(`input[data-f="${k}"]`).checked=on;if(k===b.dataset.upto)on=false;});applyVis();});
+const ly=document.getElementById('layers'); const lyDiv=document.createElement('div'); lyDiv.className='cols2'; ly.appendChild(lyDiv);
+LAYERS.forEach(([k,t,c])=>{const l=document.createElement('label');l.innerHTML=`<input type="checkbox" data-g="${k}" checked><span class="sw" style="background:${HEX(c)};${k==='tags'?'border:1px solid #1d2b4f':''}"></span>${t}`;lyDiv.appendChild(l);});
+ly.querySelectorAll('input[data-g]').forEach(c=>c.onchange=()=>{groups[c.dataset.g].visible=c.checked;});
+// danh sách cấu kiện theo tầng
+FLOORS.forEach(([k,t])=>{const og=document.createElement('optgroup');og.label=t;
+  Object.keys(ELEM).filter(id=>ELEM[id].floor===k).forEach(id=>{const o=document.createElement('option');o.value=id;o.textContent=ELEM[id].title;og.appendChild(o);});
+  if(og.children.length)pick.appendChild(og);});
+
+let curElem='';
+const KEEP=id=>id==='gm4'?['gm4','capA1','capB1']:[id];
+function elemVisible(e){ if(!e) return true; const el=ELEM[e]; if(!el) return true; if(!floorOn[el.floor]) return false;
+  const iso=document.getElementById('iso').checked&&curElem; if(!iso) return true; return KEEP(curElem).includes(e);}
+function applyVis(){
+  const vis={}; const v=e=>vis[e]!==undefined?vis[e]:(vis[e]=elemVisible(e));
+  BARS.forEach(b=>{const on=v(b.elem); b.inst.forEach(([m,i,mt])=>m.setMatrixAt(i,on?mt:ZERO));});
+  meshes.forEach(m=>m.instanceMatrix.needsUpdate=true);
+  elemObjs.forEach(o=>o.visible=v(o.userData.elem));
+}
+function frame(b){
+  const cx=(b[0]+b[1])/2*S, cy=(b[2]+b[3])/2*S, cz=((b[4]??-1100)+(b[5]??-400))/2*S;
+  const span=Math.max(b[1]-b[0],b[3]-b[2],(b[5]??0)-(b[4]??0))*S; const tall=((b[5]??0)-(b[4]??0))>(b[1]-b[0]); const d=Math.min(16,Math.max(3.6,span*(tall?1.25:0.7)));
+  controls.target.set(cx,cz,cy); const side=cy<2?-1:1;
+  camera.position.set(cx-d*0.45,cz+d*0.55,cy+side*d*0.8);
+}
+function showInfo(h){info.innerHTML='<span class="x" onclick="this.parentNode.style.display=\'none\'">×</span>'+h;info.style.display='block';}
+function select(id){
+  curElem=id; pick.value=id; applyVis();
+  if(!id){info.style.display='none';controls.target.set(7.5,6.2,2);camera.position.set(-9,17.5,-17);return;}
+  frame(ELEM[id].bounds); showInfo(ELEM[id].html);
+}
+pick.onchange=()=>select(pick.value);
+document.getElementById('iso').onchange=applyVis;
+document.getElementById('reset').onclick=()=>select('');
+document.getElementById('ortho').onclick=()=>{const t=controls.target;camera.position.set(t.x,t.y+(curElem?4:22),t.z+0.001);};
+let exploded=false;
+document.getElementById('explode').onclick=e=>{exploded=!exploded;groups.top.position.y=exploded?0.9:0;e.target.classList.toggle('on',exploded);};
+document.getElementById('sum').onclick=()=>showInfo(SUMMARY());
+select('');
+
+const ray=new THREE.Raycaster(), mouse=new THREE.Vector2(); let hl=null, down=null;
+const HL=new THREE.Color(0xff00aa);
+function shown(o){while(o){if(!o.visible)return false;o=o.parent;}return true;}
+renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+renderer.domElement.addEventListener('pointerup',e=>{
+  if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>4)return;
+  mouse.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1); ray.setFromCamera(mouse,camera);
+  const hits=ray.intersectObjects(meshes.filter(shown));
+  if(hl){const c=new THREE.Color(hl.color); hl.inst.forEach(([m,i])=>{m.setColorAt(i,c);m.instanceColor.needsUpdate=true;}); hl=null;}
+  const h=hits.find(h=>h.instanceId!=null&&elemVisible(BARS[h.object.userData.barOf[h.instanceId]].elem));
+  if(!h)return;
+  const b=BARS[h.object.userData.barOf[h.instanceId]]; hl=b;
+  b.inst.forEach(([m,i])=>{m.setColorAt(i,HL);m.instanceColor.needsUpdate=true;});
+  const el=ELEM[b.elem];
+  showInfo(`<div style="background:#fff0fa;border-radius:6px;padding:6px 8px;margin-bottom:8px">${b.info}</div>`+(el?el.html:''));
+});
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+const tmp=new THREE.Vector3();
+(function loop(){requestAnimationFrame(loop);controls.update();renderer.render(scene,camera);
+  const tagsOn=groups.tags.visible;
+  labels.forEach(L=>{
+    let vis=elemVisible(L.elem);
+    if(vis&&L.tag&&!tagsOn) vis=false;
+    if(vis&&camera.position.distanceTo(L.v)>L.maxD) vis=false;
+    if(vis){tmp.copy(L.v).project(camera); vis=tmp.z<1&&Math.abs(tmp.x)<1.05&&Math.abs(tmp.y)<1.05;}
+    L.d.style.display=vis?'block':'none'; L.vis=vis;
+    if(vis){L.sx=(tmp.x+1)/2*innerWidth;L.sy=(1-tmp.y)/2*innerHeight;L.d.style.left=L.sx+'px';}
+  });
+  const placed=[], V2=labels.filter(L=>L.vis);
+  if(V2.length<260) V2.sort((a,b)=>a.sy-b.sy).forEach(L=>{
+    if(!L.w){L.w=L.d.offsetWidth||80;L.h=(L.d.offsetHeight||18)+2;}
+    const w=L.w,h=L.h; let y=L.sy,moved=true,k=0;
+    while(moved&&k++<30){moved=false;for(const p of placed){if(Math.abs(p.x-L.sx)<(p.w+w)/2&&Math.abs(p.y-y)<(p.h+h)/2){y=p.y+(p.h+h)/2;moved=true;}}}
+    L.d.style.top=y+'px'; placed.push({x:L.sx,y,w,h});
+  }); else V2.forEach(L=>L.d.style.top=L.sy+'px');
+})();
+</script></body></html>

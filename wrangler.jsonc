@@ -11,6 +11,7 @@
     { "pattern": "bbuidl.xyz", "custom_domain": true },
     { "pattern": "app.bbuidl.xyz", "custom_domain": true },
     { "pattern": "app-uat.bbuidl.xyz", "custom_domain": true },
-    { "pattern": "app-pilot.bbuidl.xyz", "custom_domain": true }
+    { "pattern": "app-pilot.bbuidl.xyz", "custom_domain": true },
+    { "pattern": "home.bbuidl.xyz", "custom_domain": true }
   ]
 }
