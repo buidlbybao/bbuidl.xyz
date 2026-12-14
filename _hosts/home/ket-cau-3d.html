@@ -61,6 +61,7 @@ const SCHED={"D-1": [["1", 16, "straight 12870", 13350, 2, 4, 84.28, 2], ["2", 1
 // Đơn vị mm. p=[x dọc nhà từ trục 1, y từ trục A sang B, z cao độ (±0.000)]
 const S=0.001;
 const scene=new THREE.Scene(); scene.background=new THREE.Color(0xeef0f3);
+scene.scale.z=-1; // mặt bằng: trục B ở trên giấy = bên TRÁI khi đứng ngoài nhìn vào → lật trục để không bị soi gương
 const camera=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,0.01,300);
 const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setSize(innerWidth,innerHeight); renderer.setPixelRatio(Math.min(2,devicePixelRatio));
 document.body.appendChild(renderer.domElement);
@@ -116,7 +117,7 @@ function slabIncl(p0,p1,w,t,elem){ // bản nghiêng: p0,p1 là tâm mặt dư�
 }
 function label(html,p,cls,elem,color,maxD){
   const d=document.createElement('div'); d.className='lbl '+(cls||''); d.innerHTML=html; if(color) d.style.color=color;
-  document.getElementById('labels').appendChild(d); labels.push({d,v:V(p),elem,tag:cls==='tag',maxD:maxD||1e9});
+  document.getElementById('labels').appendChild(d); labels.push({d,v:V(p).multiply(new THREE.Vector3(1,1,-1)),elem,tag:cls==='tag',maxD:maxD||1e9});
 }
 const MK=n=>`<span class="mk">${n}</span>`;
 let TAGD=6;
@@ -391,10 +392,10 @@ COLP.forEach(cp=>{
     tag('1',txt,[cx,oy,z0+H*0.55],LC.col,id); tag('S1',`Ø6 a100/a200`,[cx+350,oy,z0+300],0x9775fa,id);
     name(`${type} · ${pos.length>2?pos[0]+' trục 3–4':pos}`,[cx,oy,z0+H*0.8],id);
     const notes=[];
-    if(st>=3&&cp[4]===300) notes.push(`Từ ${STN[st]} cột thu nhỏ còn 200×200 (phần ${cp[6]==='L'?'bên trái':'bên phải'} dừng ở sàn dưới).`);
+    if(st>=3&&cp[4]===300) notes.push(`Từ ${STN[st]} cột thu nhỏ còn 200×200 (phần ${cp[6]==='L'?'phía mặt tiền':'phía sau nhà'} dừng ở sàn dưới).`);
     if(st===2&&cp[4]===300) notes.push(`2Ø16 (1a) ở phía bị cắt, chỉ đi hết tầng 2 rồi bẻ móc. Mô hình đặt 1a ở phía cột bị thu (theo logic tiết diện, bản vẽ không ghi rõ phía).`);
     if(type==='C-5') notes.push('Vị trí C-5 (x 6300–6500) chỉ ghi trên KCC-04; KCC-05 không có kích thước định vị.');
-    if(pos==='A4'||pos==='B4') notes.push('Trục 4: tầng 1–2 cột lệch 200 sang trái trục (mép phải cách trục 100), từ tầng 3 còn 200×200 nằm bên phải (7920–8120).');
+    if(pos==='A4'||pos==='B4') notes.push('Trục 4: tầng 1–2 cột lệch 200 về phía mặt tiền (mép phía sau nhà cách trục 100), từ tầng 3 còn 200×200 lùi về phía sau (7920–8120).');
     addElem(id,`Cột ${type} ${pos.length>2?pos[0]+' (trục 3–4)':pos} · ${STN[st]}`,[s.x0-300,s.x0+s.w+300,y0-300,y0+500,z0,z1],
      `<h2>Cột ${type} tại ${pos.length>2?pos[0]+' (giữa trục 3–4)':pos} · ${STN[st]}</h2><div class="small">${s.w}×200 · từ ${LT_LV[st]} đến ${LT_LV[st+1]} · KCC-06/07</div>${sched(key)}
      <b>Kiểm ngoài công trường</b><table>
@@ -703,13 +704,13 @@ function applyVis(){
 function frame(b){
   const cx=(b[0]+b[1])/2*S, cy=(b[2]+b[3])/2*S, cz=((b[4]??-1100)+(b[5]??-400))/2*S;
   const span=Math.max(b[1]-b[0],b[3]-b[2],(b[5]??0)-(b[4]??0))*S; const tall=((b[5]??0)-(b[4]??0))>(b[1]-b[0]); const d=Math.min(16,Math.max(3.6,span*(tall?1.25:0.7)));
-  controls.target.set(cx,cz,cy); const side=cy<2?-1:1;
-  camera.position.set(cx-d*0.45,cz+d*0.55,cy+side*d*0.8);
+  controls.target.set(cx,cz,-cy); const side=cy<2?-1:1;
+  camera.position.set(cx-d*0.45,cz+d*0.55,-(cy+side*d*0.8));
 }
 function showInfo(h){info.innerHTML='<span class="x" onclick="this.parentNode.style.display=\'none\'">×</span>'+h;info.style.display='block';}
 function select(id){
   curElem=id; pick.value=id; applyVis();
-  if(!id){info.style.display='none';controls.target.set(7.5,6.2,2);camera.position.set(-9,17.5,-17);return;}
+  if(!id){info.style.display='none';controls.target.set(7.5,6.2,-2);camera.position.set(-9,17.5,17);return;}
   frame(ELEM[id].bounds); showInfo(ELEM[id].html);
 }
 pick.onchange=()=>select(pick.value);
