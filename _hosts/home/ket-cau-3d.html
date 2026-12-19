@@ -614,31 +614,66 @@ LTS.forEach(([st,ty,dir,c,o0,o1],i)=>{
    warn('KCL không ghi cao độ lanh tô: mô hình đặt đáy lanh tô cao hơn sàn 2,2 m. Vị trí đo trên mặt bằng (±25 mm), bản vẽ không ghi kích thước lỗ cửa.'),floor);
 });
 
-// ---------- THANG BỘ (KCS-06) – chỉ có mặt bằng, dựng minh họa
+// ---------- THANG BỘ (KCS-06) – chỉ có mặt bằng, dựng minh họa thang chữ U ba vế 8 + 5 + 8
+// Giữ nguyên ô lỗ thang KCS-06 (x 8120–10970, y 1270–3920), vế rộng 900, mặt bậc 250.
+// Vế 1 lên theo +y (x 8120–9020) → CN1 (góc trục B) → vế 2 dọc trục B theo +x → CN2 → vế 3 xuống theo −y (x 10070–10970)
+// về dầm T-1 (y 1070–1270). 21 bậc/tầng: tầng 1 cổ bậc 3800/21 = 181, tầng 2–3 cổ bậc 3400/21 = 162.
+function stairIncl(a,b,c,t,elem){ // bản nghiêng: a→b dọc mép mặt trên (mm), c = điểm đối diện a theo bề rộng
+  const A=V(a),B=V(b),d=B.clone().sub(A),L=d.length(), wv=V(c).sub(A), w=wv.length();
+  let u=d.clone().normalize(); const side=wv.normalize(); let n=new THREE.Vector3().crossVectors(side,u);
+  if(n.y<0){n.negate();u.negate();}                       // giữ hệ thuận tay phải, pháp tuyến hướng lên
+  const geo=new THREE.BoxGeometry(L,t*S,w); const m=new THREE.Mesh(geo,mat(0xc9ccd2,0.2));
+  m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(u,n,side));
+  m.position.copy(A).add(B).multiplyScalar(.5).addScaledVector(side,w/2).addScaledVector(n,-t*S/2);
+  const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:0x8899aa})); e.position.copy(m.position); e.quaternion.copy(m.quaternion);
+  const g=new THREE.Group(); g.add(m); g.add(e); groups.concrete.add(g); g.userData.elem=elem; elemObjs.push(g);
+}
 [1,2,3].forEach(st=>{
-  const id='ST_'+st, floor=FLC[st], z0=LV[st], z1=LV[st+1], zm=(z0+z1)/2; pre(id,floor);
-  const yS=1270, yL=3020, yE=3920;  // chân thang, đầu chiếu nghỉ, mép lỗ
-  const fl=[{x0:8120,x1:9020,ya:yS,za:z0,yb:yL,zb:zm,mk:'2',side:'trái'},{x0:10070,x1:10970,ya:yL,za:zm,yb:yS,zb:z1,mk:'4',side:'phải'}];
+  const id='ST_'+st, floor=FLC[st], z0=LV[st], z1=LV[st+1], H=z1-z0, R=H/21, T=250, TS=100; pre(id,floor);
+  const yS=1270, yL=3020, yE=3920, xA=8120, xB=9020, xC=10020, xD=10070, xE=10970;
+  const zc1=z0+8*R, zc2=z0+13*R;  // mặt chiếu nghỉ 1, 2
+  // mỗi vế: o = mép trái chân riser đầu (x,y), dir = hướng đi, n = số mặt bậc, zb = cao độ chân vế, w0/w1 = khoảng ngang theo trục còn lại
+  const fl=[
+    {n:7,zb:z0, ax:'y',s0:yS,sg:1, w0:xA,w1:xB, mk:'2',side:'1 (8 bậc)'},
+    {n:4,zb:zc1,ax:'x',s0:xB,sg:1, w0:yL,w1:yE, mk:'2',side:'2 (5 bậc)'},
+    {n:7,zb:zc2,ax:'y',s0:yL,sg:-1,w0:xD,w1:xE, mk:'4',side:'3 (8 bậc)'},
+  ];
+  const P=(f,s,w,z)=>f.ax==='y'?[w,s,z]:[s,w,z];          // (dọc vế, ngang vế, cao độ) → [x,y,z]
   fl.forEach(f=>{
-    slabIncl([(f.x0+f.x1)/2,f.ya,f.za-100],[(f.x0+f.x1)/2,f.yb,f.zb-100],f.x1-f.x0,100,id);
-    even(f.x0+75,f.x1-75,7).forEach(x=>bar([[x,f.ya,f.za-80],[x,f.yb,f.zb-80]],10,null,'stair',`<b>Thang ${STN[st]} · vế ${f.side} · ký hiệu ${f.mk}</b><br>Ø10 a150 lớp dưới, chạy dọc vế thang`,id,false,{k:'thang',mk:f.mk}));
-    if(f.mk==='2'){const L=Math.hypot(f.yb-f.ya,f.zb-f.za), t=750/L, y2=f.ya+(f.yb-f.ya)*t, z2=f.za+(f.zb-f.za)*t;
-      even(f.x0+75,f.x1-75,7).forEach(x=>bar([[x,f.ya-150,f.za-300],[x,f.ya,f.za-25],[x,y2,z2-25]],10,null,'stair',`<b>Thang ${STN[st]} · vế trái · ký hiệu 1</b><br>Ø10 a150 lớp trên, ngắn ~750 ở chân vế, móc xuống dầm chân thang`,id,false,{k:'thang',mk:'1'}));}
-    for(let i=0;i<8;i++){const t=(i+0.5)/8, y=f.ya+(f.yb-f.ya)*t, z=f.za+(f.zb-f.za)*t; bar([[f.x0+25,y,z-35],[f.x1-25,y,z-35]],10,null,'stair',`<b>Thang · ký hiệu 5</b><br>Thép ngang vế thang, lớp trên (nét đứt)<br><b>Bản vẽ không ghi đường kính, khoảng cách</b>`,id,false,{k:'thang',mk:'5'});}
+    const sA=f.s0, sB=f.s0+f.sg*f.n*T, zA=f.zb, zB=f.zb+f.n*R;  // đường góc trong bậc = mặt trên bản
+    stairIncl(P(f,sA,f.w0,zA),P(f,sB,f.w0,zB),P(f,sA,f.w1,zA),TS,id);   // bản nghiêng, mặt trên qua góc trong bậc
+    // khối bậc (bê tông trong suốt)
+    for(let k=1;k<=f.n;k++){const p0=f.s0+f.sg*(k-1)*T, p1=f.s0+f.sg*k*T, lo=Math.min(p0,p1), hi=Math.max(p0,p1);
+      if(f.ax==='y') box(f.w0,f.w1,lo,hi,f.zb+(k-1)*R,f.zb+k*R,0xc9ccd2,0.12,'concrete',id); else box(lo,hi,f.w0,f.w1,f.zb+(k-1)*R,f.zb+k*R,0xc9ccd2,0.12,'concrete',id);}
+    // thép dọc lớp dưới
+    even(f.w0+75,f.w1-75,7).forEach(w=>bar([P(f,sA,w,zA-80),P(f,sB,w,zB-80)],10,null,'stair',`<b>Thang ${STN[st]} · vế ${f.side} · ký hiệu ${f.mk}</b><br>Ø10 a150 lớp dưới, chạy dọc vế thang`,id,false,{k:'thang',mk:f.mk}));
+    if(f===fl[0]){const L=Math.hypot(sB-sA,zB-zA), t=750/L, s2=sA+(sB-sA)*t, z2=zA+(zB-zA)*t;
+      even(f.w0+75,f.w1-75,7).forEach(w=>bar([P(f,sA-150*f.sg,w,zA-300),P(f,sA,w,zA-25),P(f,s2,w,z2-25)],10,null,'stair',`<b>Thang ${STN[st]} · vế 1 · ký hiệu 1</b><br>Ø10 a150 lớp trên, ngắn ~750 ở chân vế, móc xuống dầm chân thang`,id,false,{k:'thang',mk:'1'}));}
+    const nx=f.n+1; for(let i=0;i<nx;i++){const t=(i+0.5)/nx, sv=sA+(sB-sA)*t, z=zA+(zB-zA)*t; bar([P(f,sv,f.w0+25,z-35),P(f,sv,f.w1-25,z-35)],10,null,'stair',`<b>Thang · ký hiệu 5</b><br>Thép ngang vế thang, lớp trên (nét đứt)<br><b>Bản vẽ không ghi đường kính, khoảng cách</b>`,id,false,{k:'thang',mk:'5'});}
   });
-  box(8120,10970,yL,yE,zm-100,zm,0xc9ccd2,0.2,'concrete',id);
-  even(yL+75,yE-75,7).forEach(y=>bar([[8145,y,zm-80],[10945,y,zm-80]],10,null,'stair',`<b>Thang ${STN[st]} · chiếu nghỉ · ký hiệu 3</b><br>Ø10 a150 lớp dưới`,id,false,{k:'thang',mk:'3'}));
-  tag(2,'Ø10 a150 vế trái',[8570,2100,(z0+zm)/2-300],LC.stair,id); tag(4,'Ø10 vế phải',[10520,2100,(zm+z1)/2-300],LC.stair,id); tag(3,'Ø10 a150 chiếu nghỉ',[9545,yE+300,zm],LC.stair,id);
+  // hai chiếu nghỉ 900 × 900 (CN2 rộng 950 theo x để khớp mép vế 3)
+  [[xA,xB,zc1,'1'],[xC,xE,zc2,'2']].forEach(([a,b,zc,nm])=>{
+    box(a,b,yL,yE,zc-TS,zc,0xc9ccd2,0.2,'concrete',id);
+    even(yL+75,yE-75,7).forEach(y=>bar([[a+25,y,zc-80],[b-25,y,zc-80]],10,null,'stair',`<b>Thang ${STN[st]} · chiếu nghỉ ${nm} · ký hiệu 3</b><br>Ø10 a150 lớp dưới · mặt chiếu nghỉ ${(zc/1000).toFixed(3).replace('.',',')}`,id,false,{k:'thang',mk:'3'}));
+    even(a+75,b-75,7).forEach(x=>bar([[x,yL+25,zc-70],[x,yE-25,zc-70]],10,null,'stair',`<b>Thang ${STN[st]} · chiếu nghỉ ${nm} · ký hiệu 3</b><br>Ø10 a150 lớp dưới, phương còn lại`,id,false,{k:'thang',mk:'3'}));
+  });
+  tag(2,'Ø10 a150 vế 1 · 8 bậc',[8570,2100,z0+4*R-300],LC.stair,id);
+  tag(2,'Ø10 vế 2 · 5 bậc',[9520,yL+450,zc1+2*R-300],LC.stair,id);
+  tag(4,'Ø10 vế 3 · 8 bậc',[10520,2100,zc2+4*R-300],LC.stair,id);
+  tag(3,'CN1',[8570,yE+300,zc1],LC.stair,id); tag(3,'CN2',[10495,yE+300,zc2],LC.stair,id);
   if(st===1){ // DT-1
     box(8020,9120,yS-210,yS+210,z0-400,z0-300,0xc9ccd2,0.2,'concrete',id); box(8020,9120,yS-110,yS+110,z0-300,z0,0xc9ccd2,0.2,'concrete',id);
     [[yS-70,'b'],[yS+70,'b'],[yS-70,'t'],[yS+70,'t']].forEach(([y,l])=>{const z=l==='b'?z0-360:z0-40, s=l==='b'?1:-1; bar([[8045,y,z+s*250],[8045,y,z],[9095,y,z],[9095,y,z+s*250]],16,null,'stair',`<b>DT-1 · ký hiệu ${l==='b'?1:2}</b><br>2Ø16 ${l==='b'?'dưới':'trên'}, U 250 + 1050 + 250`,id,false,{k:'DT-1',mk:l==='b'?'1':'2'});});
     even(8170,8970,7).forEach(x=>bar([[x,yS-85,z0-375],[x,yS+85,z0-375],[x,yS+85,z0-125],[x,yS-85,z0-125]],6,null,'stair',`<b>DT-1 · ký hiệu 3</b><br>Đai Ø6 a150 (170×250) · 7 cái`,id,true,{k:'DT-1',mk:'3'}));
     tag('DT-1','2Ø16 + 2Ø16, đai Ø6 a150',[8570,yS-500,z0-200],LC.stair,id);
   }
-  name(`Thang ${STN[st]} → ${st===3?'tum':'tầng '+(st+1)}`,[9545,900,zm+600],id);
+  const f3=v=>(v/1000).toFixed(3).replace('.',','), sg=v=>(v<0?'−':'+')+f3(Math.abs(v));
+  name(`Thang ${STN[st]} → ${st===3?'tum':'tầng '+(st+1)} · 8 + 5 + 8`,[9545,900,(z0+z1)/2+600],id);
   addElem(id,`Thang bộ ${STN[st]} → ${st===3?'tum':'tầng '+(st+1)}`,[8000,11100,1000,4100,z0,z1],
-   `<h2>Thang bộ ${STN[st]} → ${st===3?'tum':'tầng '+(st+1)}</h2><div class="small">KCS-06 · bản thang dày 100 · thép Ø10 a150 (ký hiệu 1, 2, 3)</div>${st===1?sched('DT-1','dầm chân thang DT-1 tại −0,050'):''}`+
-   warn('<b>KCS-06 chỉ có mặt bằng thang</b>: không có mặt cắt, không ghi số bậc, chiều cao bậc, cao độ chiếu nghỉ; ký hiệu 4, 5 không có trong chú thích; không có bảng thống kê bản thang. Mô hình thang chỉ để <b>minh họa</b> (2 vế 900, chiếu nghỉ giữa tầng). <b>Không dùng để đếm thép – xin Kiến Quang mặt cắt thang.</b>'),floor);
+   `<h2>Thang bộ ${STN[st]} → ${st===3?'tum':'tầng '+(st+1)}</h2><div class="small">Chữ U ba vế <b>8 + 5 + 8 = 21 bậc</b> · cổ bậc ${R.toFixed(1).replace('.',',')} · mặt bậc 250 · vế rộng 900 · bản dày 100 · thép Ø10 a150 (ký hiệu 1, 2, 3)</div>`+
+   `<table><tr><td>Vế 1 (8 bậc)</td><td>${sg(z0)} → CN1 ${sg(zc1)}</td></tr><tr><td>Vế 2 (5 bậc)</td><td>CN1 → CN2 ${sg(zc2)}</td></tr><tr><td>Vế 3 (8 bậc)</td><td>CN2 → sàn ${sg(z1)}</td></tr></table>`+
+   (st===1?sched('DT-1','dầm chân thang DT-1 tại −0,050'):'')+
+   warn('<b>KCS-06 chỉ có mặt bằng thang</b> (2 vế, 1 chiếu nghỉ), không có mặt cắt, số bậc, cao độ chiếu nghỉ. Mô hình đã chia lại thành <b>3 vế 8 + 5 + 8</b> theo yêu cầu chủ nhà (20/12/2026), giữ nguyên lỗ thang, dầm T-1 và DT-1. Vế 2 và chiếu nghỉ 2 chưa có trong bản vẽ: thép vẽ theo vế 1 và chiếu nghỉ, chỉ để <b>minh họa</b>. '+(st===1?'Tầng 1 cao 3.800 nên cổ bậc 181 (dốc hơn tầng trên 162). ':'')+'<b>Không dùng để đếm thép – xin Kiến Quang mặt cắt thang 8 + 5 + 8.</b>'),floor);
 });
 
 // ---------- Tổng hợp
@@ -648,7 +683,7 @@ function SUMMARY(){
   const tot=rows.reduce((a,r)=>a+r[1],0);
   return `<h2>Tổng hợp thép phần thân</h2><table><tr><th>Hạng mục</th><th>kg</th></tr>${rows.map(r=>`<tr><td class="ck">${r[0]}</td><td>${r[1].toFixed(1)}</td></tr>`).join('')}<tr><th>Cộng</th><th>${tot.toFixed(1)}</th></tr></table>
   <div class="small">Cộng theo từng dòng bảng thống kê. Móng xem bảng KCM-08. Bản thang chưa có bảng thống kê.</div>`+
-  warn('Các điểm cần hỏi Kiến Quang: cột T1 không có chi tiết; mặt cắt thang; chi tiết gia cường công-xôn D-4; P-3 (22 hay 20 rộng), T-3 (10×30 hay 22×30); cao độ sàn tum +10,500 hay +10,550; số đai D-1…D-4 lệch giữa chi tiết và bảng; vị trí nối thép dầm biên 12,87 m.');
+  warn('Các điểm cần hỏi Kiến Quang: cột T1 không có chi tiết; mặt cắt thang 8 + 5 + 8; chi tiết gia cường công-xôn D-4; P-3 (22 hay 20 rộng), T-3 (10×30 hay 22×30); cao độ sàn tum +10,500 hay +10,550; số đai D-1…D-4 lệch giữa chi tiết và bảng; vị trí nối thép dầm biên 12,87 m.');
 }
 
 
