@@ -42,6 +42,11 @@
   #view { overflow:hidden; }
   #lyr, #asideTog, #meas { z-index:4; }
   @media (max-width:900px) { body.noaside { grid-template-rows:100vh !important; height:100vh !important; overflow:hidden !important; } }
+  #lyr .walk .row b { width:48px; font-size:11px; color:#666; }
+  #lyr .walk button { margin:1px; }
+  #walkBar { position:absolute; left:50%; top:10px; transform:translateX(-50%); z-index:5; display:none; background:rgba(20,20,20,.86); color:#fff; border-radius:9px; padding:6px 10px; font-size:12.5px; align-items:center; gap:8px; white-space:nowrap; }
+  #walkBar button { font-size:12px; padding:3px 9px; border-radius:6px; }
+  body.walking #walkBar { display:flex; }
   #lyr .row.fl { margin-top:6px; border-top:1px solid var(--line); padding-top:6px; }
   #lyr .row.rm { padding-left:18px; }
   #lyr .row .n { color:var(--mut); font-size:10.5px; }
@@ -76,6 +81,8 @@
       <div class="zn"></div>
       <h4>Công năng <button data-fn-all>bật/tắt tất cả</button></h4>
       <div class="fn"></div>
+      <h4>Đứng trong phòng · tầm mắt 1m65</h4>
+      <div class="walk"></div>
       <h4>Hiện kích thước</h4>
       <div class="dimcfg">
         <div class="row"><label><input type="checkbox" data-dim="room" checked> Phòng: dài × rộng, diện tích</label></div>
@@ -97,6 +104,7 @@
       <div class="mat"><span>Tay vịn</span><button data-k="rail" data-v="walnut" class="on">Óc chó</button><button data-k="rail" data-v="oak">Sồi sáng</button></div>
     </div></div>
   <button id="asideTog">Thông tin ▸</button>
+  <div id="walkBar"><span data-wn></span><span style="opacity:.75">Kéo: nhìn quanh · cuộn hoặc ↑↓: đi · ←→: quay</span><button data-wx>✕ Thoát</button></div>
   <div id="meas"></div>
   <div id="hint">Kéo để xoay · cuộn để phóng to · chuột phải để dời · bấm "chỉ" để xem riêng một tầng, phòng hay công năng</div>
 </div>
@@ -1944,6 +1952,60 @@ view.appendChild(dimR.domElement); window.__dimR = dimR; { const r = view.getBou
   setA(st.noaside ?? small);
   tog.onclick = () => { st.noaside = !document.body.classList.contains('noaside'); save(); setA(st.noaside); };
   if (small && st.lyrMin === undefined) document.getElementById('lyr').classList.add('min');
+}
+// ---------------------------------------------------------------- ĐỨNG TRONG PHÒNG: tầm mắt người cao 1m65 (mắt ≈ 1 550 trên sàn hoàn thiện), 21/12/2026
+{
+  const EYE = 1550;
+  // [tầng, tên, x, y (chỗ đứng), hướng nhìn ban đầu [x, y]]
+  const SPOTS = [
+    [1, 'Khu xe', 2600, 2000, [5300, 2000]], [1, 'Phòng khách', 7300, 2750, [5400, 600]], [1, 'Bếp', 12100, 1300, [13000, 3500]], [1, 'Sau sofa', 7700, 3300, [5400, 1000]],
+    [2, 'Ban công', 1700, 2000, [2600, 2000]], [2, 'Phòng ngủ 1', 4900, 1000, [3200, 3400]], [2, 'Hành lang', 7200, 600, [5600, 600]], [2, 'Lavabo', 7400, 1300, [6700, 2000]], [2, 'Phòng ngủ 2', 12600, 1200, [11500, 3400]],
+    [3, 'Ban công', 1700, 2000, [2600, 2000]], [3, 'Phòng làm việc', 4900, 1100, [2600, 2600]], [3, 'Sảnh', 6000, 1500, [8500, 600]], [3, 'Phòng ngủ 3', 12400, 2000, [11200, 3400]],
+    [4, 'Sân thượng trước', 4500, 2000, [1000, 2000]], [4, 'Sân thượng sau', 12500, 2000, [13900, 2000]],
+  ];
+  const FL = { 1: 'Tầng 1', 2: 'Tầng 2', 3: 'Tầng 3', 4: 'Tum' };
+  const box = document.querySelector('#lyr .walk'); let html = '';
+  for (const st of [1, 2, 3, 4]) html += `<div class="row"><b>${FL[st]}</b><span>${SPOTS.map((o, i) => o[0] === st ? `<button data-wk="${i}">${o[1]}</button>` : '').join('')}</span></div>`;
+  box.innerHTML = html;
+  const bar = document.getElementById('walkBar'), wn = bar.querySelector('[data-wn]');
+  const saved = { fov: camera.fov, rs: controls.rotateSpeed, z: controls.enableZoom, p: controls.enablePan, min: controls.minDistance, max: controls.maxDistance };
+  let on = false, zf = 0;
+  const W = v => V3(v).multiply(scene.scale);
+  const look = (pos, dir) => { camera.position.copy(pos); controls.target.copy(pos).add(dir.setLength(0.05)); controls.update(); };
+  function enter(i) {
+    const [st, name, x, y, t] = SPOTS[i];
+    zf = (st === 4 ? LV[4] : LV[st]) + ST + EYE;
+    if (!on) { on = true; document.body.classList.add('walking'); camera.fov = 72; camera.updateProjectionMatrix();
+      Object.assign(controls, { rotateSpeed: -0.35, enableZoom: false, enablePan: false, minDistance: 0, maxDistance: Infinity }); }
+    wallA.forEach(m => m.visible = true); roof.visible = true;
+    const p = W([x, y, zf]); look(p, W([t[0], t[1], zf]).sub(p));
+    wn.innerHTML = `<b>${FL[st]} · ${name}</b>`;
+  }
+  function exit() {
+    if (!on) return; on = false; document.body.classList.remove('walking');
+    camera.fov = saved.fov; camera.updateProjectionMatrix();
+    Object.assign(controls, { rotateSpeed: saved.rs, enableZoom: saved.z, enablePan: saved.p, minDistance: saved.min, maxDistance: saved.max });
+    const d = controls.target.clone().sub(camera.position).setY(0).normalize();
+    controls.target.copy(camera.position).add(d.multiplyScalar(2.5)); camera.position.add(new THREE.Vector3(0, 1.2, 0)).addScaledVector(d, -2.5); controls.update();
+  }
+  box.addEventListener('click', e => { const b = e.target.closest('[data-wk]'); if (b) enter(+b.dataset.wk); });
+  bar.querySelector('[data-wx]').onclick = exit;
+  // đi: tiến/lùi theo hướng nhìn (giữ tầm mắt), quay trái/phải
+  const step = m => { const d = controls.target.clone().sub(camera.position); d.y = 0; d.normalize().multiplyScalar(m);
+    camera.position.add(d); controls.target.add(d); camera.position.y = controls.target.y = zf * S; controls.update(); };
+  const turn = a => { const d = controls.target.clone().sub(camera.position); d.applyAxisAngle(new THREE.Vector3(0, 1, 0), a); controls.target.copy(camera.position).add(d); controls.update(); };
+  renderer.domElement.addEventListener('wheel', e => { if (!on) return; e.preventDefault(); step(-Math.sign(e.deltaY) * 0.25); }, { passive: false });
+  addEventListener('keydown', e => { if (!on) return;
+    if (e.key === 'ArrowUp' || e.key === 'w') step(0.2); else if (e.key === 'ArrowDown' || e.key === 's') step(-0.2);
+    else if (e.key === 'ArrowLeft' || e.key === 'a') turn(0.12); else if (e.key === 'ArrowRight' || e.key === 'd') turn(-0.12);
+    else if (e.key === 'Escape') exit(); else return; e.preventDefault(); });
+  // chạm 2 ngón trên tablet: chụm/mở = lùi/tiến
+  let pd = 0; renderer.domElement.addEventListener('touchmove', e => { if (!on || e.touches.length !== 2) return;
+    const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); if (pd) step((d - pd) * 0.01); pd = d; }, { passive: true });
+  renderer.domElement.addEventListener('touchend', () => { pd = 0; });
+  // nút chọn góc nhìn khác thì thoát chế độ đứng
+  document.querySelectorAll('[data-view], #lyr .zn button').forEach(b => b.addEventListener('click', () => { if (on && !b.dataset.wk) exit(); }, true));
+  window.__walk = enter;
 }
 renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); window.__dimTick?.(); dimR.render(scene, camera); });
 </script>
