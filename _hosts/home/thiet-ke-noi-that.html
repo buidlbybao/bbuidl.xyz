@@ -1,0 +1,1905 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Thiết kế nội thất · thang 8 + 5 + 8 · Black Galaxy</title>
+<style>
+  :root { --ink:#1d1d1f; --mut:#6b6b70; --line:#e4e1dc; --bg:#f6f4f0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); display:grid; grid-template-columns:1fr 400px; height:100vh; overflow:hidden; }
+  #view { position:relative; min-height:0; }
+  canvas { display:block; width:100%; height:100%; }
+  .grp { background:rgba(255,255,255,.88); backdrop-filter:blur(6px); border:1px solid var(--line); border-radius:10px; padding:6px 8px; display:flex; gap:6px; align-items:center; }
+  .grp b { font-size:12px; color:var(--mut); font-weight:600; margin-right:2px; }
+  button { font:inherit; font-size:12.5px; border:1px solid var(--line); background:#fff; border-radius:7px; padding:4px 9px; cursor:pointer; }
+  button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  #lyr { position:absolute; left:12px; top:12px; width:330px; max-height:calc(100% - 50px); overflow:auto; background:rgba(255,255,255,.95); backdrop-filter:blur(6px); border:1px solid var(--line); border-radius:10px; padding:8px 10px 10px; font-size:12.5px; }
+  #lyr h3 { margin:0; font-size:13.5px; cursor:pointer; user-select:none; display:flex; justify-content:space-between; }
+  #lyr.min .body { display:none; }
+  #lyr h4 { margin:12px 0 5px; font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; color:var(--mut); display:flex; align-items:center; gap:6px; }
+  #lyr button { font-size:11.5px; padding:2px 7px; border-radius:6px; }
+  #lyr h4 button { text-transform:none; letter-spacing:0; font-size:10.5px; padding:1px 6px; }
+  #lyr .btns { display:flex; flex-wrap:wrap; gap:4px; margin-top:8px; }
+  #lyr .row { display:flex; align-items:center; gap:5px; padding:2px 0; }
+  #lyr .row label { display:flex; align-items:center; gap:5px; cursor:pointer; flex:1; min-width:0; }
+  #lyr .sun button.on, #lyr .sun button[data-play].on { background:#222; color:#fff; }
+  #lyr button[data-xray].on, #lyr button[data-meas].on { background:#222; color:#fff; }
+  #meas { position:absolute; display:none; pointer-events:none; background:rgba(20,20,20,.88); color:#fff; font-size:12px; line-height:1.45; padding:6px 9px; border-radius:7px; max-width:260px; z-index:5; }
+  .dlab { background:rgba(255,255,255,.9); border:1px solid #c9c2b6; border-radius:5px; padding:1px 5px; color:#222; white-space:nowrap; font-variant-numeric:tabular-nums; pointer-events:none; line-height:1.25; text-align:center; }
+  .dlab.room { background:rgba(34,34,34,.82); color:#fff; border:0; }
+  .dlab.door { background:rgba(255,244,230,.92); border-color:#e0a060; }
+  /* đóng/mở từng mục (22/12/2026) */
+  .fold-h { cursor:pointer; user-select:none; }
+  .fold-h::before { content:'▾'; display:inline-block; width:14px; color:#999; font-size:.85em; transition:transform .15s; }
+  .fold-h.closed::before { transform:rotate(-90deg); }
+  .fold-b.closed { display:none; }
+  aside .fold-all { float:right; font-size:11.5px; padding:2px 8px; border-radius:6px; margin-top:2px; }
+  #asideTog { position:absolute; right:10px; top:10px; z-index:6; font-size:12px; padding:4px 9px; border-radius:7px; background:rgba(255,255,255,.95); border:1px solid var(--line); cursor:pointer; }
+  body.noaside { grid-template-columns:1fr 0 !important; }
+  body.noaside aside { display:none; }
+  #view { overflow:hidden; }
+  #lyr, #asideTog, #meas { z-index:4; }
+  @media (max-width:900px) { body.noaside { grid-template-rows:100vh !important; height:100vh !important; overflow:hidden !important; } }
+  #lyr .row.fl { margin-top:6px; border-top:1px solid var(--line); padding-top:6px; }
+  #lyr .row.rm { padding-left:18px; }
+  #lyr .row .n { color:var(--mut); font-size:10.5px; }
+  #lyr .row .v { display:flex; gap:3px; } #lyr .row .v button { padding:1px 5px; font-size:10.5px; }
+  #lyr .mat { display:flex; align-items:center; gap:4px; margin:3px 0; } #lyr .mat span { width:52px; color:var(--mut); }
+  #lyr button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  #hint { position:absolute; left:356px; bottom:12px; font-size:12px; color:var(--mut); }
+  aside { overflow:auto; background:#fff; border-left:1px solid var(--line); padding:20px 22px 40px; }
+  h1 { font-size:19px; margin:0 0 2px; } h2 { font-size:14.5px; margin:22px 0 8px; }
+  .sub { color:var(--mut); font-size:12.5px; }
+  table { border-collapse:collapse; width:100%; font-size:12.8px; }
+  td, th { border-bottom:1px solid var(--line); padding:6px 4px; text-align:left; vertical-align:top; }
+  th { color:var(--mut); font-weight:600; font-size:12px; }
+  td.n { text-align:right; white-space:nowrap; }
+  .sw { display:inline-block; width:14px; height:14px; border-radius:3px; vertical-align:-2px; margin-right:6px; border:1px solid rgba(0,0,0,.15); }
+  .note { background:#fbf6ea; border:1px solid #efe1bd; border-radius:8px; padding:8px 10px; font-size:12.5px; margin-top:10px; }
+  ol, ul { padding-left:18px; margin:6px 0; } li { margin:3px 0; }
+  @media (max-width:900px) { body { grid-template-columns:1fr; grid-template-rows:60vh auto; height:auto; overflow:auto; } aside { border-left:0; border-top:1px solid var(--line); } }
+</style>
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="view">
+  <div id="lyr"><h3>Bảng điều khiển <span>▾</span></h3>
+    <div class="body">
+      <div class="btns"><button data-all>Hiện hết</button><button data-only-shell>Chỉ kết cấu + thang</button><button data-mep>Xem điện, đèn</button></div>
+      <h4>Toàn nhà</h4>
+      <div class="btns"><button data-view="tren">Nhìn từ trên</button><button data-view="ben">Cắt dọc (phía trục A)</button><button data-xray>Tường mờ</button><button data-meas class="on">Bấm vật thể xem kích thước</button></div>
+      <h4>Khu vực <button data-zn-all>bật/tắt tất cả</button></h4>
+      <div class="zn"></div>
+      <h4>Công năng <button data-fn-all>bật/tắt tất cả</button></h4>
+      <div class="fn"></div>
+      <h4>Hiện kích thước</h4>
+      <div class="dimcfg">
+        <div class="row"><label><input type="checkbox" data-dim="room" checked> Phòng: dài × rộng, diện tích</label></div>
+        <div class="row"><label><input type="checkbox" data-dim="furn" checked> Đồ nội thất, tủ, thiết bị: dài × rộng × cao</label></div>
+        <div class="row"><label><input type="checkbox" data-dim="door"> Cửa, cổng: rộng × cao</label></div>
+        <div class="row"><label><input type="checkbox" data-dim="small"> Cả vật nhỏ (dưới 400)</label></div>
+        <div class="row"><span style="width:58px">Cỡ chữ</span><input type="range" min="9" max="15" step="1" value="11" data-dimfs style="flex:1"></div>
+      </div>
+      <h4>Nắng · mặt tiền hướng Tây Bắc (TP.HCM)</h4>
+      <div class="sun">
+        <div class="btns"><button data-day="80">21/3</button><button data-day="172">21/6 (hè)</button><button data-day="266">23/9</button><button data-day="355">21/12 (đông)</button><button data-day="today">Hôm nay</button></div>
+        <div class="row" style="margin-top:6px"><button data-play style="width:58px">▶ Chạy</button><input type="range" min="330" max="1110" step="5" value="900" data-hr style="flex:1"><b data-hrv style="width:42px;text-align:right">15:00</b></div>
+        <div class="row"><label><input type="checkbox" data-nb checked> Nhà hai bên (cao như nhà mình, chắn nắng hông)</label></div>
+        <div class="row"><label><input type="checkbox" data-sunon checked> Bật mô phỏng nắng</label></div>
+        <div data-sunv style="margin-top:4px;line-height:1.45;color:#333"></div>
+      </div>
+      <h4>Vật liệu thang</h4>
+      <div class="mat"><span>Cổ bậc</span><button data-k="riser" data-v="white" class="on">Trắng</button><button data-k="riser" data-v="black">Black Galaxy</button></div>
+      <div class="mat"><span>Tay vịn</span><button data-k="rail" data-v="walnut" class="on">Óc chó</button><button data-k="rail" data-v="oak">Sồi sáng</button></div>
+    </div></div>
+  <button id="asideTog">Thông tin ▸</button>
+  <div id="meas"></div>
+  <div id="hint">Kéo để xoay · cuộn để phóng to · chuột phải để dời · bấm "chỉ" để xem riêng một tầng, phòng hay công năng</div>
+</div>
+<aside>
+  <h1><a href="/" style="color:inherit;text-decoration:none">← Home</a> · Thiết kế nội thất</h1>
+  <div class="sub">Thang chữ U ba vế 8 + 5 + 8 · dựng đúng theo mô hình kết cấu 3D (<a href="/ket-cau-3d">home.bbuidl.xyz/ket-cau-3d</a>) · phong cách theo ảnh tham khảo · 20/12/2026</div>
+
+  <h2>Diện tích sàn từng phòng</h2>
+  <div class="sub">Lọt lòng, đo giữa mặt trong tường (bỏ qua cột lồi, chưa trừ đồ cố định). Mọi phòng rộng ngang nhà 3 820 (y 100 → 3 920) trừ khi ghi khác. Kích thước từng vật thể: bấm vào vật trong khung 3D (bật nút "Bấm vật thể xem kích thước"); nút "Tường mờ" để nhìn xuyên tường.</div>
+  <table style="margin-top:8px">
+    <tr><th>Phòng</th><th>Vị trí · dài × rộng (mm)</th><th>m²</th></tr>
+    <tr><td colspan="3" style="background:#f3f0ea"><b>Tầng 1</b> · tổng lọt lòng ≈ <b>52,40 m²</b></td></tr>
+    <tr><td>Khu xe, cổng</td><td>x 0 → 5 300 · <b>5 300 × 3 820</b> · gồm 1 000 sân trước không mái (x 0 → 1 000)</td><td>20,25</td></tr>
+    <tr><td>Phòng khách</td><td>x 5 400 → 8 120 · <b>2 720 × 3 820</b> · thông với sảnh thang</td><td>10,39</td></tr>
+    <tr><td>Sảnh + cầu thang</td><td>x 8 120 → 10 970 · <b>2 850 × 3 820</b> · gồm ô thang 2 850 × 2 650</td><td>10,89</td></tr>
+    <tr><td>Bếp, ăn</td><td>x 10 970 → 13 818 · <b>2 848 × 3 820</b> · kể cả phần tủ bếp, tủ lạnh</td><td>10,88</td></tr>
+    <tr><td colspan="3" style="background:#f3f0ea"><b>Tầng 2</b> · tổng lọt lòng ≈ <b>45,89 m²</b></td></tr>
+    <tr><td>Ban công</td><td>x 1 110 → 2 400 · <b>1 290 × 3 820</b> · tính từ mặt trong tường lan can</td><td>4,93</td></tr>
+    <tr><td>Phòng ngủ 1</td><td>x 2 600 → 5 400 · <b>2 800 × 3 820</b> + hốc cửa x 5 400 → 6 250 · y 100 → 1 130 (850 × 1 030) · <b>hình chữ L</b></td><td>11,57</td></tr>
+    <tr><td>Hành lang</td><td>x 6 350 → 7 920 · y 100 → 1 130 · <b>1 570 × 1 030</b></td><td>1,62</td></tr>
+    <tr><td>WC A</td><td>x 5 500 → 6 500 · y 1 230 → 2 695 · <b>1 000 × 1 465</b></td><td>1,47</td></tr>
+    <tr><td>Lavabo</td><td>x 6 600 → 7 920 · y 1 230 → 2 695 · <b>1 320 × 1 465</b> · mở ra hành lang</td><td>1,93</td></tr>
+    <tr><td>WC B</td><td>x 6 350 → 7 920 · y 2 795 → 3 920 · <b>1 570 × 1 125</b></td><td>1,77</td></tr>
+    <tr><td>Bồn cây giếng trời</td><td>x 5 500 → 6 250 · y 2 795 → 3 920 · <b>750 × 1 125</b></td><td>0,84</td></tr>
+    <tr><td>Sảnh + cầu thang</td><td>x 8 020 → 10 970 · <b>2 950 × 3 820</b> · gồm lỗ thang</td><td>11,27</td></tr>
+    <tr><td>Phòng ngủ 2</td><td>x 11 070 → 13 818 · <b>2 748 × 3 820</b></td><td>10,50</td></tr>
+    <tr><td colspan="3" style="background:#f3f0ea"><b>Tầng 3</b> · tổng lọt lòng ≈ <b>46,00 m²</b></td></tr>
+    <tr><td>Ban công</td><td>x 1 110 → 2 400 · <b>1 290 × 3 820</b></td><td>4,93</td></tr>
+    <tr><td>Phòng làm việc</td><td>x 2 600 → 5 298 · <b>2 698 × 3 820</b></td><td>10,31</td></tr>
+    <tr><td>Sảnh, hành lang</td><td>x 5 398 → 6 599 · y 100 → 2 895 và x 6 699 → 7 920 · y 100 → 1 120 · <b>hình chữ L</b></td><td>4,60</td></tr>
+    <tr><td>Giặt sấy + kho</td><td>x 6 699 → 7 920 · y 1 220 → 3 920 và hốc kho x 6 400 → 6 699 · <b>hình chữ L</b></td><td>3,57</td></tr>
+    <tr><td>Giếng trời</td><td>x 5 398 → 6 300 · y 2 995 → 3 920 · <b>902 × 925</b> · lỗ sàn 800 × 800</td><td>0,83</td></tr>
+    <tr><td>Sảnh + cầu thang</td><td>x 8 020 → 10 970 · <b>2 950 × 3 820</b> · gồm lỗ thang</td><td>11,27</td></tr>
+    <tr><td>Phòng ngủ 3</td><td>x 11 070 → 13 818 · <b>2 748 × 3 820</b></td><td>10,50</td></tr>
+    <tr><td colspan="3" style="background:#f3f0ea"><b>Tum, mái</b> · tổng lọt lòng ≈ <b>46,99 m²</b></td></tr>
+    <tr><td>Sân thượng trước</td><td>x 1 110 → 7 919 · <b>6 809 × 3 820</b> · đoạn x 6 300 → 7 919 có mái che</td><td>26,01</td></tr>
+    <tr><td>Buồng thang</td><td>x 8 119 → 10 970 · <b>2 851 × 3 820</b></td><td>10,89</td></tr>
+    <tr><td>Sân thượng sau</td><td>x 11 170 → 13 810 · <b>2 640 × 3 820</b></td><td>10,08</td></tr>
+    <tr><td colspan="2"><b>Tổng 4 tầng (lọt lòng)</b></td><td><b>191,29</b></td></tr>
+  </table>
+  <div class="note">Diện tích xây dựng (phủ bì): tầng 1 13,92 × 4,02 ≈ 55,96 m²; tầng 2, 3 (x 1 000 → 13 920) 12,92 × 4,02 ≈ 51,94 m² mỗi tầng. Sân sau và WC phía sau trục 7 chưa có trong mô hình.</div>
+
+  <h2>Theo kết cấu</h2>
+  <table>
+    <tr><th>Cấu kiện</th><th>Kích thước trong mô hình</th></tr>
+    <tr><td>Toàn bộ khung</td><td>Lấy nguyên từ mô hình kết cấu 3D: 82 cấu kiện, gồm cột C-1…C-5 (đủ 4 tầng, thu tiết diện từ tầng 3) và dầm D-1…D-5, N-1, P-1…P-4, T-1…T-3. Sàn 2, 3, tum dày 120 (x 1 000 → 13 920, công-xôn 1 400), có lỗ thang và lỗ hộp kỹ thuật 800 × 800. Sàn mái x 6 300 → 11 170 có lỗ mái 600 × 1 350. Có đủ 18 lanh tô KCL. Tường ngăn và lỗ cửa dựng theo tuyến lanh tô, kết hợp mặt bằng bố trí PA1. Vị trí tường không có lanh tô là đo trên bản vẽ, sai số khoảng ±100.</td></tr>
+    <tr><td>Lỗ thang (KCS-06)</td><td>x 8 120 → 10 970 · y 1 270 → 3 920</td></tr>
+    <tr><td>Vế 1 · vế 2 · vế 3</td><td>x 8 120–9 020 · y 3 020–3 920 · x 10 070–10 970, rộng 900, mặt bậc 250</td></tr>
+    <tr><td>CN1 · CN2</td><td>900 × 900 · 950 × 900, bản 100</td></tr>
+    <tr><td>Bản thang</td><td>BTCT 100, mặt trên qua góc trong bậc</td></tr>
+    <tr><td>Chân thang tầng 1</td><td>DT-1 tại −0,050 (y 1 060 → 1 480)</td></tr>
+    <tr><td>Đầu vế 3 mỗi tầng</td><td>gối dầm T-1 (tầng 2, 3) / T-2 (tum), 200 × 350, y 1 070 → 1 270</td></tr>
+    <tr><td>Cạnh trục B</td><td>dầm D-2/D-4 đoạn 4–5 rộng 100 (y 3 920 → 4 020), cột C-3 trục 4 và 5</td></tr>
+  </table>
+  <table style="margin-top:8px">
+    <tr><th>Tầng thang</th><th class="n">Cổ bậc</th><th class="n">CN1</th><th class="n">CN2</th><th class="n">Lên sàn</th></tr>
+    <tr><td>1: −0,050 →</td><td class="n">181</td><td class="n">+1,398</td><td class="n">+2,302</td><td class="n">+3,750</td></tr>
+    <tr><td>2: +3,750 →</td><td class="n">162</td><td class="n">+5,045</td><td class="n">+5,855</td><td class="n">+7,150</td></tr>
+    <tr><td>3: +7,150 →</td><td class="n">162</td><td class="n">+8,445</td><td class="n">+9,255</td><td class="n">+10,550</td></tr>
+  </table>
+  <div class="note">Cao độ trên là <b>mặt bê tông</b> theo mô hình kết cấu. Đá dày 20 và lớp keo/vữa sẽ cộng thêm lên mọi mặt bậc, chiếu nghỉ và sàn như nhau. Như vậy 21 bậc vẫn cao đều, miễn là gạch sàn các tầng cũng dày tương đương (khoảng 20 + 20). Nếu gạch sàn dày khác thì bậc đầu và bậc cuối sẽ lệch, cần báo thợ trước khi đổ thang.</div>
+
+  <h2>Rà soát (20/12/2026)</h2>
+  <ol>
+    <li><b>Chiếu nghỉ chưa có gối đỡ — quan trọng nhất.</b> KCS-06 vẽ thang 2 vế, 1 chiếu nghỉ. Chia 8 + 5 + 8 thì CN1, vế 2, CN2 nằm dọc trục B, mà dưới đó chỉ có tường gạch 100. Mô hình không vẽ dầm dưới thang, nên <b>Kiến Quang phải chọn cách đỡ trước khi đổ thang</b>: ngàm vào cột B4, B5, dầm giấu trong tường trục B, hoặc cách khác.</li>
+    <li><b>Tường gạch trên vế 3 tầng trệt:</b> gầm thang để trống, nên tường xây ngay trên mép ngoài vế 3 và CN2. Lòng thang đoạn này còn khoảng 800. Cần Kiến Quang kiểm tra bản thang 100 có chịu thêm được tải tường không.</li>
+    <li><b>Tầng 1 bậc dốc:</b> cổ bậc 181, mặt bậc 250, dốc khoảng 36°. Bản hồ sơ cũ là 171 × 270. Lỗ thang cố định 2 850 nên không tăng được số bậc, trừ khi làm bậc rẻ quạt ở chiếu nghỉ. Tầng 2–3 (162) thoải mái hơn.</li>
+    <li><b>Phía bếp:</b> bản trước vẽ vách song kịch trần. Lý do mình đưa ra lúc đó (không lắp được tay vịn) là sai: chỉ cần bắt lan can trên mặt bậc thay vì bắt hông. Đã đổi lại thành lan can thường, phía bếp vẫn nhìn thông như ảnh.</li>
+    <li><b>Chiều cao đầu người:</b> từ mũi bậc tới đáy vế phía trên còn khoảng 3,1 m (tầng 2–3) và 3,5 m (tầng 1), vì vế phía trên luôn nằm đúng phía trên vế cùng số. Không vướng dầm T-1 (đáy +3,400 nằm ngoài lỗ thang).</li>
+    <li><b>Lối đi khách → bếp</b> dọc trục A còn khoảng 1,07 m (y 200 → 1 270), qua cột A4, A5.</li>
+  </ol>
+
+  <h2>Tủ gầm thang tầng 1</h2>
+  <table>
+    <tr><th>Mảng</th><th>Vị trí, kích thước</th></tr>
+    <tr><td><b>A</b> dưới CN1 + vế 2</td><td>Dọc tường trục B, x 8 140 → 10 000 (dài 1 860), sâu 700, mặt cánh y 3 220 thẳng mặt tủ lạnh. Cao 1 270 dưới CN1, vát lên khoảng 1 950 ở sát tủ lạnh. 4 cánh khoảng 465, quay ra giếng thang và trục A. Dùng làm tủ giày, đồ gia dụng, kho.</td></tr>
+    <tr><td><b>B</b> dưới vế 1</td><td>x 8 140 → 9 000, y 2 060 → 3 200, mặt cánh x 9 000 quay ra giếng thang. Cao từ khoảng 370 ở đầu thấp lên 1 270 dưới CN1. 2 cánh vát, ngăn kéo sâu 840.</td></tr>
+    <tr><td>Vật liệu</td><td>Veneer óc chó vân đứng như tủ bếp, cánh nhấn mở không tay nắm, chân lùi 100 sơn greige, LED hắt chân mảng A. Đỉnh tủ cách bụng thang 30, nẹp silicon.</td></tr>
+    <tr><td>Lưu ý</td><td>Gầm vế 3 (sát bếp) vẫn để trống làm chỗ đứng lấy đồ tủ lạnh. Mảng B nằm trên khu bể ngầm: nếu nắp thăm rơi vào đây thì đáy tủ làm tấm rời tháo được.</td></tr>
+  </table>
+
+  <h2>Vật liệu</h2>
+  <table>
+    <tr><th>Hạng mục</th><th>Đề xuất</th></tr>
+    <tr><td>Mặt bậc + chiếu nghỉ</td><td><span class="sw" style="background:#111;box-shadow:inset 2px 2px 0 -1px #c9a46a"></span><b>Đá kim sa Black Galaxy</b> (granite Ấn Độ), mài bóng, dày 20. Mũi bậc nhô 30, vát cạnh 3 × 3, khoét 2 rãnh chống trượt cách mũi 30.</td></tr>
+    <tr><td>Cổ bậc</td><td><span class="sw" style="background:#f3f1ec"></span><b>Phương án A (như ảnh):</b> sơn trắng ngà hoặc đá trắng dày 15, lùi 5 so với mép đá mặt bậc.<br><span class="sw" style="background:#111"></span><b>Phương án B:</b> Black Galaxy cùng lô, dày 15. Thang trông nặng hơn, đỡ lộ vết giày.</td></tr>
+    <tr><td>Lan can</td><td><span class="sw" style="background:#1b1b1b"></span>Song đứng thép hộp 14 × 14, sơn tĩnh điện <b>đen mờ</b>, 2 song mỗi bậc, bắt hông bản thang (chừa trọn mặt đá), cao 900 tính từ mũi bậc. Tầng 1: mặt trước có lan can phía trên thang, dưới thang xây tường. <b>Tầng 2, 3 và tum: mặt trước và mặt sau xây tường kín, không có tay vịn phía ngoài.</b> Phía giếng thang các tầng đều giữ lan can + tay vịn. Quanh lỗ thang tầng tum cao 1 000.</td></tr>
+    <tr><td>Phía bếp (cả 3 tầng)</td><td><span class="sw" style="background:#ebe6de"></span><b>Tường gạch 100 xây trên mép ngoài vế 3 và CN2</b> (lòng thang còn 800). Cả 3 tầng làm giống nhau: chân tường chạy theo CN2 và vế 3, đầu tường kín lên đáy sàn tầng 2, giữa dầm T-1 và cột B5. Trát sơn trắng, không làm lan can. <b>Dưới gầm thang để trống</b> (riêng tầng 1 làm hệ tủ gầm thang: tủ lạnh dưới CN2, tủ kho dưới vế 3, xem mục Bếp tầng 1). Tầng 2, 3 và tum có lan can 1 000 dọc mép sàn phía bếp vì bên dưới là gầm thang trống.</td></tr>
+    <tr><td>Tay vịn</td><td><span class="sw" style="background:#4a2f1f"></span><b>Gỗ óc chó</b> (hoặc gỗ tần bì nhuộm óc chó) 45 × 60, bo R10, phủ PU mờ, chạy liền qua chiếu nghỉ như ảnh. Nếu muốn hợp tông nội thất gỗ sáng thì chuyển sang <span class="sw" style="background:#b98b5e"></span>sồi.</td></tr>
+    <tr><td>Hông + bụng thang</td><td>Trát phẳng, sơn trắng ngà. Hông bản thang chạy chỉ đen 10 dọc mép dưới cho khớp màu lan can.</td></tr>
+    <tr><td>Trần</td><td><span class="sw" style="background:#f7f5f1"></span><b>Trần thạch cao</b> khung xương chìm, hạ <b>500</b> dưới mặt sàn bê tông trên (chủ nhà chốt 21/12/2026) để che dầm T-1, D-1, D-2 và chừa chỗ ống, điều hoà. Quanh lỗ thang bo viền thạch cao thẳng đứng xuống tới mặt trần. Đáy trần: tầng 1 +3,240, tầng 2 +6,640, tầng 3 +10,040. Thông thủy từ sàn hoàn thiện: tầng 1 khoảng 3,27 m, tầng 2 và 3 khoảng 2,87 m.</td></tr>
+    <tr><td>Tường</td><td><b>Tầng 1:</b> mặt trước (phía phòng khách) tường dưới vế 1 + CN1; mặt sau (phía bếp) tường trên vế 3 + CN2. <b>Tầng 2, 3, tum:</b> mặt trước và mặt sau tường gạch 100 kín từ sàn lên trần. Tường bao trục A và trục B xây kín. Mô hình chỉ dựng đoạn từ trục 3 tới trục 6 quanh thang.</td></tr>
+    <tr><td>Đèn</td><td>Đèn hắt chân bậc âm tường trục B (2 700 K) mỗi 2 bậc. Có thể dùng thêm 1 dải LED dưới mũi đá chiếu nghỉ.</td></tr>
+  </table>
+
+  <h2>Khối lượng ước tính (3 tầng thang)</h2>
+  <table>
+    <tr><th>Hạng mục</th><th class="n">Mỗi tầng</th><th class="n">Cả 3 tầng</th></tr>
+    <tr><td>Đá mặt bậc 900 × 280 × 20</td><td class="n">18 tấm · 4,54 m²</td><td class="n">54 tấm · 13,6 m²</td></tr>
+    <tr><td>Đá chiếu nghỉ (900 × 900, 950 × 900)</td><td class="n">2 tấm · 1,67 m²</td><td class="n">6 tấm · 5,0 m²</td></tr>
+    <tr><td><b>Tổng Black Galaxy mặt bậc (+10 % hao hụt)</b></td><td class="n"></td><td class="n"><b>≈ 20,5 m²</b></td></tr>
+    <tr><td>Cổ bậc 900 × 181 (tầng 1), 900 × 162 (tầng 2–3)</td><td class="n">21 tấm · 3,4 / 3,1 m²</td><td class="n">63 tấm · 9,5 m²<br>(PA B: thêm ≈ 10,5 m² đá)</td></tr>
+    <tr><td>Tay vịn + lan can phía giếng thang</td><td class="n">≈ 7,3 m</td><td class="n">≈ 22 m</td></tr>
+    <tr><td>Tay vịn phía ngoài vế 1 + CN1 (chỉ tầng 1)</td><td class="n"></td><td class="n">≈ 3 m</td></tr>
+    <tr><td>Tường gạch 100 mặt trước (T1 dưới thang; T2, T3, tum kín)</td><td class="n">2,4 / 8,4 m²</td><td class="n">≈ 27,6 m² (trát 2 mặt ≈ 55 m²)</td></tr>
+    <tr><td>Tường gạch 100 mặt sau phía bếp (T1 trên thang; T2, T3, tum kín)</td><td class="n">2,3 / 9,0 m²</td><td class="n">≈ 29,6 m² (trát 2 mặt ≈ 59 m²)</td></tr>
+    <tr><td>Lan can 1 000 mép lỗ thang phía giếng (sàn 2, 3, tum)</td><td class="n">≈ 1 m</td><td class="n">≈ 3,9 m</td></tr>
+  </table>
+  <div class="note">Khối lượng tính theo hình học mô hình (vế 900, mặt bậc 250, 21 bậc). Đây là số để hỏi giá, chưa phải số đặt hàng. Thợ đá cần đo lại thực tế sau khi đổ bê tông thang. Bản vẽ kiến trúc chưa thể hiện tường hay lan can hai bên thang. Mô hình giả định hai bên mở, chỉ có tường trục B.</div>
+
+  <h2>Chi tiết cần chốt với thợ</h2>
+  <ol>
+    <li><b>Cao độ thô:</b> mặt bê tông bậc phải thấp hơn cốt hoàn thiện 20 (đá) + 20 (vữa/keo) = 40. Bậc đầu và bậc cuối ăn theo cốt sàn hoàn thiện để <b>21 bậc cao đều nhau</b>: tầng 1 là 181, tầng 2–3 là 162.</li>
+    <li><b>Chọn đá:</b> chọn cả lô một lần, đủ 54 + 6 tấm (và 63 tấm nếu làm PA B). Black Galaxy mỗi lô một mật độ kim sa khác nhau, xếp tấm thử trước khi dán.</li>
+    <li><b>Chống trượt:</b> đá đen mài bóng rất trơn khi ướt, nên bắt buộc có rãnh chống trượt ở mũi bậc. Hoặc làm mặt <b>honed</b> (mài mờ) cho mặt bậc và để bóng ở chiếu nghỉ.</li>
+    <li><b>Lan can:</b> khe giữa hai song là 111 mm. Nếu nhà có trẻ nhỏ, nên tăng lên 3 song mỗi bậc để khe ≤ 100. Lan can quanh lỗ thang tầng trên nên cao 1 000–1 100.</li>
+    <li><b>Bắt song:</b> bắt hông thì phải chừa bát thép hoặc bản mã khi đổ bê tông, hoặc khoan nở hóa chất sau. Phải chốt trước khi tô trát.</li>
+    <li><b>Thứ tự:</b> đổ thang → trát hông → ốp đá (che chắn kỹ) → lắp lan can → lắp tay vịn gỗ → sơn hoàn thiện, dán lại băng keo bảo vệ mũi đá.</li>
+  </ol>
+
+  <h2>Phòng khách tầng 1</h2>
+  <div class="sub">Phương án 2 (21/12/2026): <b>sofa tựa tường trục B, TV trên tường trục A</b>. Vùng x 5 400 (vách kính khu xe) → 7 820 (mặt cột A4, B4; tường dưới thang mặt x 8 020 từ y ≈ 1 441), y 200 → 3 820 tính theo mặt cột. Rộng 2,42 × sâu 3,62 m. Sàn hoàn thiện −0,030, đáy trần +3 240. Góc nhìn: trong bảng khu vực, dòng "Phòng khách", bấm 👁 "tường TV" hoặc "sofa".</div>
+  <table style="margin-top:8px">
+    <tr><th>Hạng mục</th><th>Vị trí · kích thước</th></tr>
+    <tr><td>Vì sao chọn</td><td>Đã so 5 phương án. <b>PA1</b> (TV tường B, sofa quay lưng ra lối đi): xem TV tốt (≈ 2 m) nhưng sau lưng sofa là lối đi, cửa vào nằm phía sau bên trái. <b>PA3</b> (xây kín lan can làm vách TV): mất lan can và ánh sáng cầu thang, sofa phải quay lưng ra vách kính. <b>PA4</b> (sofa chữ L): chật với phòng rộng 2,4 m. <b>PA5</b> (sofa lưng vào vách kính): TV che cầu thang. <b>PA2</b> được chọn: sofa tựa tường đặc, nhìn ra cửa vào và cầu thang. Vào nhà thấy mặt sofa chứ không thấy lưng ghế. Đổi lại, người đi lại sẽ đi ngang trước TV.</td></tr>
+    <tr><td><b>Cửa vào từ khu xe</b></td><td>Tấm kính sát trục A, y 586 → 1 519 (thông thủy ≈ 930), làm <b>cửa lùa 1 cánh</b> khung nhôm đen, kính trong. Ray treo trên mặt tường phía phòng khách (x 5 400 → 5 460, y 556 → 2 490). Cánh trượt về sau tấm kính giữa (y 1 519 → 2 452), không quét vào sàn, không vướng xe. Công tắc phòng khách 4 phím đặt cạnh mép cửa (y 400, cao 1 300). Hai tấm kính còn lại cố định.</td></tr>
+    <tr><td>Lối đi chung</td><td>Từ cửa lùa tới chân thang và lối bếp: sàn trống <b>y 500 → 1 700</b> (từ mép kệ TV tới mép thảm), rộng ≈ 1 200. Qua cột A4 tới chân thang còn y 200 → 1 441. Không có đồ nào cắt ngang lối đi, cây đặt sau mép bậc 1.</td></tr>
+    <tr><td><b>Sofa</b></td><td>3 chỗ 2 000 × 900, x 5 760 → 7 760, y 2 900 → 3 800. Đệm ngồi +440, tựa +800, tay +600 (rộng 150), chân thép đen 100. Vải greige dệt thô, áo tháo giặt được. Phía vách kính còn 360 cho đèn sàn, phía thang 60 tới cột B4.</td></tr>
+    <tr><td>Vách lam sau sofa</td><td>Lấp hốc tường trục B giữa cột B3 và B4 (x 5 600 → 7 820, y 3 820 → 3 920), mặt lam phẳng với mặt cột. Lam <b>óc chó</b> 40 × 20 bước 60 trên nền gỗ tối, sàn → trần. 3 spot rọi lướt từ trên xuống (y 3 650).</td></tr>
+    <tr><td><b>Tường TV</b></td><td>Lấp hốc tường trục A giữa cột A3 và A4 (x 5 600 → 7 820, y 100 → 200) bằng <b>đá nung kết sáng</b> (cùng loại đá bếp), mạch đứng nằm sau TV. TV <b>75"</b> treo sát tường, x 5 870 → 7 550, đáy +620, đỉnh +1 580, tâm +1 100. LED hắt sau TV 2 700 K.</td></tr>
+    <tr><td>Kệ TV treo</td><td>x 5 800 → 7 620, sâu 300 (y 200 → 500), đáy +300, đỉnh +520. Veneer óc chó vân đứng, 3 cánh lật nhấn mở. LED hắt dưới đáy kệ. Ổ cắm, ổ TV/LAN đặt dưới kệ (cao 200), dây đi trong ống âm tường lên sau TV.</td></tr>
+    <tr><td><b>Khoảng xem TV</b></td><td>Từ mắt người ngồi (y ≈ 3 300, cao ≈ 1 100) tới mặt TV (y 235): <b>≈ 3,05 m</b>. Ứng với góc nhìn 30° (chuẩn SMPTE) cho TV 75". Dùng 65" vẫn ổn (≈ 1,8 lần đường chéo). Ánh sáng từ vách kính chiếu ngang, không chói vào màn hình.</td></tr>
+    <tr><td>Bàn trà, thảm, đôn</td><td>Bàn trà 1 200 × 600 cao 400, x 6 160 → 7 360, y 1 900 → 2 500, mặt đá sáng, khung chữ U thép đen. Cách mép sofa 400. Thảm len greige nhạt 1 780 × 2 000 (x 5 860 → 7 640, y 1 700 → 3 700), luồn dưới chân trước sofa. 1 đôn da cognac Ø450 cao 420 phía vách kính (tâm 5 730, 2 200), cách đường trượt cánh cửa ≥ 50.</td></tr>
+    <tr><td>Đèn sàn, cây</td><td>Đèn sàn chân thép đen, chao lanh Ø360 cao 1 250 → 1 550, ở góc vách kính – trục B (tâm 5 580, 3 600), chao nằm trên tay sofa. Cây bàng Singapore cao ≈ 1,8 m, chậu đen Ø350 (tâm 7 835, 2 175), sát tường thấp dưới vế 1, làm mềm góc cầu thang, nằm ngoài lối lên thang.</td></tr>
+    <tr><td><b>Điều hoà</b></td><td><b>Âm trần nối ống gió</b> (AC1, 9 000–12 000 BTU, phòng thông với giếng thang). Dàn lạnh nằm trong hộc trần +3 270 → +3 520 (trần hạ 500 đủ chỗ, không vướng dầm). <b>Khe thổi dài</b> dọc vách kính x 5 480 → 5 580, y 1 600 → 3 300, thổi theo hướng +x: gió đi ngang phòng, không thổi thẳng vào mặt hay đầu người ngồi trên sofa. <b>Miệng hồi</b> 300 × 400 cạnh chân thang (x 7 450 → 7 750, y 600 → 1 000). Đã bỏ máy treo tường trục A cũ.</td></tr>
+    <tr><td>Tủ giày (phía gara)</td><td>Sát tường trục A ngay cạnh vách kính, x 4 500 → 5 300, y 100 → 450, cao 1 100. Thùng greige, 2 cánh óc chó, mặt gỗ dùng để đồ. Thay giày ngoài khu xe rồi mới vào phòng khách. Công tắc gara 2 chiều ở cao 1 300 nằm ngay trên mặt tủ.</td></tr>
+    <tr><td>Điện, đèn</td><td>4 downlight (x 6 160 / 7 360, y 1 100 / 2 700) · hắt trần x 5 700 → 7 720, y 400 → 3 500 · 3 spot vách sofa · LED kệ + LED sau TV. Ổ cắm: dưới kệ TV (ổ đôi x 6 300, TV/LAN x 7 100), sau TV (x 6 710, cao 1 100), mặt cột B3 cho đèn sàn (x 5 500, cao 300), tường dưới CN1 cạnh tay sofa (y 3 600, cao 300).</td></tr>
+    <tr><td>Phong thủy</td><td>Sofa tựa tường đặc (tựa núi), nhìn thẳng ra lối vào, không quay lưng ra cửa hay lối đi. TV và sofa không đối diện cửa vào. Cầu thang nằm bên tay trái người ngồi, không đâm thẳng vào sofa.</td></tr>
+  </table>
+
+  <h2>Tầng 2 · phòng ngủ, WC</h2>
+  <div class="sub">22/12/2026, dựng theo mặt bằng bố trí T2 của chủ nhà. Kết cấu giữ nguyên, đồ đặt theo mặt cột và mặt tường trong mô hình. Sàn hoàn thiện +3 770, đáy trần +6 640 (cao thông thủy 2 870). Lớp "Nội thất tầng 2".</div>
+  <table style="margin-top:8px">
+    <tr><th>Hạng mục</th><th>Vị trí · kích thước</th></tr>
+    <tr><td colspan="2" style="background:#f3f0ea"><b>Phòng ngủ 1</b> · x 2 600 → 5 400 + hốc cửa x 5 400 → 6 250 · y 100 → 1 130</td></tr>
+    <tr><td><b>Cửa phòng</b></td><td>Dời sang vách mới x 6 250 → 6 350 (cùng tuyến tường bồn cây), lọt lòng 820 (y 220 → 1 040). Mở từ hành lang vào hốc, bản lề phía tường A, khi mở nằm dọc tường A. Trục 3 để thông y 200 → 1 130 (nét đứt trên bản vẽ). LT-3 dời theo.</td></tr>
+    <tr><td>Rèm 2 lớp</td><td>Dải 200 sau cửa lùa mặt tiền (x 2 600 → 2 800, dải gạch chéo trên bản vẽ). Ray âm trần, voan kéo kín, rèm cản sáng gom 2 đầu (y 110 → 380 và 3 560 → 3 900).</td></tr>
+    <tr><td><b>Giường</b></td><td>Nệm 1 600 × 2 000, phủ bì <b>1 700 × 2 100</b>, x 2 810 → 4 510, y 1 820 → 3 920. Đầu giường bọc vải tựa tường B, cao 1 050. Mép trái sát rèm.</td></tr>
+    <tr><td>Tủ đầu giường</td><td>Treo tường, 740 × 450 (x 4 540 → 5 280, y 3 470 → 3 920), đáy +150, mặt +550, 2 ngăn kéo. Phía trái giường không có tủ.</td></tr>
+    <tr><td><b>Tủ áo</b></td><td>Dọc tường A, <b>1 690 × 600</b>, kịch trần 2 870 (x 2 810 → 4 500, y 100 → 700). 4 cánh mở óc chó, thùng greige. Cách chân giường 1 120.</td></tr>
+    <tr><td>Điện</td><td>Công tắc cửa trong hốc, trên mặt tường WC (x 5 900, cao 1 300). Đầu giường: công tắc 850 + ổ 650 trên tủ đầu giường, công tắc trái cao 1 150 trên mép đầu giường. 2 đèn đọc cao 1 250. Điều hoà, ổ cắm, TV ở tường A x 4 800 → 5 100. Viền hắt trần lùi về y 900.</td></tr>
+    <tr><td colspan="2" style="background:#f3f0ea"><b>Khối WC</b> · x 5 500 → 7 920</td></tr>
+    <tr><td><b>WC xí</b></td><td>x 5 500 → 6 500, y 1 230 → 2 695. Cửa 700 từ lavabo (y 1 894 → 2 596), mở vào trong. Bồn cầu két liền tâm x 6 000, két tựa tường y 1 230, mép trước y 1 870. Ô kính thoáng ra giếng trời x 5 600 → 6 200, bậu 1 400 (thay cửa đi cũ).</td></tr>
+    <tr><td><b>Lavabo</b></td><td>Mở ra hành lang (x 6 600 → 7 390). Tủ treo + mặt đá <b>560 × 1 465</b> dọc tường thang (x 7 360 → 7 920), mặt +850. Chậu oval 400 × 540 tâm y 2 047. Gương 500 × 700 + đèn gương.</td></tr>
+    <tr><td><b>Tắm đứng</b></td><td>x 6 350 → 7 920, y 2 795 → 3 920. Cửa kính 8 ly trong ô x 6 649 → 7 349, mở vào trong. Sen cây trên tường B tại x 7 000, bát sen Ø250 cao 2 130. Ga thoát dài 1 100 dọc tường B. Hộp gen 300 × 600 ở góc trục 4 – B.</td></tr>
+    <tr><td colspan="2" style="background:#f3f0ea"><b>Phòng ngủ 2</b> · x 11 070 → 13 818</td></tr>
+    <tr><td><b>Giường</b></td><td>Nệm 1 400 × 2 000, phủ bì <b>1 450 × 2 100</b>, x 11 090 → 12 540, y 1 720 → 3 820. Sát tường trục 5, đầu giường tựa mặt cột B5.</td></tr>
+    <tr><td>Tủ đầu giường</td><td>570 × 450 (x 12 580 → 13 150, y 3 470 → 3 920), treo tường, cao 550.</td></tr>
+    <tr><td><b>Tủ áo</b></td><td>Dọc tường sau, <b>600 × 1 995</b>, kịch trần (x 13 220 → 13 818, y 1 925 → 3 920). 2 cánh lùa nên không vướng tủ đầu giường.</td></tr>
+    <tr><td><b>Bàn làm việc</b></td><td>Góc tường sau – tường A, dưới cửa sổ: <b>500 × 1 700</b>, cao 750 (x 13 320 → 13 818, y 200 → 1 900). Hộc 3 ngăn kéo y 200 → 450. Ghế văn phòng tâm (13 050, 1 100).</td></tr>
+    <tr><td><b>Cửa sổ sau</b></td><td>Dời theo bản vẽ về y 600 → 1 800 (rộng 1 200, bậu 900), nằm trên bàn. LT-8 dời theo (y 400 → 2 000). Cửa sổ T3 giữ nguyên.</td></tr>
+    <tr><td>Cửa, điện</td><td>Cửa giữ nguyên (y 226 → 1 125), mở vào, nằm dọc tường A. Công tắc trái giường trên tường trục 5 (y 3 300, cao 850). Phải giường: công tắc + ổ trên tủ đầu giường. Ổ đôi trên mặt bàn (tường sau, y 400, cao 850).</td></tr>
+    <tr><td>Cần chốt</td><td>Chủ nhà đánh dấu "?" ở ký hiệu tâm khu lavabo. Ký hiệu này giống đèn hành lang nên đã dựng là downlight IP44 (6 980, 1 950), không phải phễu thu sàn. Công tắc chủ nhà khoanh cạnh cửa WC đã dựng là công tắc PN1 trong hốc. Ô vuông gạch chéo ở hành lang (≈ x 7 760, y 970) chưa rõ là gì, chưa dựng. Ô cửa sổ trên tường trục 5 (từ PN2 nhìn ra thang) thuộc phần thang nên chưa làm.</td></tr>
+  </table>
+
+  <h2>Phòng làm việc tầng 3</h2>
+  <div class="sub">21/12/2026: không đóng tủ. Phòng x 2 600 → 5 298, y 100 → 3 920. Nút "bàn" ở mục Tầng 3 · Phòng làm việc.</div>
+  <table style="margin-top:8px">
+    <tr><th>Hạng mục</th><th>Vị trí · kích thước</th></tr>
+    <tr><td>Cửa mặt tiền</td><td><b>T3:</b> cửa lùa 3 cánh nhôm đen kính trong, <b>căn giữa mặt tiền</b>, <b>lọt lòng 2 400 × 2 400</b> (y 810 → 3 210, Lỗ Ban 52,2: Nhân Lộc), lỗ xây y 755 → 3 265; tường đặc hai bên 655. LT-9: y 555 → 3 465, đáy nâng lên +2 450. <b>T2:</b> cửa lùa 2 cánh, lỗ <b>2 700</b> (y 634 → 3 334), LT-2 kéo dài y 434 → 3 534. <b>T1 cửa chính</b> (khu xe ↔ phòng khách): 4 cánh mở quay ra phía gara, lọt lòng 2 970 (y 525 → 3 495), LT-0 kéo dài y 325 → 3 695. <b>T1 cổng</b>: 4 cánh mở ra ngoài, nan thép đen, 2 970 × 2 400. <b>Ban công T3:</b> mép trước chia theo chiều cao: dưới tường xây cao 900, trên lan can thép song đứng + tay vịn óc chó giống thang, đỉnh +1 200.</td></tr>
+    <tr><td>Bàn</td><td><b>1 400 × 600</b>, cao 750, x 3 250 → 4 650, y 3 320 → 3 920, tựa tường B, căn giữa đèn thả LED (x 3 950). Mặt óc chó 25, khung chân chữ U thép đen, máng cáp dưới mặt. Cách kính mặt tiền 650, đầu bàn nằm sau phần tường đặc 700 (y 3 220 → 3 920) nên không che kính.</td></tr>
+    <tr><td>Ghế</td><td>Tâm (3 950, 2 980), quay vào tường B, vùng lùi ghế tới y ≈ 2 400.</td></tr>
+    <tr><td>Lối đi</td><td>Từ cửa phòng (y 226 → 1 125) đi thẳng dọc tường A tới cánh mở cửa ban công, rộng ≈ 1,3 m, không đi qua sau lưng người ngồi.</td></tr>
+    <tr><td>Điện</td><td>Giữ nguyên: 2 ổ cắm + ổ mạng cao 850 trên mặt bàn, đèn thả LED 1 200, điều hoà tường A.</td></tr>
+  </table>
+
+  <h2>Bếp tầng 1</h2>
+  <div class="sub">Làm lại theo bản vẽ của bb (mặt bằng cấp thoát nước phía sau tầng 1, trục 4 → 7) và lời dặn "hệ tủ dưới cầu thang, tủ lạnh tựa lưng vào tường dưới cầu thang". Vùng bếp x 10 970 → 13 818, y 100 → 3 920. Sàn hoàn thiện −0,030, <b>đáy trần thạch cao +3 240</b>: mọi tủ "kịch trần" dừng ở cao độ này. Góc nhìn: trong bảng khu vực, dòng "Bếp, ăn", bấm 👁 "tủ bếp" hoặc "về thang".</div>
+  <table style="margin-top:8px">
+    <tr><th>Hạng mục</th><th>Vị trí · kích thước</th></tr>
+    <tr><td>Bố trí</td><td><b>Hệ tủ gầm thang</b> (tủ lạnh dưới CN2, tủ trên tủ lạnh; gầm vế 3 để trống) · <b>tủ cao</b> sát cột B5 · <b>chữ L</b>: dãy trục B (bồn rửa đôi, máy rửa bát) + dãy tường sau (bếp từ, lò nướng) · <b>khối tủ thấp</b> cuối dãy tường sau. Lối đi dọc trục A từ phòng khách ra cửa sau để trống, rộng ≈ 1 200 (y 100 → 1 310; chỗ cột A5, A6 còn ≈ 1 110).</td></tr>
+    <tr><td><b>Tủ lạnh</b></td><td><b>French door 4 cánh</b> (2 cánh trên + 2 ngăn kéo dưới), R ≤ 840 × C ≤ 1 790 × S ≤ 700, ≈ 500 lít. Đặt x 10 075 → 10 915, y 3 210 → 3 870, <b>lưng tựa tường trục B dưới CN2</b>, quay mặt ra trục A như bản vẽ. Khe hai bên 55, khe sau 50. Đỉnh +1 760, trên có tủ lật 2 cánh (+1 850 → +2 190, đáy CN2 +2 202), khe trên 90 và thùng tủ trên chừa khe sau để thoát nhiệt. Không chọn side-by-side 900+: lỗ dưới CN2 chỉ rộng 950, không còn khe thoát nhiệt hai bên. Vách hông óc chó phía giếng thang (x 10 000 → 10 020).</td></tr>
+    <tr><td><b>Hốc lấy đồ tủ lạnh</b></td><td>Trước tủ lạnh chừa trống y 2 210 → 3 210 (sâu 1 000), x 10 070 → 10 970, đi vào từ phía bếp. Chiều cao thông thủy dưới bụng vế 3: +2 180 (y 3 020) → +2 765 (y 2 210). Cánh trên tủ lạnh mở 90° quét tới y ≈ 2 790, ngăn kéo kéo ra tới y ≈ 2 650, không chạm tủ kho.</td></tr>
+    <tr><td>Tủ cao</td><td>Ô có dấu X trên bản vẽ: x 10 970 → 11 380, y 3 230 → 3 820 (cột B5 chiếm y ≥ 3 820), sàn → +3 240. Rộng 410 không âm được lò nướng (cần 560–600) nên làm <b>tủ kho kéo cao</b> 2 tầng cánh óc chó, bản lề phía x 11 380 để cánh không chắn hốc tủ lạnh.</td></tr>
+    <tr><td>Dãy trục B</td><td>x 11 380 → 13 818, mặt đá y 3 210 → 3 920 (<b>sâu 710</b> như bản vẽ, chừa ống thoát đi sát tường). Cánh: nẹp 40 · tủ chậu 1 100 (2 cánh 550) · máy rửa bát 45 âm toàn phần (x 12 520 → 12 970) · cánh 260 vào góc chết.</td></tr>
+    <tr><td><b>Bồn rửa</b></td><td>Inox <b>2 hố cân</b> 1 000 × 450 âm đá, x 11 470 → 12 470, tâm x 11 970, vòi cổ cao đen mờ sát tường. Tủ chậu chỉ có cánh, không ngăn kéo: dưới bồn là <b>hố ga thu mỡ (làm sau)</b> theo bản vẽ, vùng x ≈ 11 560 → 12 170; đáy tủ chậu làm tháo được để thăm hố ga. Thùng rác 2 ngăn gắn cánh trái.</td></tr>
+    <tr><td>Dãy tường sau</td><td>Mặt đá x 13 210 → 13 818, y 1 920 → 3 920 (đoạn y 3 210 → 3 920 là góc chữ L). Cánh quay ra −x: kéo gia vị 280 (y 1 920 → 2 200) · <b>lò nướng 60 dưới bếp từ</b> (y 2 220 → 2 820, mặt kính đen) · 3 ngăn kéo nồi (y 2 840 → 3 230).</td></tr>
+    <tr><td><b>Bếp từ</b></td><td>Bếp từ đôi 730 × 430 <b>đặt dọc theo y</b> (2 vùng nấu như bản vẽ), x 13 305 → 13 735, y 2 155 → 2 885, tâm y 2 520. Bên trái có mặt đá y 1 310 → 2 155 (cả khối tủ thấp) để đặt nồi, bên phải 325 tới góc.</td></tr>
+    <tr><td>Máy hút mùi</td><td>Âm tủ 900 trên tường sau (y 2 070 → 2 970), đáy cách mặt bếp 700, tấm kéo mặt kính đen thò tới x 13 420. Ống Ø150 ra thẳng tường sau (tường ngoài), không đi qua trần. <b>Đã bỏ cửa sổ sau cũ (y 2 400 → 3 300)</b> và lanh tô bổ sung của nó: bếp và hút mùi tựa tường đặc.</td></tr>
+    <tr><td><b>Khối tủ thấp cuối dãy</b> (cần bb xác nhận)</td><td>Hình chữ nhật trên bản vẽ x ≈ 12 765 → 13 818, y ≈ 1 310 → 1 920. Bản vẽ cấp thoát nước không ghi tên. Mình hiểu là <b>tủ thấp / bán đảo nhỏ</b> nối liền dãy bếp: cao bằng mặt đá 870, 2 cánh nhấn mở quay ra lối đi trục A, mặt đá liền dãy. Nếu bb định đặt máy giặt, chậu phụ hay bàn ăn nhỏ ở đây thì báo để sửa.</td></tr>
+    <tr><td>Tủ trên</td><td>Trục B x 11 380 → 13 720 và tường sau y 2 970 → 3 570: sâu 350 (tường sau 330), đáy +1 480 so sàn, <b>đỉnh +2 400</b>, 1 tầng cánh cao 920. Phía trên tới trần +3 240 đóng <b>hộp thạch cao</b> phẳng mặt tủ để không đọng bụi nóc tủ. Trên bồn là tủ chén có giá úp. Hộp che máy hút mùi cùng kiểu. Nẹp bù trước cột B6.</td></tr>
+    <tr><td><b>Bàn thờ ông Táo</b></td><td>Hộc mở trong tủ trên trục B, x 12 900 → 13 460, đáy <b>+1 800</b> so sàn, cao 420, sâu 330, hậu óc chó, LED hắt 2 700 K, trần hộc lót inox mờ. Cách mép bếp từ ≈ 700 theo phương ngang (không nằm thẳng trên bếp, không bị hơi nóng). Quay ra trục A (tường đặc).</td></tr>
+    <tr><td><b>Cửa sau + cửa sổ bếp</b></td><td>Một khung <b>nhôm đen kính trong</b> phủ nguyên lỗ kết cấu LT-1720E (y 275 → 1 995), cao tới đáy lanh tô (+2 180 so sàn). <b>Cửa đi</b> 1 cánh y 275 → 1 310 (thông thủy ≈ 900), mở ra sân. <b>Cửa sổ hất</b> y 1 310 → 1 995, bậu ngang mặt đá +900, ngay trên khối tủ thấp. <b>Không có tủ trên phía trên cửa</b>: tủ trên tường sau dừng ở mép khung.</td></tr>
+    <tr><td>Bàn ăn</td><td><b>Không đặt.</b> Bản vẽ không có bàn ăn. Phần sàn trống còn lại x 10 970 → 13 210 × y 1 310 → 3 210 (2 240 × 1 900). Bàn 4 chỗ 1 200 × 800 kèm ghế cần khoảng 2 400 × 2 000 cộng lối 900 quanh, không đủ. Lại còn phải chừa lối vào hốc tủ lạnh, lối mở cửa lò nướng, máy rửa bát, tủ kho. Giữa sàn còn có <b>nắp hố ga</b> (x ≈ 11 370 → 12 180, y ≈ 850 → 1 850 theo bản vẽ). Nếu cần chỗ ăn ở bếp thì chỉ nên dùng bàn gấp treo tường hoặc 2 ghế đẩu ở khối tủ thấp.</td></tr>
+  </table>
+
+  <h2>Bếp · công năng, kích thước</h2>
+  <ul>
+    <li><b>Mặt đá cao 900</b> so sàn hoàn thiện (chủ nhà chốt). Chân tủ 100 lùi 50. Rãnh gola đen, cánh không tay nắm. Tủ trên đáy +1 480 (cách mặt đá 580), <b>đỉnh tủ cao và tủ trên +2 400</b>, trên đóng hộp thạch cao tới trần.</li>
+    <li>Tam giác làm việc (tâm – tâm): tủ lạnh → bồn ≈ 1,5 m, bồn → bếp ≈ 1,9 m, bếp → tủ lạnh ≈ 3,1 m, tổng ≈ 6,5 m (chuẩn 4–7,9 m). Không có đồ cố định nào nằm chắn giữa ba điểm.</li>
+    <li>Khoảng mặt đá trống: tủ cao → bồn 90; bồn → góc 740 (trên máy rửa bát); góc 710 × 610; góc → bếp từ 325; bếp → hết khối tủ thấp 845.</li>
+    <li>Lối thao tác trước dãy tường sau (x 13 210) tới mặt tủ kho gầm thang (x 10 970): 2 240. Trước dãy trục B (y 3 210) là sàn trống tới lối đi trục A.</li>
+    <li>Cánh mở: tủ kho gầm thang quét tới x ≈ 11 420 (y 1 290 → 2 190). Tủ cao quét tới y ≈ 2 820 (x 10 970 → 11 380). Lò nướng mở xuống tới x ≈ 12 700 (y 2 220 → 2 820). Máy rửa bát mở xuống tới y ≈ 2 630 (x 12 520 → 12 970). Không cánh nào chạm nhau khi mở từng cái, không cái nào chạm thang, cột B5, B6, A6 hay lỗ cửa sau.</li>
+    <li>Góc chữ L (x 13 230 → 13 818, y 3 230 → 3 920) là <b>góc chết</b>, lấy đồ qua cánh 260 của dãy trục B. Dùng chứa đồ ít dùng (nồi lẩu, mâm khay Tết).</li>
+    <li><b>Dưới gầm thang có khối bể</b> (bản vẽ: hình chữ nhật nét đậm x ≈ 8 100 → 10 970, y ≈ 1 290 → 2 970, có lẽ là bể phốt / bể tự hoại). Gầm vế 3 để trống nên nắp thăm của bể nằm ở đây cũng mở được. Vẫn cần chốt vị trí nắp thăm.</li>
+  </ul>
+
+  <h2>Bếp · phong thủy</h2>
+  <ul>
+    <li><b>Bếp nấu</b> tựa lưng tường sau, đã bỏ cửa sổ cũ nên sau bếp là tường đặc. Bếp không nằm dưới cửa sổ.</li>
+    <li><b>Cửa sau</b> (1 cánh kính, y 275 → 1 310) nằm cùng tường với bếp, mép cửa cách bếp từ khoảng 850 về phía trục A, nên người đứng ở cửa không nhìn thẳng vào bếp.</li>
+    <li><b>Thủy – hỏa</b>: bồn rửa ở dãy trục B, bếp ở dãy tường sau, vuông góc nhau, cách nhau ≈ 1,1 m mặt đá theo chữ L. Bếp không đối diện bồn. Tủ lạnh nằm xa bếp (≈ 3 m).</li>
+    <li><b>Ông Táo</b>: cạnh bếp, trên tầm mắt, quay ra trục A (tường đặc). Không đặt trên bồn rửa (bồn x ≤ 12 470), không nhìn thẳng cửa sau. Tầng 1 không có WC đối diện.</li>
+    <li>Hướng bếp cụ thể (theo tuổi gia chủ) chưa có thông tin hướng nhà nên chưa xét.</li>
+  </ul>
+
+  <h2>Bếp · vật liệu, thiết bị, đèn</h2>
+  <table>
+    <tr><th>Hạng mục</th><th>Đề xuất</th></tr>
+    <tr><td>Tủ trên, tủ cao, hệ tủ gầm thang</td><td><span class="sw" style="background:#3b2516"></span>Veneer óc chó nâu đậm, <b>vân đứng</b>, phủ PU mờ, cốt MDF chống ẩm. Cánh phẳng, khe 4, không tay nắm.</td></tr>
+    <tr><td>Tủ dưới</td><td><span class="sw" style="background:#b5a895"></span>Sơn/laminate mờ màu <b>greige</b>, không tay nắm (gola đen hoặc nhấn mở).</td></tr>
+    <tr><td>Mặt đá + ốp tường</td><td><span class="sw" style="background:#d8d7d3"></span><b>Đá nung kết (sintered) xám nhạt</b> dày 12–20, vân mờ. Ốp liền tấm từ mặt đá lên đáy tủ trên trên cả tường trục B và tường sau, sau máy hút mùi ốp lên tới đáy máy.</td></tr>
+    <tr><td>Thiết bị</td><td>Bếp từ đôi 73 cm đặt dọc · hút mùi âm tủ 90 cm · lò nướng âm 60 cm dưới bếp · tủ lạnh French door 4 cánh R ≤ 840 · bồn inox 2 hố 100 × 45 âm đá · vòi đen mờ · máy rửa bát 45 cm âm toàn phần · thùng rác âm tủ 2 ngăn. Lò vi sóng (nếu dùng) để trên mặt đá hoặc chọn loại kết hợp trong lò nướng.</td></tr>
+    <tr><td>Downlight âm trần</td><td><b>6 bộ</b> Ø90 (lỗ khoét 75), 9 W, <b>3 000 K</b>, CRI ≥ 90, góc 60°: lối đi trục A (11 650 / 12 550 / 13 350, y 700), giữa bếp (11 750 và 12 500, y 2 350), trên khối tủ thấp (13 300, 1 620). Hốc tủ lạnh nằm dưới bụng thang, không có trần.</td></tr>
+    <tr><td>Spot âm trần chỉnh hướng</td><td><b>3 bộ</b> 7 W, 3 000 K, góc 24–36°: rọi bồn rửa (11 970, 2 800), mặt bếp từ (12 800, 2 520), bàn thờ ông Táo (12 900, 2 950).</td></tr>
+    <tr><td>LED dây</td><td>Dưới tủ trên ≈ 2,9 m (trục B 2,3 m + tường sau 0,6 m; 24 V, 10 W/m, 3 000 K, máng nhôm + tán quang). Hộc ông Táo ≈ 0,5 m, 2 700 K. Đèn của máy hút mùi chiếu mặt bếp.</td></tr>
+    <tr><td>Tổng công suất đèn</td><td>≈ 54 + 21 + 34 ≈ <b>110 W</b>. Chia công tắc: chung, spot, LED tủ, bàn thờ (bảng 4 phím ở lối vào bếp) + đèn chung 2 chiều cạnh cửa sau.</td></tr>
+    <tr><td>Ổ cắm, đầu chờ</td><td>Ổ đôi cao 1 100 trên mặt đá: trục B x 12 745 (trên máy rửa bát) và x 13 250 (góc), tường sau y 3 100 (giữa bếp và góc). Công tắc cách ly 2 cực bếp từ: tường sau y 3 480, cao 1 100 (cạnh bếp, không nằm sau bếp). Tủ lạnh: ổ đơn trên lưng tủ lạnh (tường trục B, x 10 495, cao 1 950, trong tủ trên tủ lạnh). Hút mùi: ổ trong hộp che phía trên máy. Máy rửa bát: ổ trong tủ chậu. Bếp từ, lò nướng: đấu cứng.</td></tr>
+  </table>
+  <div class="note">Trong mô hình, đèn là mặt phát sáng. Nguồn sáng three chỉ dùng 2 đèn điểm và 2 đèn spot (bồn, bếp) cho nhẹ máy.</div>
+
+  <h2>Bếp · khối lượng ước tính</h2>
+  <table>
+    <tr><th>Hạng mục</th><th class="n">Khối lượng</th></tr>
+    <tr><td>Tủ dưới greige (trục B 1,85 m + tường sau 1,31 m + khối tủ thấp 1,05 m)</td><td class="n">≈ 4,2 m dài · 2,7 m² cánh</td></tr>
+    <tr><td>Tủ trên óc chó cao 920 (đỉnh +2 400), gồm hộp che hút mùi</td><td class="n">≈ 3,8 m dài · ≈ 3,4 m² cánh</td></tr>
+    <tr><td>Hộp thạch cao trên tủ (+2 400 → trần +3 240)</td><td class="n">≈ 6 m dài · ≈ 5 m² mặt đứng</td></tr>
+    <tr><td>Tủ cao 410, đỉnh +2 400</td><td class="n">1 bộ · ≈ 1,3 m² cánh</td></tr>
+    <tr><td>Hệ tủ gầm thang (vách hông tủ lạnh, tủ trên tủ lạnh)</td><td class="n">≈ 4 m² ốp óc chó</td></tr>
+    <tr><td>Máy rửa bát 45 âm toàn phần · thùng rác âm tủ 2 ngăn · lò nướng 60</td><td class="n">1 · 1 · 1</td></tr>
+    <tr><td>Mặt đá sintered (chưa trừ lỗ bồn)</td><td class="n">≈ 3,2 m²</td></tr>
+    <tr><td>Ốp tường sintered (trục B + tường sau)</td><td class="n">≈ 2,6 m²</td></tr>
+    <tr><td><b>Tổng đá sintered</b></td><td class="n"><b>≈ 5,8 m²</b>: 2 tấm 1 600 × 3 200</td></tr>
+    <tr><td>Downlight · spot · LED dây</td><td class="n">6 · 3 · ≈ 3,4 m</td></tr>
+  </table>
+
+  <h2>Ban công · sân thượng</h2>
+  <div class="sub">Nút "Ban công T2", "Ban công T3", "Sân thượng" (tự chuyển tầng hiển thị).</div>
+  <table style="margin-top:8px">
+    <tr><th>Hạng mục</th><th>Đề xuất</th></tr>
+    <tr><td>Vị trí</td><td>Ban công T2, T3: x 1 000 → 2 400 (sâu 1 400), y 100 → 3 920, trên phần công-xôn sàn, giữa hai tường bên. Cột A2, B2 (x 2 400 → 2 700) nằm sau tường mặt tiền, tường lan can không chạm cột. Sân thượng tum: trước x 1 000 → 7 919 (đoạn x 6 300 → 7 919 có sàn mái che), sau x 11 170 → 13 920.</td></tr>
+    <tr><td>Tường lan can ban công</td><td><span class="sw" style="background:#ebe6de"></span><b>Xây gạch, trát, sơn ngoài trời</b> (thay lan can thép, chủ nhà chốt 22/12/2026). <b>Mép trước:</b> tường dày 110 (x 1 000 → 1 110, trên dầm biên P-1), cao <b>1 200</b> so sàn hoàn thiện, mặt phẳng, đỉnh có gờ cap 30 nhô 10 hai phía, dốc nhẹ vào trong. <b>Tường bên</b> (gạch 100, y 0 → 100 và 3 920 → 4 020, x 1 000 → 2 400): <b>T2 xây kín lên đáy dầm</b> (+3 050 so sàn); <b>T3 cao 2 000</b> (theo quy định), phía trên để thoáng, có cap 30; riêng đoạn từ trần thạch cao lên đáy dầm xây bịt để che hộc trần. Chân tường chống thấm, chừa lỗ thoát nước sát chân tường mép trước.</td></tr>
+    <tr><td>Tường lan can sân thượng</td><td>Xây gạch trát, cao <b>1 200</b> so sàn hoàn thiện, đỉnh có gờ cap 30, không dùng song thép. Hai bên giáp nhà hàng xóm: tường 100, chừa cột. Mép trước (x 1 000 → 1 110) và mép sau (x 13 810 → 13 920): tường 110.</td></tr>
+    <tr><td>Sàn</td><td><span class="sw" style="background:#8d8882"></span>Gạch granite nhám chống trơn (R11) màu xám than, 600 × 600. Dốc 1–2 % ra mép trước, phễu thu sát chân tường lan can. Chống thấm 2 lớp, quét lên chân tường 300.</td></tr>
+    <tr><td>Cây, đồ rời</td><td>T2: 2 bồn cây 400 × 750 ở hai đầu, bàn tròn Ø600 + 2 ghế. T3: 1 bồn cây dài 300 × 3 400 dọc tường lan can, bàn tròn + 2 ghế. Sân thượng: bồn cây dọc hai tường bên, giữa để trống phơi đồ. Bồn xi măng sợi, có lót chống thấm và lỗ thoát nước.</td></tr>
+    <tr><td>Đèn</td><td>2 downlight IP44 trên trần thạch cao (x 1 700, y 1 100 / 2 900) + 2 đèn tường up-down IP65 trên hai tường bên (x 1 750, cao 2 000 ở T2, 1 700 ở T3 vì tường bên T3 chỉ cao 2 000). Sân thượng: đèn tường cạnh 2 cửa tum, 2 đèn ốp nổi dưới mái che, 6 đèn chân tường, 5 đèn rọi cây.</td></tr>
+  </table>
+
+  <h2>Đèn các phòng</h2>
+  <table>
+    <tr><th>Loại đèn</th><th>Thông số · nơi dùng</th></tr>
+    <tr><td>Downlight âm trần Ø90</td><td>7 W, <b>3 000 K</b>, CRI ≥ 90, góc 60°: phòng khách, phòng ngủ, hành lang, sảnh thang. 9 W <b>4 000 K</b>: gara, phòng làm việc.</td></tr>
+    <tr><td>Downlight IP44 (viền đen)</td><td>7 W, <b>4 000 K</b>: WC, lavabo, giặt sấy, kho. 7 W 3 000 K: ban công.</td></tr>
+    <tr><td>Spot chỉnh hướng</td><td>7 W, 3 000 K, góc 24–36°: 3 bộ rọi lướt vách lam óc chó sau sofa phòng khách (y 3 650). Bếp và bàn thờ ông Táo đã có trong khối bếp.</td></tr>
+    <tr><td>LED hắt trần</td><td>Khe hắt cách tường ≈ 300, LED dây 24 V, 10 W/m, <b>2 700 K</b>, có dimmer: phòng khách (≈ 11 m), PN1, PN2, PN3 (≈ 10 m mỗi phòng).</td></tr>
+    <tr><td>Đèn đọc đầu giường</td><td>3 W, 2 700 K, gắn tường cao 1 100, 2 bộ mỗi phòng ngủ.</td></tr>
+    <tr><td>Đèn thả bàn làm việc</td><td>Thanh LED 1 200, 24 W, 4 000 K, UGR &lt; 19, treo cách trần 700.</td></tr>
+    <tr><td>Đèn gương lavabo</td><td>12 W, 4 000 K, IP44.</td></tr>
+    <tr><td>Đèn tường up-down</td><td>2 × 3 W, 3 000 K, IP65: ban công, cổng gara, cửa sau, cửa tum. Đèn tường thang tại CN1 tầng 2, 3: 6 W, 2 700 K.</td></tr>
+    <tr><td>Đèn ngủ / rọi bậc thang</td><td>1,5 W, 2 700 K, âm tường cao 200 trên mặt bậc, mỗi 2 bậc, trên tường vế 1 (T2, T3) và vế 3 (cả 3 tầng). Có cảm biến chuyển động, tự giảm 30 % sau 23 h. Hành lang T2, T3: 2 đèn chân tường cao 300.</td></tr>
+    <tr><td>Ốp nổi IP65</td><td>12 W, 3 000 K, Ø220: buồng thang tum, mái che sân thượng.</td></tr>
+    <tr><td>Rọi cây IP67, chân tường IP65</td><td>3 W, 3 000 K: bồn cây sân thượng, giếng trời T2.</td></tr>
+  </table>
+  <div class="note">Trong mô hình, đèn là mặt phát sáng. Phần thêm này chỉ dùng 9 đèn điểm three (khách, PN1, PN2, PN3, phòng làm việc, 2 ban công, sân thượng), không đổ bóng, để máy không bị nặng.</div>
+
+  <h2>Điện · công tắc – ổ cắm</h2>
+  <div class="sub">Nút "Điện" trên thanh công cụ để hiện hoặc ẩn ký hiệu. Mặt 86 × 86 (ổ đôi, công tắc 4 phím: 146 × 86). Cao độ tính tới tâm mặt, so với sàn hoàn thiện.</div>
+  <table style="margin-top:8px">
+    <tr><th>Màu</th><th>Thiết bị · cao lắp</th></tr>
+    <tr><td><span class="sw" style="background:#2f6fd6"></span>Xanh dương</td><td>Công tắc 1 chiều, cao 1 300, đặt cạnh cửa phía tay nắm.</td></tr>
+    <tr><td><span class="sw" style="background:#13a5a5"></span>Xanh ngọc</td><td>Công tắc 2 chiều / đảo chiều: chân và đầu mỗi tầng thang, 2 đầu hành lang, đầu giường (cao 850).</td></tr>
+    <tr><td><span class="sw" style="background:#f08a24"></span>Cam</td><td>Ổ cắm đôi 16 A có màn che: cao 300–450 (chung), 850 (bàn làm việc), 1 100 (mặt đá bếp, sau TV).</td></tr>
+    <tr><td><span class="sw" style="background:#8a4fd0"></span>Tím</td><td>Ổ TV + mạng LAN Cat6.</td></tr>
+    <tr><td><span class="sw" style="background:#d62f2f"></span>Đỏ</td><td>Tải lớn: điều hoà treo tường (cao 2 300–2 400; phòng khách T1 là âm trần nối ống gió, đấu cứng trong trần), nóng lạnh (2 000), máy giặt (1 000) + máy sấy (1 900), cách ly bếp từ, sạc xe 16 A, mô tơ cửa cuốn, bơm.</td></tr>
+    <tr><td><span class="sw" style="background:#3c9a3c"></span>Xanh lá</td><td>Ổ ngoài trời IP66 có nắp, cao 400: ban công, sân thượng, sân sau.</td></tr>
+    <tr><td><span class="sw" style="background:#5d6470"></span>Xám</td><td>Tủ điện: tổng ở gara (tường trục B, x 3 700, cao 1 500), tủ tầng ở hành lang T2, T3 (trục A, x 9 300).</td></tr>
+  </table>
+  <table style="margin-top:8px">
+    <thead><tr><th>Phòng · mạch</th><th class="n">Công tắc (phím)</th><th class="n">Ổ cắm</th><th class="n">Tải lớn</th><th class="n">Đèn</th></tr></thead>
+    <tbody id="elecTb"></tbody>
+  </table>
+  <div class="sub">Bảng tự đếm theo mô hình. Bếp tính thêm 2 ổ trong tủ (hút mùi, máy rửa bát) và 2 đầu chờ tải lớn đấu cứng (bếp từ, lò nướng). Đèn bếp lấy theo khối bếp. Mỗi dải LED hắt trần tính là 1 đèn.</div>
+
+  <h2>Điện · chia mạch (MCB)</h2>
+  <table>
+    <tr><th>Mạch</th><th>Phụ tải</th><th>Bảo vệ · dây Cu</th></tr>
+    <tr><td>L1 · L2 · L3</td><td>Chiếu sáng T1 (cả bếp, sân sau) · T2 + ban công T2 · T3 + ban công T3 + tum</td><td>MCB 1P 10 A · 1,5 mm²</td></tr>
+    <tr><td>S1 · S2 · S3</td><td>Ổ cắm gara + khách · T2 · T3 + tum</td><td>RCBO 20 A 30 mA · 2,5 mm²</td></tr>
+    <tr><td>K1</td><td>Ổ mặt đá bếp, tủ lạnh, hút mùi, máy rửa bát</td><td>RCBO 20 A 30 mA · 2,5 mm²</td></tr>
+    <tr><td>K2 · K3</td><td>Bếp từ đôi (≈ 4 kW) · lò nướng (≈ 3 kW)</td><td>MCB 2P 32 A / 20 A, chống giật chung tầng · 4 mm²</td></tr>
+    <tr><td>AC1 … AC6</td><td>Điều hoà khách, bếp, PN1, PN2, phòng làm việc, PN3 (9 000–18 000 BTU)</td><td>MCB 1P 16 A mỗi máy · 2,5 mm²</td></tr>
+    <tr><td>NL1 · NL2</td><td>Nóng lạnh WC A, WC B (2,5 kW)</td><td>RCBO 20 A 30 mA mỗi bình · 2,5 mm², công tắc 2 cực có đèn đặt ngoài cửa WC</td></tr>
+    <tr><td>GS1 · GS2</td><td>Máy giặt · máy sấy</td><td>RCBO 16 A 30 mA mỗi máy · 2,5 mm²</td></tr>
+    <tr><td>OD</td><td>Ổ ngoài trời (ban công, sân thượng, sân sau)</td><td>RCBO 16 A 30 mA · 2,5 mm², ổ IP66</td></tr>
+    <tr><td>EV · CG · BOM</td><td>Sạc xe điện · mô tơ cửa cuốn · bơm tăng áp + nước nóng NLMT</td><td>RCBO 16 A loại A · 4 mm² · MCB 10 A · 1,5 mm² · RCBO 16 A · 2,5 mm²</td></tr>
+    <tr><td>Tổng</td><td>Nguồn 1 pha</td><td>MCB tổng 2P 63 A + RCCB 63 A 300 mA chống cháy + chống sét lan truyền (SPD). Cáp nguồn Cu/XLPE 2 × 16 mm². Trục đứng lên tủ tầng 2 × 10 mm².</td></tr>
+  </table>
+  <ul>
+    <li><b>Khu ướt</b> (WC, lavabo, bếp, giặt, ngoài trời) đều qua RCBO 30 mA. Ổ trong WC cách vòi sen ≥ 600, loại IP44 có nắp. Không đặt ổ, công tắc trong vùng 0–1 của buồng tắm.</li>
+    <li>Mọi ổ có dây tiếp địa PE (vàng-xanh) về cọc tiếp địa, điện trở ≤ 4 Ω. Ống luồn PVC chống cháy âm tường, âm trần. Đi dây theo phương đứng hoặc ngang, không đi chéo, để sau này khoan tường tránh được.</li>
+    <li>Đèn thang dùng công tắc 2 chiều: chân thang (trục A, x 8 570) và đầu thang tầng trên (trục A, x 10 500; tum: tường x 10 970). Đèn chính phòng ngủ đảo chiều 3 vị trí: cửa + 2 đầu giường.</li>
+    <li>Tủ điện tầng chia mạch tại chỗ để khi sửa không phải cắt điện cả nhà. Trong tủ ghi tên từng mạch, chừa ≥ 20 % chỗ trống.</li>
+    <li>Đầu chờ mạng/camera ở cổng, chuông cửa, bình nóng lạnh bếp: chưa đưa vào, cần chốt với bb.</li>
+  </ul>
+</aside>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+// Cùng hệ toạ độ với mô hình kết cấu 3D: mm, p = [x dọc nhà từ trục 1, y từ trục A sang B, z cao độ].
+const S = 0.001, V3 = (p) => new THREE.Vector3(p[0] * S, p[2] * S, p[1] * S);
+const LV = { 1: -50, 2: 3750, 3: 7150, 4: 10550 }, TUM = 13950;   // sàn mái
+const T = 250, W = 900, TS = 100, ST = 20;          // mặt bậc, bề rộng vế, bản thang, đá
+const yS = 1270, yL = 3020, yE = 3920, xA = 8120, xB = 9020, xC = 10020, xD = 10070, xE = 10970;
+const view = document.getElementById('view');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+view.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#ece8e1');
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.scale.z = -1;   // trục B bên trái khi từ mặt tiền nhìn vào, giống trang kết cấu
+const camera = new THREE.PerspectiveCamera(45, 1, 0.05, 200);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+
+// ---------------------------------------------------------------- texture
+function canvasTex(size, draw) {
+  const c = document.createElement('canvas'); c.width = c.height = size; draw(c.getContext('2d'), size);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+const rnd = (a, b) => a + Math.random() * (b - a);
+const galaxyTex = canvasTex(1024, (g, s) => {       // Black Galaxy: nền đen, vân xám mờ, kim sa đồng/vàng
+  g.fillStyle = '#0b0b0d'; g.fillRect(0, 0, s, s);
+  for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${rnd(30, 55)},${rnd(30, 52)},${rnd(32, 58)},${rnd(0.15, 0.4)})`; g.beginPath(); g.arc(rnd(0, s), rnd(0, s), rnd(4, 22), 0, 7); g.fill(); }
+  for (let i = 0; i < 5200; i++) { const k = Math.random();
+    g.fillStyle = k < 0.55 ? `rgba(196,152,92,${rnd(0.5, 1)})` : k < 0.85 ? `rgba(232,196,128,${rnd(0.5, 1)})` : `rgba(160,160,165,${rnd(0.4, 0.9)})`;
+    const r = rnd(0.5, 1.9); g.fillRect(rnd(0, s), rnd(0, s), r, r); }
+});
+const woodTex = (base, dark) => canvasTex(512, (g, s) => {
+  g.fillStyle = base; g.fillRect(0, 0, s, s);
+  for (let i = 0; i < 160; i++) { g.strokeStyle = dark + Math.floor(rnd(20, 90)).toString(16).padStart(2, '0'); g.lineWidth = rnd(0.5, 2.5);
+    const y = rnd(0, s); g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= s; x += 32) g.lineTo(x, y + Math.sin(x / rnd(40, 90)) * rnd(1, 5)); g.stroke(); }
+});
+// gỗ óc chó nâu đậm vân đứng (xoay vân 90°) và đá nung kết (sintered) xám nhạt vân mờ cho bếp
+const walnutVTex = woodTex('#3b2516', '#120a05'); walnutVTex.center.set(0.5, 0.5); walnutVTex.rotation = Math.PI / 2;
+const stoneTex = canvasTex(512, (g, s) => {
+  g.fillStyle = '#d8d7d3'; g.fillRect(0, 0, s, s);
+  for (let i = 0; i < 1400; i++) { g.fillStyle = `rgba(${rnd(170, 235)},${rnd(170, 235)},${rnd(170, 232)},${rnd(0.08, 0.25)})`; g.fillRect(rnd(0, s), rnd(0, s), rnd(1, 3), rnd(1, 3)); }
+  for (let i = 0; i < 7; i++) { g.strokeStyle = `rgba(150,150,148,${rnd(0.12, 0.3)})`; g.lineWidth = rnd(0.6, 1.8); let x = rnd(0, s), y = 0; g.beginPath(); g.moveTo(x, y); while (y < s) { x += rnd(-25, 25); y += rnd(15, 40); g.lineTo(x, y); } g.stroke(); }
+});
+const MAT = {
+  galaxy: new THREE.MeshPhysicalMaterial({ map: galaxyTex, roughness: 0.12, metalness: 0.05, clearcoat: 0.6, clearcoatRoughness: 0.08 }),
+  white: new THREE.MeshStandardMaterial({ color: '#f1eee8', roughness: 0.85 }),
+  wall: new THREE.MeshStandardMaterial({ color: '#ebe6de', roughness: 0.95 }),
+  tile: new THREE.MeshStandardMaterial({ color: '#e3d9c9', roughness: 0.35 }),
+  gyp: new THREE.MeshStandardMaterial({ color: '#f7f5f1', roughness: 0.9 }),
+  glass: new THREE.MeshPhysicalMaterial({ color: '#dfe8e6', roughness: 0.05, transparent: true, opacity: 0.22, depthWrite: false }),
+  frame: new THREE.MeshStandardMaterial({ color: '#2b2b2b', roughness: 0.5, metalness: 0.4 }),
+  steel: new THREE.MeshStandardMaterial({ color: '#1b1b1b', roughness: 0.55, metalness: 0.4 }),
+  walnut: new THREE.MeshStandardMaterial({ map: woodTex('#4a2f1f', '#1e120b'), roughness: 0.45 }),
+  oak: new THREE.MeshStandardMaterial({ map: woodTex('#b98b5e', '#6e4a2c'), roughness: 0.5 }),
+  led: new THREE.MeshBasicMaterial({ color: '#ffd9a0' }),
+  prop: new THREE.MeshStandardMaterial({ color: '#f1eee8', roughness: 0.85 }),
+  propDS: new THREE.MeshStandardMaterial({ color: '#f1eee8', roughness: 0.85, side: THREE.DoubleSide }),
+  wallDS: new THREE.MeshStandardMaterial({ color: '#ebe6de', roughness: 0.95, side: THREE.DoubleSide }),
+  // bếp tầng 1
+  walnutV: new THREE.MeshStandardMaterial({ map: walnutVTex, roughness: 0.55 }),             // veneer óc chó vân đứng
+  walnutIn: new THREE.MeshStandardMaterial({ color: '#2c1c11', roughness: 0.7 }),             // thùng tủ gỗ tối
+  greige: new THREE.MeshStandardMaterial({ color: '#b5a895', roughness: 0.82 }),              // cánh tủ dưới sơn mờ greige
+  greigeIn: new THREE.MeshStandardMaterial({ color: '#968b7d', roughness: 0.9 }),             // thùng tủ dưới, chân tủ
+  stone: new THREE.MeshPhysicalMaterial({ map: stoneTex, roughness: 0.32, clearcoat: 0.25 }), // đá nung kết xám nhạt
+  inox: new THREE.MeshStandardMaterial({ color: '#c9cacc', roughness: 0.28, metalness: 0.9 }),
+  blackGlass: new THREE.MeshPhysicalMaterial({ color: '#0b0b0d', roughness: 0.06, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0.03 }),
+  fridge: new THREE.MeshStandardMaterial({ color: '#4a4b4e', roughness: 0.35, metalness: 0.7 }), // tủ lạnh thép đen
+  hobRing: new THREE.MeshStandardMaterial({ color: '#3c3c40', roughness: 0.3 }),
+  fabric: new THREE.MeshStandardMaterial({ color: '#a39887', roughness: 0.95 }),
+  lamp: new THREE.MeshBasicMaterial({ color: '#fff3dc' }),                                    // mặt đèn trắng ấm
+  red: new THREE.MeshStandardMaterial({ color: '#8e1d1a', roughness: 0.5 }),
+  gold: new THREE.MeshStandardMaterial({ color: '#b8913f', roughness: 0.35, metalness: 0.8 }),
+  ceramic: new THREE.MeshStandardMaterial({ color: '#efe8da', roughness: 0.3 }),
+};
+const riserMesh = [], woodMesh = [], wallMesh = [], wallA = [];
+// nhóm theo tầng thang để ẩn/hiện; sàn trên cùng của tầng nằm trong nhóm tầng đó
+const G = {}; for (const k of [1, 2, 3]) { G[k] = new THREE.Group(); scene.add(G[k]); }
+let cur = G[1];
+// ---------------------------------------------------------------- LỚP (ẩn/hiện từng phần)
+// Mỗi vật gắn userData.layer = LAYER lúc thêm vào nhóm tầng; sau khi dựng xong gán kênh layers của three
+// để bật/tắt bằng camera.layers (độc lập với nút Tường, Điện, Tầng).
+const LAYERS = [
+  ['ketcau', 'Kết cấu (cột, dầm, sàn, lanh tô)'],
+  ['san', 'Gạch lát sàn'],
+  ['tran', 'Trần thạch cao'],
+  ['tuongbao', 'Tường bao'],
+  ['tuongngan', 'Tường ngăn'],
+  ['cua', 'Cửa kính, cửa sổ'],
+  ['thang', 'Cầu thang (bản, bậc đá)'],
+  ['tuongthang', 'Tường quanh thang'],
+  ['lancan', 'Lan can, tay vịn'],
+  ['bep', 'Bếp tầng 1'],
+  ['tugam', 'Tủ gầm thang tầng 1'],
+  ['khach1', 'Phòng khách tầng 1'],
+  ['lamviec3', 'Phòng làm việc tầng 3'],
+  ['tang2', 'Nội thất tầng 2'],
+  ['bancong', 'Ban công, sân thượng'],
+  ['noithat', 'Cây, bàn ghế ban công'],
+  ['den', 'Đèn chiếu sáng'],
+  ['dien', 'Công tắc, ổ cắm, tủ điện'],
+];
+let LAYER = 'ketcau';
+const withL = (l, f) => (...a) => { const p = LAYER; LAYER = l; try { return f(...a); } finally { LAYER = p; } };
+for (const k of [1, 2, 3]) G[k].add = function (...objs) { for (const o of objs) o.userData.layer ??= LAYER; return THREE.Group.prototype.add.apply(this, objs); };
+
+function add(geo, mat, opt = {}) { const m = new THREE.Mesh(geo, mat); m.castShadow = opt.cast !== false; m.receiveShadow = true; cur.add(m); return m; }
+// hộp theo mm [x0,x1]×[y0,y1]×[z0,z1]
+function box(x0, x1, y0, y1, z0, z1, mat, opt) {
+  const m = add(new THREE.BoxGeometry((x1 - x0) * S, (z1 - z0) * S, (y1 - y0) * S), mat, opt);
+  m.position.copy(V3([(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2])); return m;
+}
+const UP = new THREE.Vector3(0, 1, 0);
+// thanh nối hai điểm mm, tiết diện a (ngang) × b (đứng) mm
+function bar(p, q, a, b, mat) {
+  const P = V3(p), Q = V3(q), d = Q.clone().sub(P), z = d.clone().normalize();
+  const x = new THREE.Vector3().crossVectors(UP, z); if (x.lengthSq() < 1e-8) x.set(1, 0, 0); x.normalize();
+  const y = new THREE.Vector3().crossVectors(z, x);
+  const m = add(new THREE.BoxGeometry(a * S, b * S, d.length()), mat);
+  m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); m.position.copy(P).add(Q).multiplyScalar(0.5); return m;
+}
+const wood = withL('lancan', (p, q) => woodMesh.push(bar(p, q, 45, 60, MAT.walnut)));
+const guard = withL('lancan', guard0);
+function guard0(p, q, zf, h = 1000, zBot = zf + ST, step = 110) {   // lan can ngang: song 14 × 14 + tay vịn; zBot = chân song
+  const n = Math.max(1, Math.round(Math.hypot(q[0] - p[0], q[1] - p[1]) / step));
+  for (let i = 0; i <= n; i++) { const x = p[0] + (q[0] - p[0]) * i / n, y = p[1] + (q[1] - p[1]) * i / n; bar([x, y, zBot], [x, y, zf + ST + h - 30], 14, 14, MAT.steel); }
+  wood([p[0], p[1], zf + ST + h], [q[0], q[1], zf + ST + h]);
+}
+
+// Một vế. ax = 'x' | 'y' là phương đi, s0 → s0 + sg·n·T; [w0, w1] là khoảng theo phương còn lại; zb = cao độ chân vế.
+// Bê tông đúng như mô hình kết cấu: bản 100 dưới đường góc trong bậc, khối bậc lên tới zb + k·R. Đá 20 phủ trên.
+function flight({ ax, s0, sg, n, w0, w1, zb, R, rails, toFloor = {}, inside = [] }) {
+  const P = (s, w, z) => ax === 'y' ? [w, s, z] : [s, w, z];
+  const hm = ax === 'y' ? [0, sg] : [sg, 0];                                // hướng đi (mm)
+  const h = new THREE.Vector3(hm[0], 0, hm[1]), side = h.clone().cross(UP); // side trong hệ three = (x, ·, y)
+  const sideMM = ax === 'y' ? side.x : side.z;                              // side dương theo w tăng?
+  const wo = sideMM > 0 ? w0 : w1;                                          // gốc bề rộng
+  const basis = new THREE.Matrix4().makeBasis(h, UP, side);
+  const put = (g, mat, opt) => { g.scale(S, S, S); g.applyMatrix4(basis); const m = add(g, mat, opt); m.position.copy(V3(P(s0, wo, 0))); return m; };
+  const soff = TS * Math.hypot(R, T) / T, sh = new THREE.Shape();
+  sh.moveTo(0, 0);
+  for (let k = 1; k <= n; k++) { sh.lineTo((k - 1) * T, k * R); sh.lineTo(k * T, k * R); }
+  sh.lineTo(n * T, n * R - soff); sh.lineTo(0, -soff); sh.lineTo(0, 0);
+  const body = new THREE.ExtrudeGeometry(sh, { depth: W, bevelEnabled: false }); body.translate(0, zb, 0);
+  put(body, MAT.white);
+  for (let k = 1; k <= n + 1; k++) {
+    const r = new THREE.BoxGeometry(15, R - ST, W); r.translate((k - 1) * T - 17.5, zb + (k - 1) * R + ST + (R - ST) / 2, W / 2);
+    riserMesh.push(put(r, MAT.white, { cast: false }));
+    if (k > n) break;
+    const st = new THREE.BoxGeometry(T + 30, ST, W); st.translate((k - 0.5) * T - 15, zb + k * R + ST / 2, W / 2);
+    put(st, MAT.galaxy);
+  }
+  const _L = LAYER; LAYER = 'lancan';
+  // lan can bắt hông: 2 song/bậc, tay vịn 45 × 60 cao 900 trên đường mũi bậc
+  const nose = (s) => zb + R + ST + s * R / T;
+  const at = (s, w, z) => P(s0 + sg * s, w, z);
+  const out = {};
+  for (const side of rails) {
+    const ins = inside.includes(side), w = side === 'w0' ? w0 + (ins ? 40 : -30) : w1 + (ins ? -40 : 30);
+    for (let k = 1; k <= n; k++) for (const f of [0.25, 0.75]) { const s = (k - 1 + f) * T; bar(at(s, w, ins ? zb + k * R + ST : toFloor[side] ?? zb + k * R - 150), at(s, w, nose(s) + 870), 14, 14, MAT.steel); }
+    wood(at(0, w, nose(0) + 900), at(n * T, w, nose(n * T) + 900));
+    out[side] = { a: at(0, w, nose(0) + 900), b: at(n * T, w, nose(n * T) + 900) };
+  }
+  LAYER = _L;
+  return out;
+}
+function landing(x0, x1, y0, y1, zc, noseAx) {
+  box(x0, x1, y0, y1, zc - TS, zc, MAT.white);
+  box(x0 - (noseAx === 'x' ? 30 : 0), x1, y0 - (noseAx === 'y' ? 30 : 0), y1, zc, zc + ST, MAT.galaxy);
+}
+
+
+// ---------------------------------------------------------------- KẾT CẤU lấy nguyên từ mô hình kết cấu 3D (ket-cau-3d)
+// Cột, dầm D-1…D-5, N-1, P-1…P-4, T-1…T-3: [id, x0, x1, y0, y1, z0, z1] mm. Sàn dựng lại từ KCS kèm lỗ thang, lỗ hộp kỹ thuật.
+const KC = [["col_A2_1",2400,2700,0,200,-50,3400],["col_A2_2",2400,2700,0,200,3750,6800],["col_A2_3",2400,2600,0,200,7150,10200],["col_B2_1",2400,2700,3820,4020,-50,3400],["col_B2_2",2400,2700,3820,4020,3750,6800],["col_B2_3",2400,2600,3820,4020,7150,10200],["col_A3_1",5300,5600,0,200,-50,3400],["col_A3_2",5300,5600,0,200,3750,6800],["col_A3_3",5300,5500,0,200,7150,10200],["col_B3_1",5300,5600,3820,4020,-50,3400],["col_B3_2",5300,5600,3820,4020,3750,6800],["col_B3_3",5300,5500,3820,4020,7150,10200],["col_A4_1",7820,8120,0,200,-50,3400],["col_A4_2",7820,8120,0,200,3750,6800],["col_A4_3",7920,8120,0,200,7150,10200],["col_A4_4",7920,8120,0,200,10550,13600],["col_B4_1",7820,8120,3820,4020,-50,3400],["col_B4_2",7820,8120,3820,4020,3750,6800],["col_B4_3",7920,8120,3820,4020,7150,10200],["col_B4_4",7920,8120,3820,4020,10550,13600],["col_A5_1",10970,11270,0,200,-50,3400],["col_A5_2",10970,11270,0,200,3750,6800],["col_A5_3",10970,11170,0,200,7150,10200],["col_A5_4",10970,11170,0,200,10550,13600],["col_B5_1",10970,11270,3820,4020,-50,3400],["col_B5_2",10970,11270,3820,4020,3750,6800],["col_B5_3",10970,11170,3820,4020,7150,10200],["col_B5_4",10970,11170,3820,4020,10550,13600],["col_A6_1",13720,13920,0,200,-50,3400],["col_A6_2",13720,13920,0,200,3750,6800],["col_A6_3",13720,13920,0,200,7150,10200],["col_B6_1",13720,13920,3820,4020,-50,3400],["col_B6_2",13720,13920,3820,4020,3750,6800],["col_B6_3",13720,13920,3820,4020,7150,10200],["col_A35_4",6300,6500,0,200,10550,13600],["col_B35_4",6300,6500,3820,4020,10550,13600],["D1_2",1000,13920,0,200,3400,3750],["D2_2",1000,8120,3820,4020,3400,3750],["D2_2",8120,10970,3920,4020,3400,3750],["D2_2",10970,13920,3820,4020,3400,3750],["P1_2",1000,1100,0,4020,3400,3750],["D1_3",1000,13920,0,200,6800,7150],["D2_3",1000,8120,3820,4020,6800,7150],["D2_3",8120,10970,3920,4020,6800,7150],["D2_3",10970,13920,3820,4020,6800,7150],["P1_3",1000,1100,0,4020,6800,7150],["N1_2_2",2400,2600,0,4020,3400,3750],["N1_2_3",5300,5500,0,4020,3400,3750],["N1_2_4",7920,8120,0,4020,3400,3750],["N1_2_5",10970,11170,0,4020,3400,3750],["N1_2_6",13720,13920,0,4020,3400,3750],["N1_3_2",2400,2600,0,4020,6800,7150],["N1_3_3",5300,5500,0,4020,6800,7150],["N1_3_4",7920,8120,0,4020,6800,7150],["N1_3_5",10970,11170,0,4020,6800,7150],["N1_3_6",13720,13920,0,4020,6800,7150],["N1_4_2",2400,2600,0,4020,10200,10550],["N1_4_3",5300,5500,0,4020,10200,10550],["N1_4_4",7920,8120,0,4020,10200,10550],["N1_4_5",10970,11170,0,4020,10200,10550],["N1_4_6",13720,13920,0,4020,10200,10550],["N1_5_6300",6300,6500,0,4020,13600,13950],["N1_5_7920",7920,8120,0,4020,13600,13950],["N1_5_10970",10970,11170,0,4020,13600,13950],["T1_2",5300,11170,1070,1270,3400,3750],["T1_3",5300,11170,1070,1270,6800,7150],["P2_3",5300,6300,2920,3020,6800,7150],["P3_3",6300,6500,1070,4020,6800,7150],["P1_4x",1000,1100,0,4020,10200,10550],["P2_4",6300,6400,3020,4020,10200,10550],["P4_4",5300,8120,2820,3020,10200,10550],["T2_4",7920,11170,1070,1270,10200,10550],["D3_4",1000,13920,0,200,10200,10550],["D4_4",1000,8120,3820,4020,10200,10550],["D4_4",8120,10970,3920,4020,10200,10550],["D4_4",10970,13920,3820,4020,10200,10550],["D5_A",6300,11170,0,200,13600,13950],["D5_B",6300,11170,3820,4020,13600,13950],["T2_5_0",7920,11170,1270,1470,13600,13950],["T2_5_1",7920,11170,2820,3020,13600,13950],["T3_0",9050,9270,1270,3020,13650,13950],["T3_1",9870,10090,1270,3020,13650,13950]];
+// Lanh tô KCL-01…05 lấy nguyên từ mô hình kết cấu: [id, x0, x1, y0, y1, z0, z1]
+const LT = [["LT_0",5300,5400,250,3620,2150,2290],["LT_1",13818,13918,75,2195,2150,2290],["LT_2",2400,2600,434,3534,5950,6160],["LT_3",6250,6350,100,1130,5950,6090],["LT_4",5300,6300,2695,2795,5950,6090],["LT_5",6500,6600,1695,2795,5950,6090],["LT_6",6449,7549,2695,2795,5950,6090],["LT_7",10970,11070,26,1325,5950,6090],["LT_8",13818,13918,400,2000,5950,6090],["LT_9",2400,2600,555,3465,9600,9810],["LT_10",5298,5398,26,1325,9350,9490],["LT_11",5300,6300,2895,2995,9350,9490],["LT_12",6300,6400,2794,3794,9350,9490],["LT_13",6599,6699,1194,2295,9350,9490],["LT_14",10970,11070,26,1325,9350,9490],["LT_15",13818,13918,954,3013,9350,9490],["LT_16",7919,8119,75,1375,12750,12820],["LT_17",10970,11170,75,1375,12750,12820]];
+// Tường ngăn (gạch, trát): [tầng, phương, mặt tường c0–c1, chạy từ a0 → a1, lỗ [[o0, o1, loại]]]
+// phương 'y' = tường chạy ngang nhà tại x ∈ [c0, c1]; 'x' = tường chạy dọc nhà tại y ∈ [c0, c1].
+// Tuyến tường và lỗ cửa lấy theo lanh tô kết cấu (KCL) + mặt bằng bố trí PA1 (ngan pham pa tum thang.pdf).
+// loại: 'door' cửa đi (cao 2 200), 'glass' vách kính / cửa kính lớn, 'win' cửa sổ (bậu 900).
+const PART = [
+  // tầng 1
+  [1, 'y', 5300, 5400, 200, 3820, [[450, 3420, 'door']]],   // cửa chính khu xe ↔ phòng khách: 4 cánh mở ra phía gara, lọt lòng 2 970; trụ phía trục A sâu 350 = sâu tủ giày (chủ nhà 22/12/2026); LT-0 y 250 → 3 620; dựng trong khối CỬA MẶT TIỀN
+  [1, 'y', 13818, 13918, 200, 3820, [[275, 1995, 'door', 0, 2200]]],   // tường sau: nguyên lỗ LT-1720E (đáy lanh tô +2 150) = khung nhôm đen cửa đi + cửa sổ trên mặt bếp (dựng trong khối BẾP)
+  // tầng 2
+  [2, 'y', 2400, 2600, 200, 3820, [[634, 3334, 'door']]],           // mặt tiền: cửa lùa 2 cánh (dựng trong khối CỬA MẶT TIỀN), LT-2600F
+  // 22/12/2026 theo mặt bằng bố trí T2 của chủ nhà: trục 3 để thông y 200 → 1 130 (nét đứt), hốc x 5 400 → 6 250 thuộc PN1;
+  // cửa PN1 dời sang vách x 6 250 → 6 350 (mở từ hành lang vào hốc, bản lề phía tường A), LT-3 dời theo.
+  [2, 'y', 5400, 5500, 1130, 3820, []],                             // trục 3: tường kín từ tường WC lên trục B
+  [2, 'y', 6250, 6350, 100, 1130, [[220, 1040, 'door']]],           // cửa phòng ngủ 1 (lọt lòng 820)
+  [2, 'x', 2695, 2795, 5500, 7920, [[5600, 6200, 'win', 1400, 2200], [6649, 7349, 'door']]],   // khối WC: ô kính thoáng WC xí → giếng trời (bản vẽ: cửa sổ, không phải cửa đi), cửa kính tắm đứng (LT-600E, LT-700E)
+  [2, 'y', 6500, 6600, 1230, 2695, [[1894, 2596, 'door']]],         // cửa WC (LT-700E)
+  [2, 'x', 1130, 1230, 5500, 6600, []], [2, 'x', 1130, 1230, 7390, 7920, []],   // lavabo mở ra hành lang x 6 600 → 7 390
+  [2, 'y', 6250, 6350, 2795, 3820, []],                             // bồn cây / giếng trời
+  [2, 'y', 7920, 8020, 1130, 3820, []],                             // tường khối WC sát thang
+  [2, 'y', 10970, 11070, 200, 3820, [[226, 1125, 'door']]],         // cửa phòng ngủ 2 (LT-900E)
+  [2, 'y', 13818, 13918, 200, 3820, [[600, 1800, 'win']]],          // cửa sổ sau: dời về phía trục A trên bàn làm việc theo bản vẽ (tủ áo chiếm y 1 925 → 3 920), LT-8 dời theo
+  // tầng 3
+  [3, 'y', 2400, 2600, 200, 3820, [[755, 3265, 'door', 900, 2450]]],          // mặt tiền: lỗ 2 950 (21/12/2026), khung nhôm 55 → lọt lòng 2 840 (Lỗ Ban 52,2: Thiên Tài), cao lọt lòng ≈ 2 130 (Quý Nhân)
+  [3, 'y', 5298, 5398, 200, 3820, [[226, 1125, 'door']]],           // cửa phòng làm việc (LT-900E)
+  [3, 'x', 2895, 2995, 5398, 6300, [[5499, 6101, 'door']]],         // đáy giếng trời (LT-600E)
+  [3, 'y', 6300, 6400, 2995, 3820, [[2995, 3595, 'door']]],         // (LT-600E)
+  [3, 'y', 6599, 6699, 1120, 2895, [[1395, 2094, 'door']]],         // cửa giặt sấy (LT-700E)
+  [3, 'x', 1120, 1220, 6699, 7920, []],
+  [3, 'y', 7920, 8020, 1120, 3820, []],
+  [3, 'y', 10970, 11070, 200, 3820, [[226, 1125, 'door']]],         // cửa phòng ngủ 3 (LT-900E)
+  [3, 'y', 13818, 13918, 200, 3820, [[1154, 2813, 'win']]],
+  // tum: buồng thang, cửa ra sân thượng trước / sau (LT-900F)
+  [4, 'y', 7919, 8119, 200, 3820, [[275, 1175, 'door']]],
+  [4, 'y', 10970, 11170, 200, 3820, [[275, 1175, 'door']]],
+];
+const STAIR_OPEN = [8120, 10970, 1270, 3920], SHAFT = [5500, 6300, 3020, 3820], ROOF_OPEN = [9270, 9870, 1470, 2820];
+// tấm phẳng có lỗ: outline [x0,x1,y0,y1], holes [[x0,x1,y0,y1]…], từ cao độ za tới zb
+function slabHoles(o, holes, za, zb, mat) {
+  // shape trên mặt (x, −y) để phép quay về hệ three là quay thuận (pháp tuyến đúng, không bị tối)
+  const sh = new THREE.Shape(); sh.moveTo(o[0], -o[2]); sh.lineTo(o[0], -o[3]); sh.lineTo(o[1], -o[3]); sh.lineTo(o[1], -o[2]); sh.closePath();
+  for (const h of holes) { const p = new THREE.Path(); p.moveTo(h[0], -h[2]); p.lineTo(h[1], -h[2]); p.lineTo(h[1], -h[3]); p.lineTo(h[0], -h[3]); p.closePath(); sh.holes.push(p); }
+  const g = new THREE.ExtrudeGeometry(sh, { depth: zb - za, bevelEnabled: false });
+  g.applyMatrix4(new THREE.Matrix4().makeBasis(new THREE.Vector3(S, 0, 0), new THREE.Vector3(0, 0, -S), new THREE.Vector3(0, S, 0)));
+  g.translate(0, za * S, 0);
+  const m = new THREE.Mesh(g, mat); m.receiveShadow = true; m.castShadow = mat !== MAT.gyp; cur.add(m); return m;
+}
+const X0 = 5300, X1 = 13720;   // phạm vi dựng phần kết cấu xung quanh (trục 3 → 6)
+for (const st of [1, 2, 3]) {
+  cur = G[st];
+  const z0 = LV[st], z1 = LV[st + 1], R = (z1 - z0) / 21, zc1 = z0 + 8 * R, zc2 = z0 + 13 * R;
+  // nền trệt + dầm chân thang DT-1
+  if (st === 1) {
+    LAYER = 'ketcau'; slabHoles([0, 13920, 0, 4020], [], z0 - 100, z0, MAT.white);
+    LAYER = 'san'; slabHoles([0, 13920, 0, 4020], [], z0, z0 + ST, MAT.tile);
+    LAYER = 'ketcau';
+    box(8020, 9120, yS - 210, yS + 210, z0 - 400, z0 - 300, MAT.white); box(8020, 9120, yS - 110, yS + 110, z0 - 300, z0, MAT.white);
+  }
+  // tường bao hai bên nhà (trục A, trục B), xây kín dưới dầm biên. Tầng 2, 3: đoạn x 1 000 → 2 400 (tường bên ban công) dựng trong khối BAN CÔNG
+  LAYER = 'tuongbao';
+  const xw0 = st === 1 ? 0 : 2400;
+  wallMesh.push(box(xw0, 13920, 3920, 4020, z0, z1 - 350, MAT.wall));
+  const wa = box(xw0, 13920, 0, 100, z0, z1 - 350, MAT.wall); wallMesh.push(wa); wallA.push(wa);
+  // sàn trên theo KCS-01..03: 1 000 → 13 920, dày 120, chừa lỗ thang (+ lỗ hộp kỹ thuật từ sàn tầng 3)
+  const opens = st === 1 ? [STAIR_OPEN] : [STAIR_OPEN, SHAFT];
+  LAYER = 'ketcau'; slabHoles([1000, 13920, 0, 4020], opens, z1 - 120, z1, MAT.white);
+  LAYER = 'san'; slabHoles([1000, 13920, 0, 4020], opens, z1, z1 + ST, MAT.tile);
+  LAYER = 'tran';
+  // trần thạch cao hạ 500 (theo chủ nhà 21/12/2026) che dầm, viền thạch cao quanh lỗ thang
+  const zc = z1 - 500;
+  slabHoles([1000, 13920, 100, 3920], opens, zc - 10, zc, MAT.gyp);
+  box(xA, xE, yS - 10, yS, zc - 10, z1 - 120, MAT.gyp, { cast: false });
+  box(xA - 10, xA, yS, 3920, zc - 10, z1 - 120, MAT.gyp, { cast: false });
+
+  // ba vế + hai chiếu nghỉ
+  // Tầng 1: mặt trước tường DƯỚI vế 1 + CN1, mặt sau tường TRÊN vế 3 + CN2, lan can phía trên mặt trước.
+  // Tầng 2, 3 (và lỗ thang ở tum): cả mặt trước lẫn mặt sau xây tường kín sàn → trần, không có tay vịn phía ngoài.
+  // Phía giếng thang giữ lan can + tay vịn.
+  LAYER = 'thang';
+  const first = st === 1, top = st === 3;
+  const f1 = flight({ ax: 'y', s0: yS, sg: 1, n: 7, w0: xA, w1: xB, zb: z0, R, rails: first ? ['w0', 'w1'] : ['w1'] });
+  landing(xA, xB, yL, yE, zc1, 'y');
+  const f2 = flight({ ax: 'x', s0: xB, sg: 1, n: 4, w0: yL, w1: yE, zb: zc1, R, rails: ['w0'] });
+  landing(xC, xE, yL, yE, zc2, 'x');
+  const f3 = flight({ ax: 'y', s0: yL, sg: -1, n: 7, w0: xD, w1: xE, zb: zc2, R, rails: ['w0'] });
+  LAYER = 'tuongthang';
+  // tường theo profile (y, z), dày 100 tính từ x0
+  const wallYZ = (pts, x0) => {
+    const sh = new THREE.Shape(); sh.moveTo(...pts[0]); pts.slice(1).forEach(p => sh.lineTo(...p)); sh.closePath();
+    const g = new THREE.ExtrudeGeometry(sh, { depth: 100, bevelEnabled: false });
+    g.applyMatrix4(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, S), new THREE.Vector3(0, S, 0), new THREE.Vector3(S, 0, 0)));
+    g.translate(x0 * S, 0, 0); wallMesh.push(add(g, MAT.wallDS));
+  };
+  if (first) {
+    const soff = TS * Math.hypot(R, T) / T;
+    // mặt trước (x 8 020 → 8 120): dưới vế 1 + CN1, sàn → bụng thang
+    wallYZ([[yS + soff * T / R, z0], [yL, z0 + 7 * R - soff], [yL, zc1 - TS], [3820, zc1 - TS], [3820, z0]], xA - 100);
+    // mặt sau (x 10 870 → 10 970): trên CN2 + vế 3 → đáy sàn tầng 2, gầm để trống
+    wallYZ([[3920, zc2], [yL, zc2], [yS, zc2 + 7 * R], [yS, z1 - 120], [3920, z1 - 120]], xE - 100);
+    guard([xA - 30, yL, 0], [xA - 30, 3820, 0], zc1, 900);            // lan can mép ngoài CN1
+  } else {
+    wallMesh.push(box(xA - 100, xA, yS, 3820, z0, z1 - 120, MAT.wall));          // mặt trước kín sàn → trần
+    wallMesh.push(box(xE - 100, xE, yS, 3920, z0 - 120, z1 - 120, MAT.wall));    // mặt sau kín, nối tiếp tường tầng dưới
+  }
+  // tay vịn liền qua góc giếng thang
+  wood(f1.w1.b, f2.w0.a); wood(f2.w0.b, f3.w0.a);
+  // lan can 1 000 dọc mép lỗ thang phía trục A (phía giếng) trên sàn trên
+  guard([top ? xA : xB + 30, yS - 30, 0], [xD - 30, yS - 30, 0], z1);
+  LAYER = 'den';
+  // đèn hắt chân bậc trên tường trục B dọc vế 2
+  for (let k = 1; k <= 4; k++) { const x = xB + (k - 0.5) * T; box(x - 60, x + 60, 3914, 3920, zc1 + k * R + 180, zc1 + k * R + 200, MAT.led, { cast: false }); }
+  // đèn phòng
+  for (const [x, y] of [[9500, 2200], [9500, 3400]]) { const l = new THREE.PointLight('#ffe3bf', 2.4, 6, 1.6); l.position.copy(V3([x, y, z1 - 450])); cur.add(l); }
+}
+
+LAYER = 'ketcau';
+for (const [id, x0, x1, y0, y1, z0, z1] of KC) {
+  cur = G[z1 <= LV[2] ? 1 : z1 <= LV[3] ? 2 : 3];
+  box(x0, x1, y0, y1, z0, z1, MAT.white);
+}
+// lanh tô
+for (const [id, x0, x1, y0, y1, z0, z1] of LT) { cur = G[z1 <= LV[2] ? 1 : z1 <= LV[3] ? 2 : 3]; box(x0, x1, y0, y1, z0, z1, MAT.white); }
+// tường ngăn có lỗ cửa: phần đặc + phần trên lỗ (từ 2 200 lên đáy sàn) + bậu cửa sổ + kính
+LAYER = 'tuongngan';
+for (const [st, dir, c0, c1, a0, a1, opens] of PART) {
+  cur = G[Math.min(st, 3)];
+  const zf = st === 4 ? LV[4] : LV[st], zt = (st === 4 ? TUM : LV[st + 1]) - 120;
+  const B = (p0, p1, z0, z1, m) => dir === 'y' ? box(c0, c1, p0, p1, z0, z1, m) : box(p0, p1, c0, c1, z0, z1, m);
+  let p = a0;
+  for (const [o0, o1, ty, sl = 900, hd = 2200] of [...opens].sort((u, v) => u[0] - v[0])) {   // sl: cao bậu cửa sổ (mặc định 900), hd: cao đầu cửa
+    if (o0 > p) wallMesh.push(B(p, o0, zf, zt, MAT.wall));
+    wallMesh.push(B(o0, o1, zf + hd, zt, MAT.wall));
+    if (ty === 'win') wallMesh.push(B(o0, o1, zf, zf + sl, MAT.wall));
+    if (ty !== 'door') {
+      LAYER = 'cua';
+      const zg = ty === 'win' ? zf + sl : zf + ST, cm = (c0 + c1) / 2;
+      const G2 = (p0, p1, z0, z1, m) => dir === 'y' ? box(cm - 6, cm + 6, p0, p1, z0, z1, m, { cast: false }) : box(p0, p1, cm - 6, cm + 6, z0, z1, m, { cast: false });
+      G2(o0, o1, zg, zf + 2200, MAT.glass);
+      G2(o0, o1, zf + 2170, zf + 2200, MAT.frame); G2(o0, o1, zg, zg + 30, MAT.frame);
+      for (let q = o0; q <= o1 + 1; q += (o1 - o0) / Math.max(1, Math.round((o1 - o0) / 900))) G2(Math.max(o0, q - 15), Math.min(o1, q + 15), zg, zf + 2200, MAT.frame);
+    }
+      LAYER = 'tuongngan';
+    p = o1;
+  }
+  if (a1 > p) wallMesh.push(B(p, a1, zf, zt, MAT.wall));
+}
+// ---------------------------------------------------------------- BẾP TẦNG 1
+LAYER = 'bep';
+// Bố trí theo bản vẽ cấp thoát nước của chủ nhà (mặt bằng sau tầng 1, trục 4 → 7), sửa 21/12/2026:
+// · Hệ tủ gầm thang: tủ lạnh tựa lưng tường trục B dưới CN2, quay mặt ra trục A;
+//   gầm vế 3 để trống (đã bỏ tủ kho theo chủ nhà 21/12/2026), là chỗ đứng lấy đồ tủ lạnh.
+// · Chữ L: tủ cao sát cột B5 + dãy tủ dọc trục B (bồn rửa đôi, máy rửa bát) + dãy tủ dọc tường sau (bếp từ quay theo y,
+//   lò nướng dưới bếp) + khối tủ thấp cuối dãy (y 1 310 → 1 920). Bỏ cửa sổ sau cũ. Không đặt bàn ăn (không đủ khoảng lùi).
+// Lối đi dọc trục A (y 100 → 1 310) từ phòng khách ra cửa sau để trống. Tủ cao, tủ trên cao 2 400 so sàn; phía trên đóng hộp thạch cao kín tới trần +3 240.
+cur = G[1];
+{
+  const F = LV[1] + ST, CT = F + 900, CL = LV[2] - 500 - 10;  // sàn hoàn thiện −30, mặt đá cao 900 (chủ nhà chốt), đáy trần +3 240
+  const TK = F + 2400;                                          // đỉnh tủ cao, tủ trên: 2 400 so sàn; phía trên đóng hộp thạch cao kín tới trần
+  const PL = F + 100, GO = CT - 20 - 35, UZ = F + 1480;       // đỉnh chân tủ, đáy rãnh gola, đáy tủ trên
+  const NZ0 = F + 1800, NZ1 = F + 2220;                        // hộc bàn thờ ông Táo: đáy +1 800 so sàn, cao 420
+  const HZ = CT + 700;                                         // đáy máy hút mùi (cách mặt bếp 700)
+  const nc = { cast: false };
+  const cyl = (x, y, z0, z1, r, mat, opt) => { const m = add(new THREE.CylinderGeometry(r * S, r * S, (z1 - z0) * S, 24), mat, opt); m.position.copy(V3([x, y, (z0 + z1) / 2])); return m; };
+  // mặt cánh chia ô, khe 4 mm: ax 'x' = cánh nằm trong y ∈ [f0, f1], chia theo x; 'y' = cánh nằm trong x ∈ [f0, f1], chia theo y
+  const fronts = (ax, f0, f1, as, zs, mat) => {
+    for (let i = 0; i < as.length - 1; i++) for (let j = 0; j < zs.length - 1; j++) {
+      const a0 = as[i] + 2, a1 = as[i + 1] - 2, z0 = zs[j] + 2, z1 = zs[j + 1] - 2;
+      ax === 'x' ? box(a0, a1, f0, f1, z0, z1, mat) : box(f0, f1, a0, a1, z0, z1, mat);
+    }
+  };
+  // lăng trụ có mặt cắt (y, z) cho trước, kéo dài theo x từ x0 tới x1 (dùng cho tủ, cánh vát theo bụng thang)
+  const prismX = (x0, x1, pts, mat, opt) => {
+    const sh = new THREE.Shape(); sh.moveTo(-pts[0][0], pts[0][1]); pts.slice(1).forEach(([y, z]) => sh.lineTo(-y, z)); sh.closePath();
+    const g = new THREE.ExtrudeGeometry(sh, { depth: x1 - x0, bevelEnabled: false });
+    g.applyMatrix4(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, -S), new THREE.Vector3(0, S, 0), new THREE.Vector3(S, 0, 0)));
+    g.translate(x0 * S, 0, 0); return add(g, mat, opt);
+  };
+  // bụng vế 3 (đi từ y 3 020 xuống y 1 270): cao độ đáy bản thang theo y, lấy đúng như hàm flight()
+  const R1 = (LV[2] - LV[1]) / 21, zc2 = LV[1] + 13 * R1, soff = TS * Math.hypot(R1, T) / T;
+  const zSoff = (y) => zc2 - soff + (yL - y) * R1 / T;          // ≈ +2 179 tại y 3 020, ≈ +3 446 tại y 1 270
+  const zTop = (y) => Math.min(CL, zSoff(y) - 30);               // đỉnh tủ gầm thang: cách bụng thang 30, không quá đáy trần
+  const yK = yL - (CL + 30 - (zc2 - soff)) * T / R1;             // chỗ bụng thang cắt đáy trần (≈ y 1 513)
+  const topPts = (y0, y1, zb) => {                               // đa giác (y, z) của một mảng tủ / cánh vát theo bụng thang
+    const p = [[y0, zb], [y1, zb], [y1, zTop(y1)]];
+    if (yK > y0 && yK < y1) p.push([yK, CL]);
+    p.push([y0, zTop(y0)]); return p;
+  };
+
+  // ===== 1. HỆ TỦ GẦM THANG
+  // --- Tủ lạnh French door 4 cánh R 840 × C 1 790 × S 700, lưng tựa tường trục B dưới CN2 (đáy CN2 +2 202), quay mặt ra trục A.
+  // x 10 075 → 10 915: khe hai bên 55 (mép CN2 x 10 020, mặt tủ cao x 10 970), khe sau 50, đỉnh cách đáy tủ trên tủ lạnh 90.
+  const FX0 = 10075, FX1 = 10915, FXm = (FX0 + FX1) / 2, FY = 3210;   // FY: mặt cánh tủ lạnh, thẳng mặt cánh tủ cao
+  box(FX0, FX1, FY + 60, 3870, F + 10, F + 1790, MAT.fridge);
+  fronts('x', FY, FY + 60, [FX0, FXm, FX1], [F + 700, F + 1790], MAT.fridge);    // 2 cánh trên
+  fronts('x', FY, FY + 60, [FX0, FXm, FX1], [F + 60, F + 700], MAT.fridge);      // 2 ngăn kéo dưới (ngăn đông + ngăn đa năng)
+  for (const x of [FXm - 40, FXm + 40]) box(x - 10, x + 10, FY - 20, FY, F + 950, F + 1550, MAT.inox);   // tay nắm cánh trên
+  for (const x of [FX0 + 210, FX1 - 210]) box(x - 120, x + 120, FY - 20, FY, F + 600, F + 620, MAT.inox); // tay nắm ngăn kéo
+  // vách hông trái tủ lạnh (dưới bậc cuối vế 2, che phía giếng thang), tủ trên tủ lạnh 2 cánh lật, thùng chừa khe thoát nhiệt phía sau
+  box(10000, 10020, FY, 3920, F, 1975, MAT.walnutV);
+  box(10020, 10970, FY + 20, 3800, F + 1880, 2190, MAT.walnutIn);
+  fronts('x', FY, FY + 20, [10020, 10495, 10970], [F + 1880, 2190], MAT.walnutV);
+
+  // Tủ kho gầm vế 3: đã bỏ theo chủ nhà (21/12/2026). Gầm vế 3 (x 10 070 → 10 970, y 1 270 → 2 210) để trống.
+
+  // ===== 2. TỦ CAO sát cột B5: x 10 970 → 11 380, y 3 230 → 3 820 (cột B5 chiếm y ≥ 3 820), sàn → trần.
+  // Rộng 410 không đủ âm lò nướng (cần 560–600) nên làm tủ kho kéo cao (pull-out larder) 2 tầng cánh, bản lề phía x 11 380.
+  box(11010, 11380, 3300, 3820, F, PL, MAT.greigeIn);
+  box(10970, 11380, 3250, 3820, PL, TK, MAT.walnutIn);
+  box(10970, 10990, 3230, 3820, F, PL, MAT.walnutV);                             // hông lộ phía hốc tủ lạnh, xuống sàn
+  fronts('x', 3230, 3250, [10970, 11380], [PL, F + 1250, TK], MAT.walnutV);
+
+  // ===== 3. DÃY TỦ DƯỚI TRỤC B: x 11 380 → 13 818, mặt đá y 3 210 → 3 920 (sâu 710 như bản vẽ), mặt cánh y 3 230
+  // cánh: nẹp 40 · tủ chậu 1 100 (2 cánh 550, chừa chỗ hố ga thu mỡ làm sau) · máy rửa bát 45 · cánh 260 vào góc chết
+  box(11380, 13720, 3300, 3920, F, PL, MAT.greigeIn); box(13720, 13818, 3300, 3820, F, PL, MAT.greigeIn);
+  box(11380, 13720, 3250, 3920, PL, GO, MAT.greigeIn); box(13720, 13818, 3250, 3820, PL, GO, MAT.greigeIn);
+  box(11380, 13720, 3270, 3920, GO, CT - 20, MAT.greigeIn); box(13720, 13818, 3270, 3820, GO, CT - 20, MAT.greigeIn);
+  box(11380, 13230, 3250, 3270, GO, CT - 20, MAT.steel, nc);                     // rãnh gola đen (không tay nắm)
+  fronts('x', 3230, 3250, [11380, 11420], [PL, GO], MAT.greige);
+  fronts('x', 3230, 3250, [11420, 11970, 12520], [PL, GO], MAT.greige);         // tủ chậu
+  fronts('x', 3230, 3250, [12520, 12970], [PL, GO], MAT.greige);                // máy rửa bát âm toàn phần, cánh phủ greige
+  fronts('x', 3230, 3250, [12970, 13230], [PL, GO], MAT.greige);                // cánh vào góc
+  // mặt đá 20, chừa lỗ bồn âm 1 000 × 450 (x 11 470 → 12 470, y 3 330 → 3 780) và hốc cột B6
+  const SX0 = 11470, SX1 = 12470, SY0 = 3330, SY1 = 3780, SCX = (SX0 + SX1) / 2;
+  box(11380, SX0, 3210, 3920, CT - 20, CT, MAT.stone); box(SX1, 13720, 3210, 3920, CT - 20, CT, MAT.stone);
+  box(13720, 13818, 3210, 3820, CT - 20, CT, MAT.stone);
+  box(SX0, SX1, 3210, SY0, CT - 20, CT, MAT.stone); box(SX0, SX1, SY1, 3920, CT - 20, CT, MAT.stone);
+  // bồn rửa inox 2 hố cân (460 + 460, vách giữa 40), sâu 200, tâm x 11 970; vòi cổ cao đen mờ phía sau
+  box(SX0, SX1, SY0, SY1, CT - 220, CT - 208, MAT.inox);
+  box(SX0, SX0 + 10, SY0, SY1, CT - 208, CT - 20, MAT.inox); box(SX1 - 10, SX1, SY0, SY1, CT - 208, CT - 20, MAT.inox);
+  box(SCX - 20, SCX + 20, SY0, SY1, CT - 208, CT - 20, MAT.inox);
+  box(SX0, SX1, SY0, SY0 + 10, CT - 208, CT - 20, MAT.inox); box(SX0, SX1, SY1 - 10, SY1, CT - 208, CT - 20, MAT.inox);
+  for (const x of [11720, 12220]) cyl(x, (SY0 + SY1) / 2, CT - 208, CT - 206, 40, MAT.steel, nc);
+  cyl(SCX, 3850, CT, CT + 330, 16, MAT.steel);
+  bar([SCX, 3850, CT + 330], [SCX, 3620, CT + 330], 26, 26, MAT.steel);
+  bar([SCX, 3620, CT + 335], [SCX, 3620, CT + 260], 26, 26, MAT.steel);
+
+  // ===== 4. DÃY TỦ DƯỚI TƯỜNG SAU: y 1 920 → 3 230 (góc tới 3 920), mặt đá x 13 210 → 13 818, mặt cánh x 13 230 quay ra −x
+  // cánh: kéo gia vị 280 · lò nướng 60 dưới bếp từ (y 2 220 → 2 820) · 3 ngăn kéo nồi
+  box(13300, 13818, 1920, 3300, F, PL, MAT.greigeIn);
+  box(13250, 13818, 1920, 3250, PL, GO, MAT.greigeIn);
+  box(13270, 13818, 1920, 3270, GO, CT - 20, MAT.greigeIn);
+  box(13250, 13270, 1920, 3250, GO, CT - 20, MAT.steel, nc);                     // rãnh gola
+  fronts('y', 13230, 13250, [1920, 2200], [PL, GO], MAT.greige);
+  fronts('y', 13230, 13250, [2200, 2840], [PL, F + 200], MAT.greige);
+  box(13232, 13250, 2222, 2818, F + 205, F + 800, MAT.blackGlass);              // lò nướng âm tủ 60 cm, mặt kính đen
+  box(13212, 13222, 2280, 2760, F + 740, F + 755, MAT.inox);                    // tay lò
+  box(13222, 13232, 2400, 2410, F + 740, F + 755, MAT.inox); box(13222, 13232, 2630, 2640, F + 740, F + 755, MAT.inox);
+  fronts('y', 13230, 13250, [2840, 3230], [PL, F + 360, F + 590, GO], MAT.greige);
+  box(13210, 13818, 1920, 3210, CT - 20, CT, MAT.stone);
+  // bếp từ đôi 730 × 430 đặt dọc theo y (2 vùng nấu theo bản vẽ), x 13 305 → 13 735, y 2 155 → 2 885, tâm y 2 520
+  const HY = 2520;
+  box(13305, 13735, HY - 365, HY + 365, CT, CT + 6, MAT.blackGlass);
+  for (const y of [HY - 180, HY + 180]) cyl(13520, y, CT + 6, CT + 6.6, 105, MAT.hobRing, nc);
+
+  // ===== 5. KHỐI TỦ THẤP CUỐI DÃY (hình chữ nhật trên bản vẽ, chưa rõ công năng): x 12 765 → 13 818, y 1 310 → 1 920, cao bằng mặt đá.
+  // Làm tủ đồ 2 cánh quay ra lối đi trục A + mặt đá liền dãy bếp (chỗ đặt nồi bên trái bếp từ). Cần bb xác nhận.
+  box(12835, 13818, 1380, 1920, F, PL, MAT.greigeIn);
+  box(12785, 13818, 1330, 1920, PL, CT - 20, MAT.greigeIn);
+  box(12765, 12785, 1330, 1920, F, CT - 20, MAT.greige);                         // hông đầu khối
+  box(12785, 13230, 1900, 1920, PL, CT - 20, MAT.greige);                        // hông lộ phía bếp
+  fronts('x', 1310, 1330, [12785, 13300, 13818], [PL, CT - 20], MAT.greige);     // nhấn mở
+  box(12765, 13818, 1310, 1920, CT - 20, CT, MAT.stone);
+
+  // ===== 6. ỐP ĐÁ TƯỜNG + TỦ TRÊN + HÚT MÙI + BÀN THỜ
+  box(11380, 13720, 3900, 3920, CT, UZ, MAT.stone, nc);                          // ốp tường trục B từ mặt đá lên đáy tủ trên
+  box(13798, 13818, 1995, 3820, CT, UZ, MAT.stone, nc);                          // ốp tường sau
+  box(13798, 13818, 2070, 2970, UZ, HZ, MAT.stone, nc);                          // sau máy hút mùi
+  // tủ trên trục B sâu 350 (y 3 570 → 3 920), x 11 380 → 13 720, đáy +1 480 so sàn, kịch trần; hộc ông Táo x 12 900 → 13 460
+  const AX0 = 12900, AX1 = 13460, AXm = (AX0 + AX1) / 2;
+  box(11380, AX0, 3590, 3920, UZ, TK, MAT.walnutIn);
+  box(AX1, 13720, 3590, 3920, UZ, TK, MAT.walnutIn);
+  box(AX0, AX1, 3590, 3920, UZ, NZ0, MAT.walnutIn); box(AX0, AX1, 3590, 3920, NZ1, TK, MAT.walnutIn);
+  fronts('x', 3570, 3590, [11380, 11930, 12480, AX0], [UZ, TK], MAT.walnutV);   // trên bồn: tủ chén có giá úp
+  fronts('x', 3570, 3590, [AX0, AX1], [UZ, NZ0], MAT.walnutV);
+  fronts('x', 3570, 3590, [AX0, AX1], [NZ1, TK], MAT.walnutV);
+  fronts('x', 3570, 3590, [AX1, 13720], [UZ, TK], MAT.walnutV);
+  box(13720, 13798, 3570, 3820, UZ, TK, MAT.walnutV);                            // nẹp bù góc trước cột B6
+  // tủ trên tường sau sâu 330 (x 13 488 → 13 818), y 2 970 → 3 570; hộp che máy hút mùi y 2 070 → 2 970
+  box(13488, 13818, 2970, 3570, UZ, TK, MAT.walnutIn);
+  fronts('y', 13468, 13488, [2970, 3270, 3570], [UZ, TK], MAT.walnutV);
+  box(13488, 13818, 2070, 2970, HZ + 40, TK, MAT.walnutIn);
+  fronts('y', 13468, 13488, [2070, 2520, 2970], [HZ + 40, TK], MAT.walnutV);
+  // máy hút mùi âm tủ 900, tấm kéo mặt kính đen (thò ra tới x 13 420), ống Ø150 ra thẳng tường sau
+  box(13488, 13818, 2070, 2970, HZ, HZ + 40, MAT.inox);
+  box(13420, 13488, 2072, 2968, HZ, HZ + 40, MAT.blackGlass);
+  // hộc bàn thờ ông Táo (quay mặt ra trục A, tường đặc; không trên bồn rửa, không nhìn thẳng cửa sau)
+  box(AX0, AX1, 3900, 3920, NZ0, NZ1, MAT.walnut, nc);                           // hậu hộc
+  box(AX0 + 80, AX1 - 80, 3650, 3900, NZ0, NZ0 + 25, MAT.walnut);                // bệ thờ
+  box(AXm - 60, AXm + 60, 3870, 3885, NZ0 + 25, NZ0 + 255, MAT.red);             // bài vị
+  box(AXm - 50, AXm + 50, 3866, 3870, NZ0 + 60, NZ0 + 220, MAT.gold, nc);
+  cyl(AXm, 3760, NZ0 + 25, NZ0 + 105, 55, MAT.ceramic);                          // bát hương
+  for (const x of [AX0 + 140, AX1 - 140]) cyl(x, 3790, NZ0 + 25, NZ0 + 175, 28, MAT.ceramic);   // lọ hoa
+  for (const x of [AXm - 110, AXm + 110]) cyl(x, 3720, NZ0 + 25, NZ0 + 55, 22, MAT.ceramic);   // chén nước
+  // LED dây dưới tủ trên (trục B + tường sau) và LED hắt hộc ông Táo
+  box(11395, 13705, 3600, 3615, UZ - 4, UZ, MAT.lamp, nc);
+  box(13500, 13515, 2985, 3555, UZ - 4, UZ, MAT.lamp, nc);
+  box(AX0 + 15, AX1 - 15, 3600, 3615, NZ1 - 6, NZ1, MAT.lamp, nc);
+
+  // ===== 7. CỬA SAU + CỬA SỔ BẾP chung một khung nhôm đen (theo ảnh mẫu chủ nhà 21/12/2026), nguyên lỗ LT-1720E y 275 → 1 995.
+  // · Cửa đi 1 cánh kính trong y 275 → 1 310, mở ra sân, tay gạt đen phía đố giữa.
+  // · Cửa sổ y 1 310 → 1 995, bậu ngang mặt đá (+900), cánh hất ra ngoài, tay gạt dưới. Tường dưới cửa sổ xây tới mặt đá.
+  // · Khung cao tới đáy lanh tô (+2 150 tuyệt đối). Không có tủ trên phía trên cửa: tủ trên tường sau dừng ở mép khung y 1 995.
+  const FZ = LV[1] + 2200, FO = 60, FW0 = 275, FWm = 1310, FW1 = 1995;   // đỉnh khung, bản khung nhìn mặt
+  LAYER = 'tuongngan';
+  wallMesh.push(box(13818, 13918, FWm, FW1, LV[1], CT - 20, MAT.wall));             // tường dưới cửa sổ
+  LAYER = 'bep';
+  box(13818, 13850, FWm, FW1, CT - 20, CT, MAT.stone);                             // bậu đá liền mặt bếp
+  LAYER = 'cua';
+  const fx0 = 13842, fx1 = 13892;                                                  // khung nhôm sâu 50, giữa tường
+  box(fx0, fx1, FW0, FW0 + FO, F, FZ, MAT.frame, nc);                              // đố biên trục A
+  box(fx0, fx1, FW1 - FO, FW1, CT, FZ, MAT.frame, nc);                             // đố biên phía bếp
+  box(fx0, fx1, FWm - FO / 2, FWm + FO / 2, F, FZ, MAT.frame, nc);                 // đố giữa
+  box(fx0, fx1, FW0, FW1, FZ - FO, FZ, MAT.frame, nc);                             // khung đầu
+  box(fx0, fx1, FWm, FW1, CT, CT + FO, MAT.frame, nc);                             // khung bậu cửa sổ
+  // cánh cửa đi: khung cánh 50, kính trong suốt suốt chiều cao
+  const d0 = FW0 + FO, d1 = FWm - FO / 2, dz0 = F + 10, dz1 = FZ - FO;
+  box(fx0 + 8, fx1 - 8, d0, d0 + 50, dz0, dz1, MAT.frame, nc); box(fx0 + 8, fx1 - 8, d1 - 50, d1, dz0, dz1, MAT.frame, nc);
+  box(fx0 + 8, fx1 - 8, d0, d1, dz0, dz0 + 80, MAT.frame, nc); box(fx0 + 8, fx1 - 8, d0, d1, dz1 - 50, dz1, MAT.frame, nc);
+  box(13864, 13870, d0 + 50, d1 - 50, dz0 + 80, dz1 - 50, MAT.glass, nc);
+  box(fx0 - 22, fx0 - 2, d1 - 90, d1 - 70, F + 950, F + 1120, MAT.frame, nc);       // tay gạt đen (phía trong)
+  box(fx0 - 30, fx0 - 2, d1 - 220, d1 - 70, F + 1010, F + 1030, MAT.frame, nc);
+  // cánh cửa sổ hất
+  const w0 = FWm + FO / 2, w1 = FW1 - FO, wz0 = CT + FO, wz1 = FZ - FO;
+  box(fx0 + 8, fx1 - 8, w0, w0 + 45, wz0, wz1, MAT.frame, nc); box(fx0 + 8, fx1 - 8, w1 - 45, w1, wz0, wz1, MAT.frame, nc);
+  box(fx0 + 8, fx1 - 8, w0, w1, wz0, wz0 + 45, MAT.frame, nc); box(fx0 + 8, fx1 - 8, w0, w1, wz1 - 45, wz1, MAT.frame, nc);
+  box(13864, 13870, w0 + 45, w1 - 45, wz0 + 45, wz1 - 45, MAT.glass, nc);
+  box(fx0 - 25, fx0 - 2, (w0 + w1) / 2 - 60, (w0 + w1) / 2 + 60, wz0 + 15, wz0 + 35, MAT.frame, nc);   // tay gạt cửa sổ
+  LAYER = 'bep';
+  // tủ trên tường sau dừng ở mép khung: tấm bù óc chó y 1 995 → 2 070 cạnh hộp hút mùi
+  box(13488, 13818, FW1, 2070, HZ + 40, TK, MAT.walnutIn);
+  box(13468, 13488, FW1, 2070, UZ, TK, MAT.walnutV);
+  // hộp thạch cao từ đỉnh tủ +2 400 lên trần, phủ đúng mặt tủ (tránh bụi nóc tủ)
+  LAYER = 'tran';
+  box(10970, 13818, 3570, 3920, TK, CL, MAT.gyp, nc);                             // trên tủ trên trục B
+  box(10970, 11380, 3230, 3570, TK, CL, MAT.gyp, nc);                             // trên tủ cao (sâu hơn)
+  box(13468, 13818, 1995, 3570, TK, CL, MAT.gyp, nc);                             // trên tủ trên tường sau (trên cửa không có tủ)
+  LAYER = 'bep';
+
+  LAYER = 'den';
+  // --- Đèn: 6 downlight âm trần + 3 spot chỉnh hướng (mặt phát sáng), 2 đèn điểm + 2 đèn spot three
+  const DL = [[11650, 700], [12550, 700], [13350, 700], [11750, 2350], [12500, 2350], [13300, 1620]];
+  for (const [x, y] of DL) { cyl(x, y, CL - 3, CL, 55, MAT.white, nc); cyl(x, y, CL - 5, CL - 2, 42, MAT.lamp, nc); }
+  const SP = [[SCX, 2800, [SCX, 3550, CT]], [12800, HY, [13520, HY, CT]], [12900, 2950, [AXm, 3780, NZ0 + 150]]];   // bồn · bếp · ông Táo
+  for (const [x, y] of SP) { cyl(x, y, CL - 4, CL, 50, MAT.steel, nc); cyl(x, y, CL - 30, CL - 3, 32, MAT.steel, nc); cyl(x, y, CL - 32, CL - 29, 22, MAT.lamp, nc); }
+  for (const [x, y] of [[11900, 1500], [12700, 2600]]) { const l = new THREE.PointLight('#ffe6c4', 1.4, 5, 1.6); l.position.copy(V3([x, y, CL - 300])); cur.add(l); }
+  for (const [x, y, t] of [SP[0], SP[1]]) {
+    const s = new THREE.SpotLight('#ffe3bd', 5, 4, 0.38, 0.6, 1.6); s.position.copy(V3([x, y, CL - 40]));
+    s.target.position.copy(V3(t)); cur.add(s, s.target);
+  }
+}
+
+// ---------------------------------------------------------------- TỦ GẦM THANG TẦNG 1 (theo chủ nhà 21/12/2026)
+// A: dưới CN1 + vế 2, dọc tường trục B, x 8 140 → 10 000, mặt cánh y 3 220 (thẳng mặt tủ lạnh), quay ra trục A / giếng thang.
+// B: dưới vế 1, x 8 140 → 9 000, y 2 060 → 3 200, mặt cánh x 9 000 quay ra giếng thang.
+// Đỉnh tủ vát theo bụng thang, cách 30. Veneer óc chó vân đứng, cánh nhấn mở, chân lùi 100 sơn greige.
+LAYER = 'tugam';
+cur = G[1];
+{
+  const F = LV[1] + ST, R = (LV[2] - LV[1]) / 21, k = R / T, soff = TS * Math.hypot(R, T) / T, PL = F + 100, G3 = 3;
+  const cn1 = LV[1] + 8 * R - TS;                                   // đáy CN1
+  const topA = (x) => x <= xB ? cn1 - 30 : LV[1] + 8 * R - soff + (x - xB) * k - 30;   // bụng CN1 → bụng vế 2
+  const topB = (y) => y >= yL ? cn1 - 30 : LV[1] - soff + (y - yS) * k - 30;           // bụng vế 1 → bụng CN1
+  const ds = (m) => (m.userData.ds ??= Object.assign(m.clone(), { side: THREE.DoubleSide }));
+  // đùn đa giác: along 'y' = đa giác (x, z) đùn theo y từ c0 → c1; along 'x' = đa giác (y, z) đùn theo x
+  const prism = (along, c0, c1, pts, mat) => {
+    const sh = new THREE.Shape(); sh.moveTo(...pts[0]); pts.slice(1).forEach(p => sh.lineTo(...p)); sh.closePath();
+    const g = new THREE.ExtrudeGeometry(sh, { depth: c1 - c0, bevelEnabled: false });
+    g.applyMatrix4(along === 'y'
+      ? new THREE.Matrix4().makeBasis(new THREE.Vector3(S, 0, 0), new THREE.Vector3(0, S, 0), new THREE.Vector3(0, 0, S)).setPosition(0, 0, c0 * S)
+      : new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, S), new THREE.Vector3(0, S, 0), new THREE.Vector3(S, 0, 0)).setPosition(c0 * S, 0, 0));
+    return add(g, ds(mat));
+  };
+  // đa giác một mảng từ a0 → a1, đáy z0, đỉnh theo hàm top (lấy thêm điểm gãy nếu có)
+  const panel = (a0, a1, z0, top, brk) => {
+    const xs = [a0, ...brk.filter(b => b > a0 && b < a1), a1];
+    return [[a0, z0], [a1, z0], ...xs.reverse().map(a => [a, top(a)])];
+  };
+  // --- A
+  const AX0 = 8140, AX1 = 10000, AY = 3220;
+  box(AX0, AX1, AY + 40, 3920, F, PL, MAT.greigeIn);
+  prism('y', AY + 20, 3920, panel(AX0, AX1, PL, topA, [xB]), MAT.walnutIn);
+  box(AX0 - 20, AX0, AY, 3920, F, topA(AX0), MAT.walnutV);                       // hông phía phòng khách
+  for (const [a, b] of [[AX0, 8605], [8605, 9070], [9070, 9535], [9535, AX1]])  // 4 cánh ≈ 465
+    prism('y', AY, AY + 20, panel(a + G3 / 2, b - G3 / 2, PL + 2, (x) => (x <= xB ? topA(x) : topA(x)) - 2, [xB]), MAT.walnutV);
+  // --- B
+  const BY0 = 2060, BY1 = 3200, BX = 9000;
+  box(AX0, BX - 40, BY0, BY1, F, PL, MAT.greigeIn);
+  prism('x', AX0, BX - 20, panel(BY0, BY1, PL, topB, [yL]), MAT.walnutIn);
+  box(AX0, BX, BY0 - 20, BY0, F, topB(BY0), MAT.walnutV);                        // hông thấp phía chân thang
+  for (const [a, b] of [[BY0, 2630], [2630, BY1]])
+    prism('x', BX - 20, BX, panel(a + G3 / 2, b - G3 / 2, PL + 2, (y) => topB(y) - 2, [yL]), MAT.walnutV);
+  // LED hắt chân tủ (khe chân 100) cho mảng A
+  box(AX0, AX1, AY + 38, AY + 40, F + 10, F + 14, MAT.led, { cast: false });
+}
+
+// ---------------------------------------------------------------- PHÒNG KHÁCH TẦNG 1 (PA2, 21/12/2026)
+// Vùng x 5 400 (vách kính) → 7 820 (cột A4/B4; tường dưới thang mặt x 8 020 từ y ≈ 1 441), y 200 → 3 820 (mặt cột).
+// · Sofa tựa vách lam óc chó trục B (lấp hốc tường y 3 820 → 3 920 giữa cột B3, B4), nhìn ra cửa vào và cầu thang.
+// · TV 75" trên mảng ốp đá sáng trục A (lấp hốc y 100 → 200 giữa cột A3, A4), kệ treo óc chó. Lối đi chung y 500 → 1 700.
+// · Cửa đi = tấm kính y 586 → 1 519 làm cửa lùa khung đen, ray treo phía phòng khách, mở trượt về y 1 519 → 2 452.
+// · Điều hoà âm trần nối ống gió (máy trong hộc trần), khe thổi dọc vách kính, miệng hồi cạnh chân thang.
+// · Tủ giày đặt phía gara, sát vách, x 4 500 → 5 300.
+LAYER = 'khach1';
+cur = G[1];
+Object.assign(MAT, {
+  khSofa: new THREE.MeshStandardMaterial({ color: '#bdb3a4', roughness: 0.97 }),    // vải greige sofa
+  khSofa2: new THREE.MeshStandardMaterial({ color: '#aca291', roughness: 0.97 }),   // khung, tay sofa đậm hơn
+  khRug: new THREE.MeshStandardMaterial({ color: '#c4b8a6', roughness: 1 }),        // thảm len greige nhạt
+  khPouf: new THREE.MeshStandardMaterial({ color: '#8a5a3a', roughness: 0.6 }),     // đôn da cognac
+  khShade: new THREE.MeshStandardMaterial({ color: '#efe6d6', roughness: 0.9, emissive: '#ffe2b0', emissiveIntensity: 0.35 }),   // chao vải lanh
+  khPot: new THREE.MeshStandardMaterial({ color: '#2a2a2b', roughness: 0.8 }),
+  khLeaf: new THREE.MeshStandardMaterial({ color: '#3f6b33', roughness: 0.9 }),
+  khLeaf2: new THREE.MeshStandardMaterial({ color: '#5a8a42', roughness: 0.9 }),
+});
+{
+  const F = LV[1] + ST, CL = LV[2] - 510, nc = { cast: false };   // sàn hoàn thiện −30, đáy trần +3 240
+  const cyl = (x, y, z0, z1, r, mat, opt) => { const m = add(new THREE.CylinderGeometry(r * S, r * S, (z1 - z0) * S, 28), mat, opt); m.position.copy(V3([x, y, (z0 + z1) / 2])); return m; };
+  // 1. vách lam óc chó sau sofa: nền tối y 3 840 → 3 920, lam 40 × 20 bước 60, mặt lam y 3 820 (phẳng mặt cột)
+  box(5600, 7820, 3840, 3920, F, CL, MAT.walnutIn);
+  for (let x = 5610; x + 40 <= 7815; x += 60) box(x, x + 40, 3820, 3840, F, CL, MAT.walnutV);
+  // 2. mảng ốp đá sáng tường TV trục A: y 100 → 200 (phẳng mặt cột), mạch đứng giữa tấm sau TV
+  box(5600, 7820, 100, 200, F, CL, MAT.stone);
+  // 3. sofa 3 chỗ 2 000 × 900: chân thép đen 100, đệm ngồi +440, tựa +800, tay +600
+  for (const x of [5790, 7730]) for (const y of [2930, 3770]) box(x - 20, x + 20, y - 20, y + 20, F, F + 100, MAT.steel);
+  box(5760, 7760, 2900, 3800, F + 100, F + 300, MAT.khSofa2);                       // khung đế
+  box(5760, 5910, 2900, 3800, F + 300, F + 600, MAT.khSofa2);                       // tay trái (phía vách kính)
+  box(7610, 7760, 2900, 3800, F + 300, F + 600, MAT.khSofa2);                       // tay phải (phía thang)
+  box(5910, 7610, 3620, 3800, F + 300, F + 800, MAT.khSofa2);                       // tựa lưng
+  for (let i = 0; i < 3; i++) {                                                     // 3 đệm ngồi + 3 gối tựa
+    const a = 5910 + i * 1700 / 3, b = a + 1700 / 3;
+    box(a + 3, b - 3, 2910, 3620, F + 300, F + 440, MAT.khSofa);
+    box(a + 3, b - 3, 3460, 3620, F + 440, F + 760, MAT.khSofa);
+  }
+  // 4. thảm 1 780 × 2 000
+  box(5860, 7640, 1700, 3700, F, F + 10, MAT.khRug, nc);
+  // 5. bàn trà 1 200 × 600, mặt đá sáng +400, khung chữ U thép đen
+  box(6160, 7360, 1900, 2500, F + 380, F + 400, MAT.stone);
+  for (const x of [6200, 7290]) box(x, x + 30, 1940, 2460, F + 10, F + 380, MAT.steel);
+  box(6200, 7320, 2185, 2215, F + 10, F + 40, MAT.steel);
+  // 6. đôn Ø450 cao 420
+  cyl(5730, 2200, F + 10, F + 420, 225, MAT.khPouf);
+  // 7. TV 75" treo tường + kệ treo óc chó + LED
+  box(5870, 7550, 200, 235, F + 620, F + 1580, MAT.blackGlass);
+  box(5800, 7620, 200, 480, F + 300, F + 520, MAT.walnutIn);                        // thùng kệ
+  for (const [a, b] of [[5800, 6407], [6407, 7013], [7013, 7620]]) box(a + 2, b - 2, 480, 500, F + 302, F + 518, MAT.walnutV);   // 3 cánh lật nhấn mở
+  box(5820, 7600, 470, 490, F + 296, F + 300, MAT.led, nc);                         // LED hắt dưới kệ
+  box(5858, 7562, 200, 202, F + 608, F + 1592, MAT.led, nc);                        // LED hắt sau TV (quầng sáng ấm quanh mép)
+  // 8. đèn sàn góc vách kính – trục B
+  cyl(5580, 3600, F, F + 20, 130, MAT.steel); cyl(5580, 3600, F + 20, F + 1250, 10, MAT.steel);
+  cyl(5580, 3600, F + 1250, F + 1550, 180, MAT.khShade, nc);
+  // 9. cây (bàng Singapore) chậu Ø350 sát tường thấp dưới thang
+  cyl(7835, 2175, F, F + 450, 175, MAT.khPot);
+  for (const [dx, dy, z, r, m] of [[0, 0, 900, 150, MAT.khLeaf], [-60, 60, 1200, 190, MAT.khLeaf2], [40, -50, 1450, 170, MAT.khLeaf], [-20, 10, 1650, 120, MAT.khLeaf2]]) {
+    const g = new THREE.IcosahedronGeometry(r * S, 1); g.scale(1, 1.2, 1); add(g, m).position.copy(V3([7835 + dx, 2175 + dy, F + z]));
+  }
+  cyl(7835, 2175, F + 450, F + 1500, 12, MAT.walnutIn);
+  // 10. (đã bỏ cửa lùa: thay bằng cửa chính 4 cánh, dựng trong khối CỬA MẶT TIỀN)
+  // 11. tủ giày phía gara (sát vách kính, trục A): 800 × 350, cao 1 100, mặt gỗ óc chó
+  box(4520, 5300, 100, 400, F, F + 100, MAT.greigeIn);
+  box(4500, 5300, 100, 430, F + 100, F + 1080, MAT.greigeIn);
+  for (const [a, b] of [[4500, 4900], [4900, 5300]]) box(a + 2, b - 2, 430, 450, F + 102, F + 1078, MAT.walnutV);
+  box(4500, 5300, 100, 450, F + 1080, F + 1100, MAT.walnut);
+  // 12. điều hoà âm trần nối ống gió: máy trong hộc trần (+3 270 → +3 520), khe thổi dọc vách kính, miệng hồi cạnh chân thang
+  LAYER = 'tran'; box(5700, 6700, 1650, 2350, 3270, 3520, MAT.white); LAYER = 'khach1';   // máy trong hộc trần: ẩn cùng lớp trần
+  box(5480, 5580, 1600, 3300, CL - 4, CL, MAT.steel, nc);
+  for (let y = 1620; y < 3300; y += 40) box(5490, 5570, y, y + 8, CL - 6, CL - 4, MAT.white, nc);
+  box(7450, 7750, 600, 1000, CL - 4, CL, MAT.steel, nc);
+  for (let x = 7470; x < 7750; x += 40) box(x, x + 8, 610, 990, CL - 6, CL - 4, MAT.white, nc);
+}
+
+// ---------------------------------------------------------------- CỬA MẶT TIỀN (21/12/2026)
+// T1: cổng 4 cánh mở quay, lọt lòng 2 970 × 2 400 tại x 0 (chỉ giới). T2: cửa lùa 2 cánh (lỗ 2 600). T3: cửa lùa 3 cánh, lọt lòng 2 840 × 2 400 (lanh tô LT-9 nâng lên +2 450).
+LAYER = 'cua';
+{
+  const nc = { cast: false };
+  // cánh lùa khung nhôm đen 40, kính trong: mặt cánh dày 30 tâm xc
+  const slide = (xc, y0, y1, z0, z1) => {
+    box(xc - 15, xc + 15, y0, y0 + 40, z0, z1, MAT.frame, nc); box(xc - 15, xc + 15, y1 - 40, y1, z0, z1, MAT.frame, nc);
+    box(xc - 15, xc + 15, y0, y1, z0, z0 + 60, MAT.frame, nc); box(xc - 15, xc + 15, y0, y1, z1 - 40, z1, MAT.frame, nc);
+    box(xc - 4, xc + 4, y0 + 40, y1 - 40, z0 + 60, z1 - 40, MAT.glass, nc);
+  };
+  const jamb = (x0, x1, y0, y1, z0, z1, t) => {   // khung bao: 2 đố đứng + ray trên + ray dưới
+    box(x0, x1, y0, y0 + t, z0, z1, MAT.frame, nc); box(x0, x1, y1 - t, y1, z0, z1, MAT.frame, nc);
+    box(x0, x1, y0, y1, z1 - 30, z1, MAT.frame, nc); box(x0, x1, y0, y1, z0, z0 + 15, MAT.frame, nc);
+  };
+  // T2: lỗ y 684 → 3 284, sàn hoàn thiện +3 770, đáy lanh tô +5 950
+  cur = G[2];
+  { const F = LV[2] + ST, H = LV[2] + 2200;
+    jamb(2440, 2560, 634, 3334, F, H, 40);   // lỗ 2 700 (chủ nhà 22/12/2026)
+    slide(2470, 674, 2009, F + 15, H - 30); slide(2530, 1959, 3294, F + 15, H - 30);
+    box(2440, 2460, 1940, 1960, F + 900, F + 1200, MAT.frame, nc); box(2540, 2560, 2010, 2030, F + 900, F + 1200, MAT.frame, nc); }
+  // T3: cửa căn giữa mặt tiền (chủ nhà 22/12/2026): lỗ y 755 → 3 265, khung 55 → lọt lòng y 810 → 3 210 (2 400 × 2 400)
+  cur = G[3];
+  { const F = LV[3] + ST, H = F + 2430;
+    jamb(2430, 2570, 755, 3265, F, H, 55);
+    const L = [[810, 1643], [1592, 2426], [2377, 3210]];
+    L.forEach(([a, b], i) => slide(2460 + i * 40, a, b, F + 15, H - 30));
+    box(2580, 2600, 1650, 1670, F + 900, F + 1200, MAT.frame, nc); box(2400, 2420, 2355, 2375, F + 900, F + 1200, MAT.frame, nc); }
+  // T1 cửa chính khu xe ↔ phòng khách: 4 cánh mở quay ra phía gara (bản lề mặt x 5 300), nhôm đen kính trong, lọt lòng y 525 → 3 495 (2 970), cao tới đáy LT-0
+  cur = G[1];
+  { const F = LV[1] + ST, H = 2150, Y0 = 450, Y1 = 3420, w = (Y1 - Y0) / 4;
+    box(5300, 5400, Y0, Y0 + 40, F, H, MAT.frame, nc); box(5300, 5400, Y1 - 40, Y1, F, H, MAT.frame, nc); box(5300, 5400, Y0, Y1, H - 40, H, MAT.frame, nc);
+    for (let i = 0; i < 4; i++) slide(5330, Y0 + 40 + i * (w - 20) + 1, Y0 + 40 + (i + 1) * (w - 20) - 1, F + 5, H - 40);
+    for (const y of [Y0 + 40 + 2 * (w - 20) - 40, Y0 + 40 + 2 * (w - 20) + 25]) box(5280, 5300, y, y + 15, F + 900, F + 1300, MAT.frame, nc);   // tay nắm phía gara
+  }
+  // T1: cổng 4 cánh mở quay ra ngoài phía đường (gấp đôi 2 bên), lọt lòng y 525 → 3 495 (2 970), cao 2 400; trụ xây hai bên
+  cur = G[1];
+  { const F = LV[1] + ST, Y0 = 525, Y1 = 3495, H = F + 2400, w = (Y1 - Y0) / 4;
+    LAYER = 'tuongbao';
+    for (const [a, b] of [[100, Y0], [Y1, 3920]]) { const m = box(0, 220, a, b, LV[1], F + 2600, MAT.wall); wallMesh.push(m); if (a === 100) wallA.push(m); }
+    LAYER = 'cua';
+    for (let i = 0; i < 4; i++) {
+      const a = Y0 + i * w + 4, b = Y0 + (i + 1) * w - 4, z0 = F + 60;
+      box(60, 110, a, a + 50, z0, H, MAT.steel); box(60, 110, b - 50, b, z0, H, MAT.steel);
+      box(60, 110, a, b, z0, z0 + 50, MAT.steel); box(60, 110, a, b, H - 50, H, MAT.steel);
+      for (let z = z0 + 120; z < H - 80; z += 110) box(70, 100, a + 50, b - 50, z, z + 70, MAT.steel);   // nan ngang 70, khe 40
+    }
+    box(40, 130, 2000, 2020, F + 950, F + 1250, MAT.frame, nc); box(40, 130, 2020, 2040, F + 950, F + 1250, MAT.frame, nc);   // tay nắm giữa
+  }
+}
+// ---------------------------------------------------------------- PHÒNG LÀM VIỆC TẦNG 3 (21/12/2026, không tủ)
+// Bàn 1 400 × 600 tựa tường trục B, căn giữa đèn thả (x 3 950). Lối từ cửa phòng (y 226 → 1 125) đi thẳng tới cánh mở cửa ban công phía tường A.
+LAYER = 'lamviec3';
+cur = G[3];
+{
+  const F = LV[3] + ST, nc = { cast: false };
+  const DX0 = 3250, DX1 = 4650, DY0 = 3320, DY1 = 3920, DT = F + 750;
+  box(DX0, DX1, DY0, DY1, DT - 25, DT, MAT.walnut);                                   // mặt bàn óc chó dày 25
+  for (const x of [DX0 + 40, DX1 - 80]) {                                             // 2 khung chân chữ U thép đen 40 × 40
+    box(x, x + 40, DY0 + 40, DY0 + 80, F, DT - 25, MAT.steel); box(x, x + 40, DY1 - 80, DY1 - 40, F, DT - 25, MAT.steel);
+    box(x, x + 40, DY0 + 40, DY1 - 40, DT - 65, DT - 25, MAT.steel);
+  }
+  box(DX0 + 200, DX1 - 200, DY1 - 160, DY1 - 40, DT - 145, DT - 25, MAT.steel, nc);   // máng cáp dưới mặt bàn
+  // màn hình 27" + bàn phím
+  box(3930, 3970, 3760, 3800, DT, DT + 120, MAT.steel, nc); box(3850, 4050, 3700, 3840, DT, DT + 8, MAT.steel, nc);
+  box(3640, 4260, 3770, 3790, DT + 120, DT + 480, MAT.frame, nc);
+  box(3730, 4170, 3420, 3560, DT, DT + 15, MAT.frame, nc);
+  // ghế công thái học, tâm (3 950, 2 980), quay vào tường B
+  const CX = 3950, CY = 2980;
+  for (let a = 0; a < 5; a++) { const t = a * 2 * Math.PI / 5, ex = CX + 300 * Math.cos(t), ey = CY + 300 * Math.sin(t);
+    box(Math.min(CX, ex) - 15, Math.max(CX, ex) + 15, Math.min(CY, ey) - 15, Math.max(CY, ey) + 15, F + 30, F + 60, MAT.steel, nc); }
+  box(CX - 25, CX + 25, CY - 25, CY + 25, F + 60, F + 420, MAT.steel, nc);
+  box(CX - 250, CX + 250, CY - 230, CY + 250, F + 420, F + 480, MAT.frame);           // đệm ngồi
+  box(CX - 230, CX + 230, CY - 290, CY - 240, F + 520, F + 1100, MAT.frame);          // tựa lưng lưới
+  box(CX - 280, CX - 250, CY - 150, CY + 150, F + 620, F + 650, MAT.steel, nc); box(CX + 250, CX + 280, CY - 150, CY + 150, F + 620, F + 650, MAT.steel, nc);
+}
+// ---------------------------------------------------------------- NỘI THẤT TẦNG 2 (22/12/2026, theo mặt bằng bố trí T2 của chủ nhà)
+// PN1: x 2 600 → 5 400 + hốc cửa x 5 400 → 6 250 · y 100 → 1 130. Dải 200 sau cửa lùa mặt tiền (gạch chéo + 2 nét đứt trên bản vẽ) = rèm 2 lớp.
+//      Giường 1 600 đầu tựa tường B, mép trái sát rèm; tủ áo dọc tường A (bản vẽ vẽ móc treo); tủ đầu giường phía trục 3.
+// WC:  xí x 5 500 → 6 500 · y 1 230 → 2 695 (cửa từ lavabo); lavabo x 6 600 → 7 920 mở ra hành lang; tắm đứng x 6 350 → 7 920 · y 2 795 → 3 920.
+// PN2: x 11 070 → 13 818. Giường 1 400 sát tường trục 5, tủ áo dọc tường sau, bàn làm việc góc tường sau – tường A dưới cửa sổ.
+LAYER = 'tang2';
+cur = G[2];
+Object.assign(MAT, {
+  t2Head: new THREE.MeshStandardMaterial({ color: '#a89c8a', roughness: 0.95 }),    // đầu giường bọc vải greige
+  t2Linen: new THREE.MeshStandardMaterial({ color: '#f2eee6', roughness: 0.95 }),   // nệm, ga, gối lanh trắng ngà
+  t2Throw: new THREE.MeshStandardMaterial({ color: '#7d6e5c', roughness: 0.95 }),   // khăn phủ chân giường
+  t2Curtain: new THREE.MeshStandardMaterial({ color: '#9d9182', roughness: 0.97 }), // rèm cản sáng
+  t2Sheer: new THREE.MeshStandardMaterial({ color: '#f5f1ea', roughness: 1, transparent: true, opacity: 0.38, side: THREE.DoubleSide, depthWrite: false }),   // rèm voan
+  t2Mirror: new THREE.MeshStandardMaterial({ color: '#cfd8db', roughness: 0.12, metalness: 0.6 }),
+});
+{
+  const F = LV[2] + ST, CL = LV[3] - 510, nc = { cast: false };   // sàn hoàn thiện +3 770, đáy trần +6 640
+  const cyl = (x, y, z0, z1, r, mat, opt) => { const m = add(new THREE.CylinderGeometry(r * S, r * S, (z1 - z0) * S, 24), mat, opt); m.position.copy(V3([x, y, (z0 + z1) / 2])); return m; };
+  const ell = (x, y, rx, ry, z0, z1, mat, opt) => { const m = add(new THREE.CylinderGeometry(S, S, (z1 - z0) * S, 32), mat, opt); m.scale.set(rx, 1, ry); m.position.copy(V3([x, y, (z0 + z1) / 2])); return m; };
+  // giường: bệ lùi, khung óc chó cao 300, nệm 220, đầu giường bọc vải dày 80 cao 1 050 tựa tường tại y1
+  const bed = (x0, x1, y0, y1) => {
+    box(x0 + 60, x1 - 60, y0 + 60, y1 - 80, F, F + 120, MAT.walnutIn);
+    box(x0, x1, y0, y1 - 80, F + 120, F + 300, MAT.walnut);
+    box(x0 + 30, x1 - 30, y0 + 30, y1 - 100, F + 300, F + 520, MAT.t2Linen);
+    box(x0, x1, y1 - 80, y1, F, F + 1050, MAT.t2Head);
+    const w = (x1 - x0 - 100) / 2;
+    for (let i = 0; i < 2; i++) { const a = x0 + 40 + i * (w + 20); box(a, a + w, y1 - 520, y1 - 110, F + 520, F + 640, MAT.t2Linen); }
+    box(x0 + 20, x1 - 20, y0 + 10, y0 + 620, F + 520, F + 550, MAT.t2Throw);
+    box(x0 + 20, x1 - 20, y0 - 10, y0 + 10, F + 330, F + 550, MAT.t2Throw);   // khăn rủ chân giường
+  };
+  // tủ đầu giường treo: thân óc chó tối, 2 ngăn kéo veneer, đáy +150, mặt +550; f = mặt trước tại y0
+  const stand = (x0, x1, y0, y1) => {
+    box(x0, x1, y0 + 20, y1, F + 150, F + 550, MAT.walnutIn);
+    for (const [z0, z1] of [[150, 348], [352, 550]]) box(x0 + 2, x1 - 2, y0, y0 + 20, F + z0 + 2, F + z1 - 2, MAT.walnutV);
+  };
+
+  // ===== PN1
+  // rèm 2 lớp: ray âm trần, voan kéo kín, rèm cản sáng gom hai đầu (đầu trục A dừng y 380, chừa công tắc ban công y 450)
+  box(2645, 2665, 120, 3900, CL - 30, CL, MAT.steel, nc); box(2725, 2745, 120, 3900, CL - 30, CL, MAT.steel, nc);
+  box(2650, 2660, 140, 3880, F + 15, CL - 30, MAT.t2Sheer, nc);
+  for (const [a, b] of [[110, 380], [3560, 3900]]) box(2710, 2760, a, b, F + 15, CL - 30, MAT.t2Curtain);
+  // giường 1 600 × 2 000 (phủ bì 1 700 × 2 100)
+  bed(2810, 4510, 1820, 3920);
+  stand(4540, 5280, 3470, 3920);
+  // tủ áo dọc tường A: x 2 810 → 4 500, sâu 600 (y 100 → 700), kịch trần; 4 cánh mở óc chó vân đứng, chân lùi 40
+  { const x0 = 2810, x1 = 4500, w = (x1 - x0) / 4;
+    box(x0, x1, 100, 640, F, F + 80, MAT.greigeIn);
+    box(x0, x1, 100, 680, F + 80, CL, MAT.greigeIn);
+    for (let i = 0; i < 4; i++) box(x0 + i * w + 2, x0 + (i + 1) * w - 2, 680, 700, F + 82, CL - 2, MAT.walnutV);
+    for (const xm of [x0 + w, x0 + 3 * w]) for (const s of [-1, 1]) box(xm + s * 40 - 8, xm + s * 40 + 8, 700, 720, F + 950, F + 1450, MAT.steel, nc);   // tay nắm đứng
+  }
+
+  // ===== KHỐI WC
+  // xí: bồn cầu két liền, két tựa tường y 1 230, tâm x 6 000 (theo bản vẽ); mép trước y 1 870 ngoài vùng quét cánh cửa
+  box(5810, 6190, 1230, 1410, F, F + 760, MAT.ceramic);
+  box(5960, 6040, 1300, 1340, F + 760, F + 770, MAT.inox, nc);                      // nút xả
+  ell(6000, 1620, 170, 240, F, F + 380, MAT.ceramic);
+  ell(6000, 1620, 185, 250, F + 380, F + 410, MAT.ceramic);
+  box(5520, 5540, 1900, 2050, F + 700, F + 760, MAT.inox, nc);                      // lô giấy trên tường trục 3
+  // lavabo: tủ treo + mặt đá dọc tường thang x 7 380 → 7 920, y 1 230 → 2 695 (kín tường – tường), chậu oval tâm y 2 047
+  { const VX = 7380, CT = F + 850, yy = [1230, 1718, 2207, 2695];
+    box(VX, 7920, 1230, 2695, F + 300, CT - 30, MAT.greigeIn);
+    for (let i = 0; i < 3; i++) box(VX - 20, VX, yy[i] + 2, yy[i + 1] - 2, F + 302, CT - 32, MAT.walnutV);
+    box(VX - 20, 7920, 1230, 2695, CT - 30, CT, MAT.stone);                  // mặt đá 30
+    ell(7650, 2047, 200, 270, CT, CT + 14, MAT.ceramic); ell(7650, 2047, 168, 236, CT + 14, CT + 15, MAT.white, nc);
+    cyl(7860, 2047, CT, CT + 230, 16, MAT.inox); box(7740, 7860, 2040, 2054, CT + 205, CT + 225, MAT.inox, nc);   // vòi
+    box(7905, 7920, 1797, 2297, F + 1100, F + 1800, MAT.t2Mirror, nc);           // gương 500 × 700
+  }
+  // tắm đứng: sen cây trên tường B tại x 7 000, ga thoát sàn dài dọc tường B, hộp gen góc trục 4 – B (x 7 620 → 7 920, y 3 320 → 3 920)
+  cyl(7000, 3895, F + 900, F + 2160, 12, MAT.inox);
+  box(6990, 7010, 3640, 3895, F + 2145, F + 2165, MAT.inox, nc);
+  cyl(7000, 3640, F + 2120, F + 2135, 125, MAT.inox);
+  box(6930, 7070, 3895, 3920, F + 950, F + 1060, MAT.inox, nc);                    // bộ trộn
+  box(6450, 7550, 3820, 3870, F, F + 4, MAT.steel, nc);                            // ga thoát dài
+  box(7620, 7920, 3320, 3820, F, CL, MAT.white); box(7620, 7820, 3820, 3920, F, CL, MAT.white);
+
+  // ===== PN2
+  bed(11090, 12540, 1720, 3820);                                                   // 1 400 × 2 000; đầu giường lùi tới mặt cột B5 (y 3 820)
+  stand(12580, 13150, 3470, 3920);
+  // tủ áo dọc tường sau: x 13 220 → 13 818 (sâu 600), y 1 925 → 3 920, kịch trần; 2 cánh lùa (không vướng tủ đầu giường)
+  box(13220, 13818, 1925, 3820, F, CL, MAT.greigeIn); box(13220, 13720, 3820, 3920, F, CL, MAT.greigeIn);
+  box(13175, 13220, 1925, 3920, CL - 60, CL, MAT.greigeIn);                        // ray lùa trên
+  box(13175, 13195, 1925, 2945, F + 20, CL - 60, MAT.walnutV); box(13197, 13217, 2900, 3920, F + 20, CL - 60, MAT.walnutV);
+  // bàn làm việc dưới cửa sổ: mặt óc chó x 13 320 → 13 818, y 200 → 1 900, cao 750; hộc 3 ngăn kéo y 200 → 450 (khối chữ nhật trên bản vẽ)
+  box(13320, 13818, 200, 1900, F + 720, F + 750, MAT.walnut);
+  box(13340, 13818, 200, 450, F, F + 720, MAT.greigeIn);
+  for (const [z0, z1] of [[0, 240], [240, 480], [480, 720]]) box(13320, 13340, 202, 448, F + z0 + 2, F + z1 - 2, MAT.walnutV);
+  for (const x of [13350, 13760]) box(x, x + 40, 1840, 1880, F, F + 720, MAT.steel);
+  box(13700, 13720, 900, 1500, F + 870, F + 1220, MAT.frame, nc); box(13705, 13760, 1180, 1220, F + 750, F + 870, MAT.steel, nc);   // màn hình 27"
+  // ghế văn phòng tâm (13 050, 1 100), quay vào bàn (+x)
+  { const CX = 13050, CY = 1100;
+    for (let a = 0; a < 5; a++) { const t = a * 2 * Math.PI / 5, ex = CX + 300 * Math.cos(t), ey = CY + 300 * Math.sin(t);
+      box(Math.min(CX, ex) - 15, Math.max(CX, ex) + 15, Math.min(CY, ey) - 15, Math.max(CY, ey) + 15, F + 30, F + 60, MAT.steel, nc); }
+    box(CX - 25, CX + 25, CY - 25, CY + 25, F + 60, F + 420, MAT.steel, nc);
+    box(CX - 240, CX + 250, CY - 250, CY + 250, F + 420, F + 480, MAT.frame);
+    box(CX - 290, CX - 240, CY - 250, CY + 250, F + 480, F + 1100, MAT.frame);
+    for (const s of [-1, 1]) box(CX - 240, CX + 150, CY + s * 265 - 15, CY + s * 265 + 15, F + 620, F + 650, MAT.steel, nc);
+  }
+
+  // ===== CÁNH CỬA (lớp cửa): vẽ ở vị trí mở 90° để thấy vùng quét
+  LAYER = 'cua';
+  const H = LV[2] + 2190;
+  box(5450, 6250, 225, 265, F + 5, H, MAT.walnutV);                                 // PN1: bản lề (6 250, 220), mở vào hốc, nằm dọc tường A
+  box(5840, 6500, 2550, 2590, F + 5, H, MAT.walnutV);                               // WC xí: bản lề (6 500, 2 596), mở vào trong
+  box(11070, 11930, 230, 270, F + 5, H, MAT.walnutV);                               // PN2: bản lề (11 070, 226), mở vào phòng dọc tường A
+  box(6660, 7340, 2740, 2750, F + 10, F + 2000, MAT.glass, nc);                     // tắm đứng: cánh kính cường lực 8 ly (đóng), bản lề phía x 7 349
+  for (const z of [F + 300, F + 1700]) box(7300, 7345, 2735, 2755, z, z + 80, MAT.inox, nc);
+  box(6700, 6715, 2730, 2760, F + 900, F + 1200, MAT.inox, nc);
+}
+LAYER = 'bancong';
+// ---------------------------------------------------------------- BAN CÔNG · ĐÈN CÁC PHÒNG · ĐIỆN: CÔNG TẮC – Ổ CẮM
+// Khối thêm mới, không sửa phần bếp / kết cấu. Vật liệu riêng gắn vào MAT bằng Object.assign (tên riêng, không trùng).
+const elM = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.5, emissive: c, emissiveIntensity: 0.35 });
+Object.assign(MAT, {
+  bcTile: new THREE.MeshStandardMaterial({ color: '#8d8882', roughness: 0.85 }),   // gạch granite nhám ngoài trời
+  bcPot: new THREE.MeshStandardMaterial({ color: '#4b4b4d', roughness: 0.85 }),    // bồn cây xi măng sợi xám than
+  bcSoil: new THREE.MeshStandardMaterial({ color: '#3a2a1e', roughness: 1 }),
+  bcLeaf: new THREE.MeshStandardMaterial({ color: '#4f7a3a', roughness: 0.9 }),
+  bcLeaf2: new THREE.MeshStandardMaterial({ color: '#6c9a4a', roughness: 0.9 }),
+  el_sw: elM('#2f6fd6'),    // công tắc 1 chiều: xanh dương
+  el_sw2: elM('#13a5a5'),   // công tắc 2 chiều / đảo chiều: xanh ngọc
+  el_so: elM('#f08a24'),    // ổ cắm thường 16 A: cam
+  el_hv: elM('#d62f2f'),    // tải lớn (điều hoà, nóng lạnh, bếp, giặt sấy, sạc xe): đỏ
+  el_ip: elM('#3c9a3c'),    // ổ ngoài trời IP66 có nắp: xanh lá
+  el_tv: elM('#8a4fd0'),    // TV / mạng LAN: tím
+  el_db: new THREE.MeshStandardMaterial({ color: '#5d6470', roughness: 0.5, metalness: 0.3 }),   // tủ điện
+  el_face: new THREE.MeshStandardMaterial({ color: '#fbfbf8', roughness: 0.4 }),                 // phím bấm / mặt ổ
+});
+const ELEC = [];   // mọi ký hiệu điện, để nút "Điện" bật/tắt
+// Danh sách phòng: [mã, tên, mạch MCB]
+const ROOMS = [
+  ['gara', 'T1 · Gara + cổng', 'L1 · S1 · EV · CG'], ['khach', 'T1 · Phòng khách', 'L1 · S1 · AC1'],
+  ['thang1', 'T1 · Sảnh chân thang', 'L1'], ['bep', 'T1 · Bếp + ăn', 'L1 · K1 · K2 · K3 · AC2'], ['sau', 'T1 · Sân sau', 'L1 · OD'],
+  ['bc2', 'T2 · Ban công', 'L2 · OD'], ['pn1', 'T2 · Phòng ngủ 1', 'L2 · S2 · AC3'], ['wc2', 'T2 · Khối WC', 'L2 · S2 · NL1 · NL2'],
+  ['hl2', 'T2 · Hành lang + thang', 'L2 · S2'], ['pn2', 'T2 · Phòng ngủ 2', 'L2 · S2 · AC4'],
+  ['bc3', 'T3 · Ban công', 'L3 · OD'], ['lv3', 'T3 · Phòng làm việc', 'L3 · S3 · AC5'], ['hl3', 'T3 · Sảnh + thang', 'L3 · S3'],
+  ['gs3', 'T3 · Giặt sấy + kho', 'L3 · S3 · GS1 · GS2'], ['pn3', 'T3 · Phòng ngủ 3', 'L3 · S3 · AC6'],
+  ['tum', 'Tum · Buồng thang', 'L3'], ['st', 'Tum · Sân thượng trước + sau', 'L3 · OD · BOM'],
+];
+const RC = {}; for (const [k] of ROOMS) RC[k] = { sw: 0, so: 0, tv: 0, ip: 0, hv: 0, den: 0 };
+const tally = (r, k, n = 1) => { RC[r][k === 'sw2' ? 'sw' : k] += n; };
+{
+  const nc = { cast: false };
+  const CLz = (st) => st < 4 ? LV[st + 1] - 510 : TUM - 120;    // đáy trần thạch cao (tum: đáy sàn mái)
+  const setG = (st) => { cur = G[Math.min(st, 3)]; };
+  const cyl2 = (x, y, z0, z1, r, mat) => { const m = add(new THREE.CylinderGeometry(r * S, r * S, (z1 - z0) * S, 20), mat, nc); m.position.copy(V3([x, y, (z0 + z1) / 2])); return m; };
+  // vật trên mặt tường: f 'x' = mặt tường tại x = c (pháp tuyến ±x, d = ±1 hướng vào phòng), a = toạ độ y; f 'y' = mặt tại y = c, a = toạ độ x
+  const W = (f, c, d, a0, a1, t0, t1, z0, z1, m) => {
+    const u = [c + d * t0, c + d * t1].sort((p, q) => p - q);
+    return f === 'x' ? box(u[0], u[1], a0, a1, z0, z1, m, nc) : box(a0, a1, u[0], u[1], z0, z1, m, nc);
+  };
+  // ký hiệu điện: mặt 86 × 86 dày 10 (ổ đôi / 4 phím rộng 146), h = cao tâm so sàn hoàn thiện; n = số phím / số ổ
+  const el = withL('dien', (r, st, f, c, d, a, h, k, n = 1, w = 86) => {
+    setG(st); const z = LV[st] + ST + h, hh = k === 'ip' ? 120 : 86;
+    ELEC.push(W(f, c, d, a - w / 2, a + w / 2, 0, 10, z - hh / 2, z + hh / 2, MAT['el_' + k]));
+    ELEC.push(W(f, c, d, a - w / 2 + 14, a + w / 2 - 14, 10, 13, z - hh / 2 + 14, z + hh / 2 - 14, MAT.el_face));
+    tally(r, k, n);
+  });
+  const db = withL('dien', (st, f, c, d, a, h) => { setG(st); const z = LV[st] + ST + h; ELEC.push(W(f, c, d, a - 150, a + 150, 0, 25, z - 225, z + 225, MAT.el_db)); });
+  // đèn âm trần: 'dl' downlight Ø90, 'ip' downlight IP44, 'spot' spot chỉnh hướng, 'surf' ốp nổi IP65
+  const dl = withL('den', (r, st, x, y, k = 'dl') => {
+    setG(st); const z = CLz(st);
+    if (k === 'spot') { cyl2(x, y, z - 4, z, 50, MAT.steel); cyl2(x, y, z - 30, z - 3, 32, MAT.steel); cyl2(x, y, z - 32, z - 29, 22, MAT.lamp); }
+    else if (k === 'surf') { cyl2(x, y, z - 40, z, 110, MAT.white); cyl2(x, y, z - 42, z - 39, 92, MAT.lamp); }
+    else { cyl2(x, y, z - 3, z, 55, k === 'ip' ? MAT.frame : MAT.white); cyl2(x, y, z - 5, z - 2, 42, MAT.lamp); }
+    tally(r, 'den');
+  });
+  // khe LED hắt trần: viền chữ nhật cách tường ≈ 300
+  const cove = withL('den', (r, st, x0, x1, y0, y1) => {
+    setG(st); const z = CLz(st), w = 22;
+    box(x0, x1, y0 - w, y0 + w, z - 2, z, MAT.lamp, nc); box(x0, x1, y1 - w, y1 + w, z - 2, z, MAT.lamp, nc);
+    box(x0 - w, x0 + w, y0 + w, y1 - w, z - 2, z, MAT.lamp, nc); box(x1 - w, x1 + w, y0 + w, y1 - w, z - 2, z, MAT.lamp, nc);
+    tally(r, 'den');
+  });
+  // đèn tường up-down (small = đèn đọc đầu giường)
+  const wl = withL('den', (r, st, f, c, d, a, h, small) => {
+    setG(st); const z = LV[st] + ST + h, p = small ? 60 : 90, hw = small ? 40 : 60, hz = small ? 60 : 100;
+    W(f, c, d, a - hw, a + hw, 0, p, z - hz, z + hz, MAT.steel);
+    W(f, c, d, a - hw + 10, a + hw - 10, 10, p - 10, z - hz - 3, z - hz, MAT.lamp);
+    if (!small) W(f, c, d, a - hw + 10, a + hw - 10, 10, p - 10, z + hz, z + hz + 3, MAT.lamp);
+    tally(r, 'den');
+  });
+  // đèn rọi chân tường / đèn ngủ âm tường 90 × 25
+  const foot = withL('den', (st, f, c, d, a, z) => { setG(st); W(f, c, d, a - 45, a + 45, -1, 3, z, z + 25, MAT.led); });
+  // vài nguồn sáng three thật (không đổ bóng) cho nhẹ máy
+  const pl = withL('den', (st, x, y, z, i = 1.4, dist = 5) => { const l = new THREE.PointLight('#ffe3bf', i, dist, 1.6); l.position.copy(V3([x, y, z])); G[Math.min(st, 3)].add(l); });
+  // bồn cây + cây
+  const pot = withL('noithat', (x0, x1, y0, y1, F, h, leaf = MAT.bcLeaf) => {
+    box(x0, x1, y0, y1, F, F + h, MAT.bcPot);
+    box(x0 + 20, x1 - 20, y0 + 20, y1 - 20, F + h - 40, F + h - 20, MAT.bcSoil, nc);
+    const lx = x1 - x0 > y1 - y0, L = lx ? x1 - x0 : y1 - y0, n = Math.max(1, Math.round(L / 380)), r = Math.min(170, (lx ? y1 - y0 : x1 - x0) / 2 + 40);
+    for (let i = 0; i < n; i++) {
+      const t = (i + 0.5) / n, x = lx ? x0 + L * t : (x0 + x1) / 2, y = lx ? (y0 + y1) / 2 : y0 + L * t;
+      const g = new THREE.IcosahedronGeometry(r * S * (0.8 + 0.3 * (i % 2)), 1); g.scale(1, 1.35, 1);
+      add(g, i % 2 ? MAT.bcLeaf2 : leaf).position.copy(V3([x, y, F + h + r * 0.9]));
+    }
+  });
+  // bộ bàn tròn Ø600 + 2 ghế (ghế đặt theo phương y)
+  const bistro = withL('noithat', (x, y, F) => {
+    cyl2(x, y, F, F + 12, 200, MAT.steel); cyl2(x, y, F, F + 700, 25, MAT.steel); cyl2(x, y, F + 700, F + 725, 300, MAT.walnut);
+    for (const s of [-1, 1]) {
+      const cy = y + s * 520;
+      box(x - 200, x + 200, cy - 200, cy + 200, F + 430, F + 460, MAT.walnut);
+      for (const sx of [-1, 1]) for (const sy of [-1, 1]) box(x + sx * 180 - 10, x + sx * 180 + 10, cy + sy * 180 - 10, cy + sy * 180 + 10, F, F + 430, MAT.steel);
+      box(x - 190, x + 190, cy + s * 190 - 10, cy + s * 190 + 10, F + 460, F + 820, MAT.steel);
+    }
+  });
+
+  // tường lan can xây gạch trát: dày 110, mặt trên + gờ cap 30 (rộng hơn tường 10 mỗi bên), đỉnh cap = cao độ zt
+  const parapet = (x0, x1, y0, y1, zb, zt, A) => {
+    const w = box(x0, x1, y0, y1, zb, zt - 30, MAT.wall); wallMesh.push(w); if (A) wallA.push(w);
+    const ax = x1 - x0 < y1 - y0;   // tường mép trước / sau: cap nhô 10 hai phía theo x; tường bên: cap bằng mặt tường (không chồng lên cap mép trước)
+    const c = ax ? box(x0 - 10, x1 + 10, y0, y1, zt - 30, zt, MAT.white) : box(x0, x1, y0, y1, zt - 30, zt, MAT.white);
+    wallMesh.push(c); if (A) wallA.push(c);
+  };
+  // ======== BAN CÔNG T2, T3 (x 1 000 → 2 400, y 100 → 3 920; tường mặt tiền x 2 400 → 2 600)
+  // 22/12/2026 chủ nhà: bỏ lan can thép, xây tường. Mép trước: tường 110 (x 1 000 → 1 110, trên dầm biên P-1) cao 1 200 trên sàn hoàn thiện.
+  // Tường bên (y 0 → 100, y 3 920 → 4 020): T2 xây kín lên đáy dầm D-1/D-2 (+3 050 trên sàn tầng 2); T3 cao 2 000, phần trên để thoáng.
+  for (const st of [2, 3]) {
+    setG(st); const F = LV[st] + ST, r = st === 2 ? 'bc2' : 'bc3';
+    box(1110, 2400, 100, 3920, F, F + 8, MAT.bcTile, nc);                       // gạch granite nhám, dốc ra mép trước
+    if (st === 2) parapet(1000, 1110, 100, 3920, LV[st], F + 1200);             // tường lan can mép trước, đỉnh +1 200
+    else {   // T3 (chủ nhà 22/12/2026): chia theo chiều cao, dưới xây 900 (3/4), trên lan can thép 300 (1/4): song đứng 14 × 14 + tay vịn óc chó giống thang, đỉnh +1 200
+      parapet(1000, 1110, 100, 3920, LV[st], F + 900);
+      guard0([1055, 115], [1055, 3905], LV[st], 1200, F + 900);
+    }
+    const zs = st === 2 ? LV[st + 1] - 350 : F + 2000;                          // tường bên: T2 kịch đáy dầm, T3 cao 2 000
+    for (const [y0, y1, A] of [[0, 100, true], [3920, 4020, false]]) {
+      const w = box(1000, 2400, y0, y1, LV[st], zs, MAT.wall); wallMesh.push(w); if (A) wallA.push(w);
+      if (st === 3) {
+        const c = box(1000, 2400, y0, y1, zs, zs + 30, MAT.white); wallMesh.push(c); if (A) wallA.push(c);   // cap đỉnh tường 2 000
+        const t = box(1000, 2400, y0, y1, CLz(3) - 10, LV[4] - 350, MAT.wall); wallMesh.push(t); if (A) wallA.push(t);   // bịt đầu trần thạch cao lên đáy dầm
+      }
+    }
+    if (st === 2) { pot(1130, 1530, 150, 900, F + 8, 500); pot(1130, 1530, 3120, 3870, F + 8, 500); bistro(1850, 2000, F + 8); }
+    else { pot(1140, 1440, 300, 3700, F + 8, 450); bistro(1950, 2000, F + 8); }
+    dl(r, st, 1700, 1100, 'ip'); dl(r, st, 1700, 2900, 'ip');                   // downlight IP44
+    const hw = st === 2 ? 2000 : 1700;                                          // T3: hạ đèn tường xuống 1 700 (tường bên chỉ cao 2 000)
+    wl(r, st, 'y', 100, 1, 1750, hw); wl(r, st, 'y', 3920, -1, 1750, hw);       // đèn tường up-down IP65 hai tường bên
+    pl(st, 1700, 2000, F + 2300, 1.0, 4);
+  }
+  el('bc2', 2, 'x', 2600, 1, 450, 1300, 'sw', 2);       // trong PN1 cạnh cửa kính: downlight + đèn tường ban công
+  el('bc2', 2, 'x', 2400, -1, 3550, 400, 'ip');         // ổ ngoài trời IP66
+  el('bc3', 3, 'x', 2600, 1, 3300, 1300, 'sw', 2);
+  el('bc3', 3, 'x', 2400, -1, 3450, 400, 'ip');
+
+  LAYER = 'bancong';
+  // ======== SÂN THƯỢNG TUM: trước x 1 000 → 7 919 (mái che x 6 300 → 7 919), sau x 11 170 → 13 920
+  {
+    setG(4); const F = LV[4] + ST, H = 1200;                                 // 22/12/2026: tường lan can xây cao 1 200, bỏ song thép
+    box(1110, 7919, 100, 3920, F, F + 8, MAT.bcTile, nc); box(11170, 13810, 100, 3920, F, F + 8, MAT.bcTile, nc);
+    for (const [x0, x1] of [[1000, 6300], [6500, 7920], [11170, 13920]]) {   // tường bên 100 giáp nhà bên, chừa cột
+      parapet(x0, x1, 0, 100, LV[4], F + H, true); parapet(x0, x1, 3920, 4020, LV[4], F + H);
+    }
+    parapet(1000, 1110, 100, 3920, LV[4], F + H); parapet(13810, 13920, 100, 3920, LV[4], F + H);   // mép trước / mép sau: tường 110
+    pot(1600, 5800, 100, 480, F + 8, 550); pot(1600, 5800, 3540, 3920, F + 8, 550, MAT.bcLeaf2); pot(11600, 13600, 3540, 3920, F + 8, 550);
+    for (const [x, y] of [[2600, 290], [4800, 290], [2600, 3730], [4800, 3730], [12600, 3730]]) { cyl2(x, y, F + 530, F + 600, 30, MAT.steel); cyl2(x, y, F + 600, F + 603, 24, MAT.lamp); tally('st', 'den'); }   // đèn rọi cây IP67
+    for (const x of [3000, 5200]) { foot(4, 'y', 100, 1, x, F + 280); foot(4, 'y', 3920, -1, x, F + 280); tally('st', 'den', 2); }   // đèn chân tường
+    foot(4, 'y', 100, 1, 12500, F + 280); foot(4, 'y', 3920, -1, 12500, F + 280); tally('st', 'den', 2);
+    dl('st', 4, 7100, 1200, 'surf'); dl('st', 4, 7100, 2800, 'surf');          // ốp nổi IP65 dưới mái che
+    wl('st', 4, 'x', 7919, -1, 2500, 2000); wl('st', 4, 'x', 11170, 1, 2500, 2000);
+    pl(4, 4500, 2000, F + 2500, 1.4, 7);
+    // buồng thang tum: ốp nổi dưới sàn mái
+    dl('tum', 4, 8600, 650, 'surf'); dl('tum', 4, 10500, 650, 'surf');
+    el('tum', 4, 'x', 10970, -1, 1300, 1300, 'sw2', 2);   // đầu thang: đèn thang 2 chiều + đèn sân sau
+    el('tum', 4, 'x', 8119, 1, 1300, 1300, 'sw', 2);      // cạnh cửa trước: đèn mái che + đèn sân trước
+    el('st', 4, 'x', 7919, -1, 3300, 400, 'ip'); el('st', 4, 'x', 11170, 1, 3300, 400, 'ip');
+    el('st', 4, 'x', 11170, 1, 3600, 1500, 'hv');         // bơm tăng áp + máy nước nóng năng lượng mặt trời
+  }
+
+  LAYER = 'den';   // các khối tầng dưới chủ yếu là đèn; ký hiệu điện tự sang lớp 'dien'
+  // ======== TẦNG 1
+  for (const x of [1700, 3000, 4300]) for (const y of [1100, 2900]) dl('gara', 1, x, y);
+  wl('gara', 1, 'y', 100, 1, 300, 2400); wl('gara', 1, 'y', 3920, -1, 300, 2400);       // đèn tường cổng IP65
+  el('gara', 1, 'y', 100, 1, 450, 1300, 'sw2', 2);       // cạnh cổng: đèn gara 2 chiều + đèn cổng
+  el('gara', 1, 'x', 5300, -1, 393, 1300, 'sw2', 1);     // cạnh vách kính: đèn gara 2 chiều
+  el('gara', 1, 'y', 100, 1, 800, 2300, 'hv');           // mô tơ cửa cuốn
+  el('gara', 1, 'y', 100, 1, 2000, 400, 'so', 2, 146);
+  el('gara', 1, 'y', 3920, -1, 4600, 1200, 'hv');        // sạc xe điện 16 A
+  db(1, 'y', 3920, -1, 3700, 1500);                      // tủ điện tổng
+  // phòng khách (PA2): TV tường trục A (mặt ốp đá y 200), sofa tựa vách lam trục B (mặt y 3 820)
+  for (const x of [6160, 7360]) for (const y of [1100, 2700]) dl('khach', 1, x, y);
+  cove('khach', 1, 5700, 7720, 400, 3500);
+  for (const x of [6160, 6760, 7360]) dl('khach', 1, x, 3650, 'spot');   // rọi lướt vách lam óc chó sau sofa
+  tally('khach', 'den', 2);                                              // LED dưới kệ TV + LED hắt sau TV (dựng trong khối PHÒNG KHÁCH)
+  pl(1, 6700, 2000, CLz(1) - 300, 1.5, 6);
+  el('khach', 1, 'x', 5400, 1, 400, 1300, 'sw', 4, 146);  // cạnh cửa lùa: downlight · hắt trần · spot vách sofa · LED TV
+  el('khach', 1, 'y', 200, 1, 6300, 200, 'so', 2, 146);    // dưới kệ TV treo
+  el('khach', 1, 'y', 200, 1, 7100, 200, 'tv', 2, 146);
+  el('khach', 1, 'y', 200, 1, 6710, 1100, 'so', 2, 146);   // sau TV treo tường
+  el('khach', 1, 'y', 3820, -1, 5500, 300, 'so', 2, 146);  // mặt cột B3: đèn sàn
+  el('khach', 1, 'x', 8020, -1, 3600, 300, 'so', 2, 146);  // tường dưới CN1, cạnh tay sofa
+  tally('khach', 'hv');                                    // AC1 điều hoà âm trần nối ống gió, đấu cứng trong trần
+  // sảnh chân thang
+  dl('thang1', 1, 8600, 650); dl('thang1', 1, 10500, 650);
+  el('thang1', 1, 'y', 100, 1, 8570, 1300, 'sw2', 2);    // chân thang: đèn thang T1→T2 (2 chiều) + đèn sảnh
+  // bếp (đèn đã có trong khối BẾP TẦNG 1: 6 downlight + 3 spot + LED dây 2 đoạn dưới tủ trên + LED hộc ông Táo)
+  tally('bep', 'den', 12);
+  el('bep', 1, 'y', 100, 1, 11450, 1300, 'sw', 4, 146);   // chung · spot · LED tủ · bàn thờ
+  el('bep', 1, 'y', 100, 1, 13550, 1300, 'sw2', 2);       // cạnh cửa sau: đèn chung 2 chiều + đèn sân sau
+  el('bep', 1, 'y', 3900, -1, 12745, 1100, 'so', 2, 146); // mặt đá trên máy rửa bát (cách mép bồn 275)
+  el('bep', 1, 'y', 3900, -1, 13250, 1100, 'so', 2, 146); // mặt đá góc, dưới hộc ông Táo
+  el('bep', 1, 'x', 13798, -1, 3100, 1100, 'so', 2, 146); // mặt đá tường sau, giữa bếp từ và góc
+  el('bep', 1, 'x', 13798, -1, 3480, 1100, 'hv');         // công tắc cách ly 2 cực bếp từ (cạnh bếp, không sau bếp)
+  el('bep', 1, 'y', 3920, -1, 10495, 1950, 'so');         // tủ lạnh: trên lưng tủ lạnh, trong tủ trên tủ lạnh
+  el('bep', 1, 'y', 100, 1, 12000, 400, 'so', 2, 146);    // ổ chung phía trục A (máy hút bụi, nồi lẩu)
+  el('bep', 1, 'y', 100, 1, 12700, 2400, 'hv');           // điều hoà
+  tally('bep', 'hv', 2); tally('bep', 'so', 2);           // đấu cứng: bếp từ, lò nướng · trong tủ: hút mùi (hộp che trên máy), máy rửa bát (tủ chậu)
+  wl('sau', 1, 'x', 13918, 1, 1135, 2450);                // đèn tường ngoài cửa sau
+  el('sau', 1, 'x', 13918, 1, 2600, 400, 'ip');
+
+  // ======== TẦNG 2
+  // 22/12/2026: giường sát rèm mặt tiền (x 2 810 → 4 510), tủ áo dọc tường A (x 2 810 → 4 500), tủ đầu giường x 4 540 → 5 280; cửa ở vách x 6 250
+  for (const x of [3300, 4700]) for (const y of [1100, 2700]) dl('pn1', 2, x, y);
+  dl('pn1', 2, 5900, 620);                               // hốc cửa
+  cove('pn1', 2, 2900, 5100, 900, 3550);                 // viền hắt trần lùi khỏi nóc tủ áo kịch trần
+  wl('pn1', 2, 'y', 3920, -1, 3250, 1250, true); wl('pn1', 2, 'y', 3920, -1, 4050, 1250, true);   // đèn đọc trên đầu giường bọc vải (cao 1 050)
+  el('pn1', 2, 'y', 1130, -1, 5900, 1300, 'sw2', 2);     // trong hốc cửa, mặt tường WC (vị trí chủ nhà khoanh): đèn chính (đảo chiều) + hắt trần
+  el('pn1', 2, 'y', 3920, -1, 4700, 850, 'sw2', 2); el('pn1', 2, 'y', 3920, -1, 4950, 650, 'so', 2, 146);   // trên tủ đầu giường
+  el('pn1', 2, 'y', 3920, -1, 2950, 1150, 'sw2', 2);     // bên trái giường (sát rèm, không có tủ): trên mép đầu giường
+  el('pn1', 2, 'y', 100, 1, 4800, 400, 'so', 2, 146); el('pn1', 2, 'y', 100, 1, 5100, 400, 'tv', 2);
+  el('pn1', 2, 'y', 100, 1, 4950, 2300, 'hv');           // điều hoà: đoạn tường A giữa tủ áo và cột A3
+  el('pn1', 2, 'x', 5400, -1, 1500, 400, 'so', 2, 146);  // ổ chung trên mặt tường trục 3
+  pl(2, 4000, 2000, CLz(2) - 300, 1.3, 5);
+  // khối WC: A (x 5 500 → 6 500, y 1 230 → 2 695), B (x 6 350 → 7 920, y 2 795 → 3 920), lavabo (x 6 600 → 7 920, y 1 230 → 2 695)
+  dl('wc2', 2, 6000, 1960, 'ip'); dl('wc2', 2, 7150, 3350, 'ip'); dl('wc2', 2, 6980, 1950, 'ip');   // lavabo: theo bản vẽ (chủ nhà đánh dấu "?")
+  W('x', 7920, -1, 1797, 2297, 0, 15, LV[2] + ST + 1850, LV[2] + ST + 1880, MAT.lamp); tally('wc2', 'den');   // đèn gương lavabo (trên gương, tâm y 2 047)
+  cyl2(5900, 3400, LV[2] + ST, LV[2] + ST + 40, 35, MAT.lamp); tally('wc2', 'den');                           // đèn rọi bồn cây giếng trời
+  el('wc2', 2, 'x', 6600, 1, 1750, 1300, 'sw', 2);       // WC A: đèn + quạt hút
+  el('wc2', 2, 'y', 2695, -1, 7600, 1300, 'sw', 2);      // WC B: đèn + quạt hút
+  el('wc2', 2, 'y', 1230, 1, 7650, 1300, 'sw', 3);       // lavabo: downlight · đèn gương · đèn bồn cây
+  el('wc2', 2, 'x', 7920, -1, 2450, 1100, 'so');         // ổ lavabo IP44 có nắp (máy sấy tóc)
+  el('wc2', 2, 'y', 1230, 1, 5800, 2000, 'hv');          // nóng lạnh WC A
+  el('wc2', 2, 'x', 7920, -1, 3050, 2000, 'hv');         // nóng lạnh WC B (dưới hộp gen y 3 320 → 3 920)
+  // hành lang + thang
+  for (const [x, y] of [[7000, 620], [7650, 880], [8600, 650], [9600, 650], [10500, 650]]) dl('hl2', 2, x, y);   // (7 650, 880): ô gạch chéo trên bản vẽ = downlight như hiện có (chủ nhà 22/12/2026)
+  el('hl2', 2, 'y', 100, 1, 6450, 1300, 'sw2', 1);       // đầu hành lang (2 chiều), cạnh cửa PN1
+  el('hl2', 2, 'y', 100, 1, 8570, 1300, 'sw2', 2);       // chân thang lên T3 + hành lang
+  el('hl2', 2, 'y', 100, 1, 10500, 1300, 'sw2', 2);      // đầu thang từ T1 + hành lang
+  el('hl2', 2, 'y', 100, 1, 7300, 350, 'so');
+  db(2, 'y', 100, 1, 9300, 1600);                        // tủ điện tầng 2
+  for (const x of [6800, 9500]) foot(2, 'y', 100, 1, x, LV[2] + ST + 300); tally('hl2', 'den', 2);
+  // phòng ngủ 2, 3 (giống nhau)
+  // phòng ngủ 2 (22/12/2026 theo bản vẽ): giường 1 400 sát tường trục 5, tủ áo dọc tường sau, bàn làm việc dưới cửa sổ sau
+  for (const x of [11750, 12900]) for (const y of [1100, 2700]) dl('pn2', 2, x, y);
+  cove('pn2', 2, 11370, 12950, 400, 3550);               // dừng trước tủ áo kịch trần (x 13 175)
+  for (const x of [11450, 12180]) wl('pn2', 2, 'y', 3920, -1, x, 1250, true);
+  el('pn2', 2, 'x', 11070, 1, 1250, 1300, 'sw2', 2);
+  el('pn2', 2, 'x', 11070, 1, 3300, 850, 'sw2', 2);       // bên trái giường: mặt tường trục 5
+  el('pn2', 2, 'y', 3920, -1, 12750, 850, 'sw2', 2); el('pn2', 2, 'y', 3920, -1, 12950, 650, 'so', 2, 146);   // trên tủ đầu giường
+  el('pn2', 2, 'y', 100, 1, 12450, 400, 'so', 2, 146); el('pn2', 2, 'y', 100, 1, 12750, 400, 'tv', 2);
+  el('pn2', 2, 'y', 100, 1, 13300, 2300, 'hv');
+  el('pn2', 2, 'x', 13818, -1, 400, 850, 'so', 2, 146);  // trên mặt bàn làm việc, cạnh cửa sổ
+  pl(2, 12300, 2000, CLz(2) - 300, 1.3, 5);
+  for (const [st, r] of [[3, 'pn3']]) {
+    for (const x of [11750, 13150]) for (const y of [1100, 2700]) dl(r, st, x, y);
+    cove(r, st, 11370, 13520, 400, 3550);
+    for (const x of [11700, 13200]) wl(r, st, 'y', 3920, -1, x, 1100, true);
+    el(r, st, 'x', 11070, 1, 1250, 1300, 'sw2', 2);
+    for (const x of [11400, 13450]) { el(r, st, 'y', 3920, -1, x, 850, 'sw2', 2); el(r, st, 'y', 3920, -1, x, 450, 'so', 2, 146); }
+    el(r, st, 'y', 100, 1, 12450, 400, 'so', 2, 146); el(r, st, 'y', 100, 1, 12750, 400, 'tv', 2);
+    el(r, st, 'y', 100, 1, 13300, 2300, 'hv');
+    el(r, st, 'x', 13818, -1, 3300, 400, 'so', 2, 146);
+    pl(st, 12450, 2000, CLz(st) - 300, 1.3, 5);
+  }
+
+  // ======== TẦNG 3
+  for (const x of [3300, 4600]) for (const y of [1100, 2600]) dl('lv3', 3, x, y);
+  {   // đèn thả thanh LED trên bàn làm việc
+    const z = CLz(3) - 700; setG(3);
+    for (const x of [3450, 4450]) bar([x, 3450, z], [x, 3450, CLz(3)], 3, 3, MAT.steel);
+    box(3350, 4550, 3420, 3480, z - 40, z, MAT.steel); box(3360, 4540, 3425, 3475, z - 43, z - 40, MAT.lamp, nc); tally('lv3', 'den');
+  }
+  el('lv3', 3, 'x', 5298, -1, 1250, 1300, 'sw', 2);
+  el('lv3', 3, 'y', 3920, -1, 3500, 850, 'so', 2, 146); el('lv3', 3, 'y', 3920, -1, 4400, 850, 'so', 2, 146); el('lv3', 3, 'y', 3920, -1, 3950, 850, 'tv', 2);
+  el('lv3', 3, 'y', 100, 1, 3900, 400, 'so', 2, 146);
+  el('lv3', 3, 'y', 100, 1, 4600, 2300, 'hv');
+  pl(3, 3950, 2000, CLz(3) - 300, 1.3, 5);
+  for (const [x, y] of [[5900, 700], [5900, 2000], [7300, 620], [8600, 650], [9600, 650], [10500, 650]]) dl('hl3', 3, x, y);
+  el('hl3', 3, 'x', 5398, 1, 1250, 1300, 'sw2', 1);
+  el('hl3', 3, 'y', 100, 1, 8570, 1300, 'sw2', 2);
+  el('hl3', 3, 'y', 100, 1, 10500, 1300, 'sw2', 2);
+  el('hl3', 3, 'y', 100, 1, 6200, 350, 'so');
+  db(3, 'y', 100, 1, 9300, 1600);
+  for (const x of [6800, 9500]) foot(3, 'y', 100, 1, x, LV[3] + ST + 300); tally('hl3', 'den', 2);
+  dl('gs3', 3, 7300, 1900, 'ip'); dl('gs3', 3, 7300, 3150, 'ip'); dl('gs3', 3, 6550, 3350, 'ip');
+  el('gs3', 3, 'x', 6599, -1, 2250, 1300, 'sw', 2);      // giặt sấy
+  el('gs3', 3, 'x', 6400, 1, 3700, 1300, 'sw', 1);       // kho
+  el('gs3', 3, 'x', 7920, -1, 3300, 1000, 'hv'); el('gs3', 3, 'x', 7920, -1, 3300, 1900, 'hv');   // máy giặt + máy sấy chồng
+  el('gs3', 3, 'x', 7920, -1, 1650, 1100, 'so', 2, 146); // bàn ủi
+
+  // ======== CẦU THANG: đèn rọi bậc (đèn ngủ, cảm biến) mỗi 2 bậc trên tường vế 1 (T2, T3) và vế 3; đèn tường tại CN1
+  for (const st of [1, 2, 3]) {
+    const z0 = LV[st], R = (LV[st + 1] - z0) / 21, zc2 = z0 + 13 * R, r = st === 1 ? 'thang1' : st === 2 ? 'hl2' : 'hl3';
+    for (const k of [1, 3, 5, 7]) {
+      if (st > 1) foot(st, 'x', 8120, 1, yS + (k - 0.5) * T, z0 + k * R + ST + 200);
+      foot(st, 'x', 10870, -1, yL - (k - 0.5) * T, zc2 + k * R + ST + 200);
+    }
+    tally(r, 'den', st > 1 ? 8 : 4);
+    if (st > 1) wl(r, st, 'x', 8120, 1, 3470, 8 * R + 1700);
+  }
+}
+// nút bật/tắt ký hiệu điện + bảng thống kê theo phòng
+{
+  const b = document.getElementById('elecBtn');
+  if (b) b.onclick = () => { const v = !b.classList.contains('on'); ELEC.forEach(m => m.visible = v); b.classList.toggle('on', v); b.textContent = v ? 'Hiện' : 'Ẩn'; };
+  const tb = document.getElementById('elecTb');
+  if (tb) {
+    const tot = { sw: 0, so: 0, tv: 0, ip: 0, hv: 0, den: 0 }; let s = '';
+    for (const [k, name, mach] of ROOMS) {
+      const c = RC[k]; for (const q in tot) tot[q] += c[q];
+      s += `<tr><td>${name}<br><span class="sub">${mach}</span></td><td class="n">${c.sw}</td><td class="n">${c.so}${c.tv ? ' + ' + c.tv + ' TV/LAN' : ''}${c.ip ? ' + ' + c.ip + ' IP' : ''}</td><td class="n">${c.hv}</td><td class="n">${c.den}</td></tr>`;
+    }
+    s += `<tr><td><b>Tổng</b></td><td class="n"><b>${tot.sw}</b></td><td class="n"><b>${tot.so} + ${tot.tv} TV/LAN + ${tot.ip} IP</b></td><td class="n"><b>${tot.hv}</b></td><td class="n"><b>${tot.den}</b></td></tr>`;
+    tb.innerHTML = s;
+  }
+}
+LAYER = 'ketcau';
+cur = G[3];
+const roof = slabHoles([6300, 11170, 0, 4020], [ROOF_OPEN], TUM - 120, TUM, MAT.white);   // sàn mái KCS-04, lỗ mái 600 × 1 350
+
+// ---------------------------------------------------------------- ánh sáng chung
+scene.add(new THREE.HemisphereLight('#fff7ec', '#cbbfae', 0.75));
+const sun = new THREE.DirectionalLight('#fff1dc', 1.5);
+sun.position.copy(V3([4000, -3000, 16000])); sun.target.position.copy(V3([9500, 2600, 4000])); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 40 });
+sun.shadow.bias = -0.0005; scene.add(sun, sun.target);
+
+// ---------------------------------------------------------------- MÔ PHỎNG NẮNG (22/12/2026)
+// Vị trí: TP.HCM ≈ 10,8° B, 106,7° Đ, giờ UTC+7. Mặt tiền (phía x 0, ra đường) quay hướng Tây Bắc (phương vị 315°):
+// trục x (từ đường vào trong nhà) chỉ hướng Đông Nam 135°, trục y (trục A → trục B) chỉ hướng Đông Bắc 45° (đứng ngoài đường nhìn vào, trục B bên trái).
+{
+  const LAT = 10.8, LON = 106.7, FACE = 315, D2R = Math.PI / 180;
+  const ax = [Math.sin(135 * D2R), Math.cos(135 * D2R)], ay = [Math.sin(45 * D2R), Math.cos(45 * D2R)];   // (Đông, Bắc) của trục x, y
+  const C = [7000, 2000, 6000];
+  const baseSun = { pos: sun.position.clone(), tgt: sun.target.position.clone(), i: sun.intensity, col: sun.color.clone(), cam: { ...sun.shadow.camera } };
+  const hemi = scene.children.find(o => o.isHemisphereLight), hemiI = hemi ? hemi.intensity : 0;
+  // nhà hai bên: khối vô hình (chỉ đổ bóng), cao bằng sàn mái, dài theo nhà mình
+  const nbMat = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
+  const nbG = new THREE.Group(); scene.add(nbG);
+  for (const [y0, y1] of [[-6000, 0], [4020, 10020]]) {
+    const g = new THREE.BoxGeometry(13920 * S, (TUM + 50) * S, (y1 - y0) * S), m = new THREE.Mesh(g, nbMat);
+    m.position.copy(V3([6960, (y0 + y1) / 2, (TUM - 50) / 2 - 50])); m.castShadow = true; nbG.add(m);
+  }
+  // three r160 chưa có scene.environmentIntensity: chỉnh envMapIntensity từng vật liệu
+  let mats = null;
+  const envI = f => { if (!mats) { mats = new Set(); scene.traverse(o => { if (o.isMesh) [].concat(o.material).forEach(m => m && 'envMapIntensity' in m && mats.add(m)); }); }
+    mats.forEach(m => { m.envMapIntensity = f; }); };
+  const sunPos = (N, min) => {
+    const dec = 23.44 * Math.sin(2 * Math.PI * (284 + N) / 365), B = 2 * Math.PI * (N - 81) / 364;
+    const E = 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
+    const H = ((min + 4 * (LON - 105) + E) / 60 - 12) * 15;
+    const f = LAT * D2R, d = dec * D2R, h = H * D2R;
+    const alt = Math.asin(Math.sin(f) * Math.sin(d) + Math.cos(f) * Math.cos(d) * Math.cos(h));
+    const az = (Math.atan2(Math.sin(h), Math.cos(h) * Math.sin(f) - Math.tan(d) * Math.cos(f)) / D2R + 180 + 360) % 360;
+    return { alt: alt / D2R, az, dec };
+  };
+  const dirName = a => ['Bắc', 'Đông Bắc', 'Đông', 'Đông Nam', 'Nam', 'Tây Nam', 'Tây', 'Tây Bắc'][Math.round(a / 45) % 8];
+  const el = document.querySelector('#lyr .sun'), hr = el.querySelector('[data-hr]'), hrv = el.querySelector('[data-hrv]'), out = el.querySelector('[data-sunv]');
+  const today = () => { const t = new Date(), j = new Date(t.getFullYear(), 0, 0); return Math.floor((t - j) / 864e5); };
+  let N = today(), on = true, timer = null;
+  const fmt = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+  const ddmm = n => { const d = new Date(2026, 0, n); return `${d.getDate()}/${d.getMonth() + 1}`; };
+  function apply() {
+    const min = +hr.value; hrv.textContent = fmt(min);
+    el.querySelectorAll('[data-day]').forEach(b => b.classList.toggle('on', (b.dataset.day === 'today' ? today() : +b.dataset.day) === N));
+    if (!on) {
+      sun.position.copy(baseSun.pos); sun.target.position.copy(baseSun.tgt); sun.intensity = baseSun.i; sun.color.copy(baseSun.col);
+      Object.assign(sun.shadow.camera, baseSun.cam); sun.shadow.camera.updateProjectionMatrix(); if (hemi) hemi.intensity = hemiI;
+      envI(1); renderer.toneMappingExposure = 1; scene.background.set('#ece8e1'); out.textContent = 'Đang dùng ánh sáng mặc định.'; return;
+    }
+    const { alt, az } = sunPos(N, min);
+    const ca = Math.cos(alt * D2R), e = Math.sin(az * D2R) * ca, n = Math.cos(az * D2R) * ca, u = Math.sin(alt * D2R);
+    const dx = e * ax[0] + n * ax[1], dy = e * ay[0] + n * ay[1], R = 40000;
+    sun.position.copy(V3([C[0] + dx * R, C[1] + dy * R, C[2] + u * R])); sun.target.position.copy(V3(C));
+    Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 20, far: 62 }); sun.shadow.camera.updateProjectionMatrix();
+    const k = Math.max(0, Math.min(1, alt / 12));
+    sun.intensity = alt > 0 ? 4 * k : 0;
+    sun.color.setHSL(0.09, 0.85, 0.55 + 0.4 * k);
+    if (hemi) hemi.intensity = 0.12 + 0.25 * Math.max(0, Math.min(1, (alt + 6) / 20));
+    scene.background.set(alt > 0 ? '#e9eef2' : '#9aa3ad');
+    envI(0.12 + 0.15 * Math.max(0, Math.min(1, (alt + 6) / 30))); renderer.toneMappingExposure = 1.1;
+    const inc = Math.cos((az - FACE) * D2R) * ca;   // cos góc tới trên mặt đứng mặt tiền
+    const face = alt <= 0 ? 'Mặt trời đã lặn / chưa mọc.' :
+      inc > 0.05 ? (() => { const hz = Math.abs(((az - FACE + 540) % 360) - 180); return hz > 70 ? `Nắng <b>xiên gần song song mặt tiền</b> (lệch ${Math.round(hz)}° so với hướng mặt tiền), chỉ rọi mép cửa.` : `<b style="color:#c4561c">Nắng chiếu vào mặt tiền</b>, lệch ${Math.round(hz)}° so với hướng mặt tiền, ${alt < 35 ? 'nắng xiên thấp, rọi sâu vào phòng' : 'nắng cao, ban công che bớt'}.`; })() :
+      inc > -0.05 ? 'Nắng lướt song song mặt tiền.' : 'Mặt tiền trong bóng râm (nắng ở phía sau nhà hoặc hông).';
+    out.innerHTML = `Ngày <b>${ddmm(N)}</b> · ${fmt(min)} · độ cao <b>${alt.toFixed(0)}°</b> · mặt trời ở hướng <b>${dirName(az)}</b> (${az.toFixed(0)}°)<br>${face}`;
+  }
+  hr.oninput = apply;
+  el.querySelectorAll('[data-day]').forEach(b => b.onclick = () => { N = b.dataset.day === 'today' ? today() : +b.dataset.day; apply(); });
+  el.querySelector('[data-nb]').onchange = e => { nbG.visible = e.target.checked; };
+  el.querySelector('[data-sunon]').onchange = e => { on = e.target.checked; apply(); };
+  const pb = el.querySelector('[data-play]');
+  pb.onclick = () => {
+    if (timer) { clearInterval(timer); timer = null; pb.textContent = '▶ Chạy'; pb.classList.remove('on'); return; }
+    pb.textContent = '❚❚ Dừng'; pb.classList.add('on');
+    timer = setInterval(() => { let v = +hr.value + 5; if (v > +hr.max) v = +hr.min; hr.value = v; apply(); }, 80);
+  };
+  sun.shadow.mapSize.set(4096, 4096); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; }
+  window.__sun = (n, m) => { N = n; hr.value = m; apply(); };   // để kiểm tra
+  apply();
+}
+
+// ---------------------------------------------------------------- tuỳ chọn
+const state = { riser: 'white', rail: 'walnut' };
+function apply() {
+  riserMesh.forEach(m => m.material = state.riser === 'black' ? MAT.galaxy : MAT.white);
+  woodMesh.forEach(m => m.material = MAT[state.rail]);
+}
+document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
+  state[b.dataset.k] = b.dataset.v;
+  document.querySelectorAll(`[data-k="${b.dataset.k}"]`).forEach(x => x.classList.toggle('on', x === b)); apply();
+});
+const CAMS = {   // [vị trí, điểm nhìn] theo mm
+  khach: [[5000, 700, 1600], [9500, 2500, 1500]],
+  tren: [[9000, -2500, 17500], [9550, 2600, 4500]],
+  ben: [[9550, -7000, 2200], [9550, 2600, 1900]],
+  bep: [[10700, 250, 1750], [12900, 3100, 1150]],      // từ lối vào bếp nhìn dãy trục B + dãy bếp từ tường sau
+  bep2: [[13650, 700, 1700], [10500, 2600, 1350]],    // từ cửa sau nhìn về tủ lạnh, tủ gầm thang, tủ cao
+  // ban công, sân thượng, điện (data-show = tầng hiện tới khi bấm)
+  bancong: [[4900, 2900, 5350], [1100, 1700, 4650]],     // từ phòng ngủ 1 nhìn ra ban công T2
+  bancong3: [[4900, 2900, 8750], [1100, 1700, 8050]],    // từ phòng làm việc nhìn ra ban công T3
+  lamviec: [[2750, 600, 9000], [4300, 3500, 7700]],     // phòng làm việc T3: bàn + cửa ban công
+  santhuong: [[-3200, -1800, 15800], [5200, 2000, 10900]],
+  dienkhach: [[6900, 3300, 1450], [6710, 200, 1000]],    // tường TV trục A (từ sofa nhìn)
+  sofa: [[6300, 500, 1550], [6900, 3820, 700]],         // từ kệ TV nhìn về sofa, vách lam óc chó
+  dienpn2: [[11250, 450, 5400], [12800, 3920, 4550]],    // đầu giường phòng ngủ 2
+  diengs3: [[6740, 1250, 9450], [7700, 3800, 7900]],     // trong phòng giặt sấy nhìn về máy giặt + sấy
+};
+function cam(k) {   // mặt cắt dọc và nhìn từ trên: ẩn tường trục A và mái để thấy bên trong
+  wallA.forEach(m => m.visible = k !== 'ben' && k !== 'tren'); roof.visible = k !== 'tren';
+  const [p, t] = CAMS[k]; camera.position.copy(V3(p)).multiply(scene.scale); controls.target.copy(V3(t)).multiply(scene.scale); controls.update();
+}
+cam('khach');
+window.__scene = scene;   // để kiểm tra
+window.__camAt = (p, t) => { camera.position.copy(V3(p)).multiply(scene.scale); controls.target.copy(V3(t)).multiply(scene.scale); controls.update(); };   // để kiểm tra
+// ---------------------------------------------------------------- ẩn/hiện theo CÔNG NĂNG × KHU VỰC
+// Mỗi vật có công năng (userData.layer, gắn lúc dựng) và khu vực (tính từ hộp bao: tầng theo cao độ tâm, tấm sàn theo mặt trên; phòng theo x).
+// Vật hiện khi cả công năng lẫn khu vực đều bật: kênh layers 1 = hiện, 2 = ẩn (camera chỉ bật kênh 0, 1),
+// nên không đụng tới .visible mà các nút Tầng, Tường, Điện đang dùng. Nguồn sáng thật luôn bật.
+const ZONES = [
+  ['T1', 'Tầng 1', [['t1-xe', 'Khu xe, cổng', 0, 5300], ['t1-khach', 'Phòng khách', 5300, 8120], ['t1-thang', 'Cầu thang', 8120, 10970], ['t1-bep', 'Bếp, ăn', 10970, 13818], ['t1-sau', 'Sân sau, WC', 13818, 99999]]],
+  ['T2', 'Tầng 2', [['t2-bc', 'Ban công', 0, 2400], ['t2-pn1', 'Phòng ngủ 1', 2400, 5450], ['t2-wc', 'WC, hành lang', 5450, 8120], ['t2-thang', 'Cầu thang', 8120, 10970], ['t2-pn2', 'Phòng ngủ 2', 10970, 99999]]],
+  ['T3', 'Tầng 3', [['t3-bc', 'Ban công', 0, 2400], ['t3-lv', 'Phòng làm việc', 2400, 5400], ['t3-gs', 'Giặt sấy, giếng trời', 5400, 8120], ['t3-thang', 'Cầu thang', 8120, 10970], ['t3-pn3', 'Phòng ngủ 3', 10970, 99999]]],
+  ['TUM', 'Tum, mái', [['tum-truoc', 'Sân thượng trước', 0, 7919], ['tum-thang', 'Buồng thang', 7919, 11170], ['tum-sau', 'Sân thượng sau', 11170, 99999]]],
+];
+{
+  const FL = ZONES.map(z => z[0]), zoneOf = {}, fnOn = {}, zoneOn = {};
+  LAYERS.forEach(([k]) => fnOn[k] = true);
+  for (const [f, , rooms] of ZONES) { zoneOn[f + '-chung'] = true; rooms.forEach(([k]) => zoneOn[k] = true); }
+  scene.updateMatrixWorld(true);
+  const bb = new THREE.Box3(), objs = [];
+  for (const k of [1, 2, 3]) for (const o of G[k].children) {
+    if (o.isLight || !o.userData.layer) continue;
+    bb.setFromObject(o);
+    const X0 = bb.min.x * 1000, X1 = bb.max.x * 1000, H = (bb.max.y - bb.min.y) * 1000;
+    const Zc = H <= 130 ? bb.max.y * 1000 + 1 : (bb.min.y + bb.max.y) * 500;   // tấm mỏng (sàn 120, gạch) thuộc tầng có mặt sàn đó
+    const fi = Zc < LV[2] ? 0 : Zc < LV[3] ? 1 : Zc < LV[4] ? 2 : 3, [f, , rooms] = ZONES[fi];
+    let z = f + '-chung';
+    if (X1 - X0 < 4000) { const xc = (X0 + X1) / 2; const r = rooms.find(([, , a, b]) => xc >= a && xc < b); if (r) z = r[0]; }
+    o.userData.zone = z; objs.push(o);
+  }
+  const apply = () => { for (const o of objs) { const on = fnOn[o.userData.layer] && zoneOn[o.userData.zone]; o.traverse(c => c.layers.set(on ? 1 : 2)); } };
+  camera.layers.set(0); camera.layers.enable(1);
+  const cnt = (pred) => objs.filter(pred).length;
+  const box = document.getElementById('lyr');
+  const VIEWS = { 't1-khach': [['khach', 'thang'], ['dienkhach', 'tường TV'], ['sofa', 'sofa']], 't1-bep': [['bep', 'tủ bếp'], ['bep2', 'về thang']], 't2-bc': [['bancong', 'xem']], 't3-bc': [['bancong3', 'xem']], 't3-lv': [['lamviec', 'bàn']], 't2-pn2': [['dienpn2', 'xem']], 't3-gs': [['diengs3', 'xem']], 'tum-truoc': [['santhuong', 'xem']] };
+  const floorKeys = (f) => Object.keys(zoneOn).filter(k => k.toUpperCase().startsWith(f + '-'));
+  const only = (keys) => { Object.keys(zoneOn).forEach(k => zoneOn[k] = keys.includes(k)); upd(); };
+  const sync = () => { box.querySelectorAll('[data-f]').forEach(i => i.checked = fnOn[i.dataset.f]); box.querySelectorAll('[data-z]').forEach(i => i.checked = zoneOn[i.dataset.z]);
+    box.querySelectorAll('[data-fl]').forEach(i => { const ks = floorKeys(i.dataset.fl); const n = ks.filter(k => zoneOn[k]).length; i.checked = n === ks.length; i.indeterminate = n > 0 && n < ks.length; }); };
+  const save = () => localStorage.setItem('tknt-an', JSON.stringify({ f: Object.keys(fnOn).filter(k => !fnOn[k]), z: Object.keys(zoneOn).filter(k => !zoneOn[k]) }));
+  const upd = () => { apply(); sync(); save(); };
+  // cột công năng
+  const fl = box.querySelector('.fn');
+  for (const [k, t] of LAYERS) {
+    const d = document.createElement('div'); d.className = 'row';
+    d.innerHTML = `<label><input type="checkbox" data-f="${k}"> ${t} <span class="n">${cnt(o => o.userData.layer === k)}</span></label><span class="v"><button>chỉ</button></span>`;
+    d.querySelector('input').onchange = (e) => { fnOn[k] = e.target.checked; upd(); };
+    d.querySelector('button').onclick = () => { Object.keys(fnOn).forEach(q => fnOn[q] = q === k); upd(); };
+    fl.appendChild(d);
+  }
+  // khu vực, nhóm theo tầng: ô bật/tắt, "chỉ" = chỉ hiện tầng/phòng đó, nút góc nhìn nếu có
+  const zl = box.querySelector('.zn');
+  const row = (cls, html, onchk, extra) => {
+    const d = document.createElement('div'); d.className = 'row ' + cls;
+    d.innerHTML = `<label>${html}</label><span class="v"></span>`;
+    d.querySelector('input').onchange = onchk;
+    for (const [t, fn] of extra) { const bt = document.createElement('button'); bt.textContent = t; bt.onclick = fn; d.querySelector('.v').appendChild(bt); }
+    zl.appendChild(d);
+  };
+  for (const [f, ft, rooms] of ZONES) {
+    const keys = floorKeys(f);
+    row('fl', `<input type="checkbox" data-fl="${f}"> <b>${ft}</b>`, (e) => { keys.forEach(k => zoneOn[k] = e.target.checked); upd(); }, [['chỉ', () => only(keys)]]);
+    for (const [k, t] of [[f + '-chung', 'Chung (sàn, tường bao, dầm)'], ...rooms]) {
+      const ex = [['chỉ', () => only([k, f + '-chung'])]];
+      for (const [c, lbl] of VIEWS[k] || []) ex.push(['👁 ' + lbl, () => { only(keys); cam(c); }]);
+      row('rm', `<input type="checkbox" data-z="${k}"> ${t} <span class="n">${cnt(o => o.userData.zone === k)}</span>`, (e) => { zoneOn[k] = e.target.checked; upd(); }, ex);
+    }
+  }
+  box.querySelectorAll('[data-view]').forEach(b => b.onclick = () => cam(b.dataset.view));
+  const all = (v) => { Object.keys(fnOn).forEach(k => fnOn[k] = v); Object.keys(zoneOn).forEach(k => zoneOn[k] = v); };
+  box.querySelector('[data-all]').onclick = () => { all(true); upd(); };
+  box.querySelector('[data-only-shell]').onclick = () => { Object.keys(zoneOn).forEach(k => zoneOn[k] = true); LAYERS.forEach(([k]) => fnOn[k] = ['ketcau', 'thang'].includes(k)); upd(); };
+  box.querySelector('[data-mep]').onclick = () => { Object.keys(zoneOn).forEach(k => zoneOn[k] = true); LAYERS.forEach(([k]) => fnOn[k] = ['ketcau', 'san', 'tuongbao', 'tuongngan', 'thang', 'den', 'dien'].includes(k)); upd(); };
+  box.querySelector('[data-fn-all]').onclick = () => { const v = !Object.values(fnOn).every(Boolean); Object.keys(fnOn).forEach(k => fnOn[k] = v); upd(); };
+  box.querySelector('[data-zn-all]').onclick = () => { const v = !Object.values(zoneOn).every(Boolean); Object.keys(zoneOn).forEach(k => zoneOn[k] = v); upd(); };
+  box.querySelector('h3').onclick = () => box.classList.toggle('min');
+  for (const k of [1, 2, 3]) G[k].visible = true;
+  try { const a = JSON.parse(localStorage.getItem('tknt-an') || '{}'); (a.f || []).forEach(k => k in fnOn && (fnOn[k] = false)); (a.z || []).forEach(k => k in zoneOn && (zoneOn[k] = false)); } catch {}
+  upd();
+}
+function resize() { const r = view.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); window.__dimR?.setSize(r.width, r.height); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+// ---------------------------------------------------------------- TƯỜNG MỜ + BẤM XEM KÍCH THƯỚC (22/12/2026)
+{
+  const xb = document.querySelector('[data-xray]'); let xr = false;
+  const XM = new Set([MAT.wall, MAT.gyp]);
+  wallMesh.forEach(m => XM.add(m.material));
+  scene.traverse(o => { if (o.isMesh && ['tuongbao', 'tuongngan', 'tuongthang', 'tran'].includes(o.userData.layer)) [].concat(o.material).forEach(m => XM.add(m)); });
+  xb.onclick = () => {
+    xr = !xr; xb.classList.toggle('on', xr);
+    for (const m of XM) { m.transparent = xr; m.opacity = xr ? (m === MAT.gyp ? 0.08 : 0.22) : 1; m.depthWrite = !xr; m.needsUpdate = true; }
+  };
+  const mb = document.querySelector('[data-meas]'); let mOn = true; mb.onclick = () => { mOn = !mOn; mb.classList.toggle('on', mOn); if (!mOn) hide(); };
+  const tip = document.getElementById('meas'), ray = new THREE.Raycaster(), v2 = new THREE.Vector2();
+  ray.layers.set(1);   // chỉ bắt vật đang hiện (kênh 1 = hiện theo bộ lọc công năng × khu vực)
+  const LN = Object.fromEntries(LAYERS);
+  const hl = new THREE.Box3Helper(new THREE.Box3(), 0xff6a00); hl.visible = false; scene.add(hl); hl.layers.enableAll();
+  const box3 = new THREE.Box3();
+  const hide = () => { tip.style.display = 'none'; hl.visible = false; };
+  const n0 = v => Math.round(v).toLocaleString('vi-VN').replace(/\./g, ' ');
+  let down = null;
+  renderer.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+  renderer.domElement.addEventListener('pointerup', e => {
+    if (!mOn || !down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4) return;
+    const r = renderer.domElement.getBoundingClientRect();
+    v2.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+    ray.setFromCamera(v2, camera);
+    const hit = ray.intersectObjects(scene.children, true).find(h => h.object.isMesh && h.object.visible && (!h.object.material.transparent || h.object.material.opacity > 0.3) && h.object.material.colorWrite !== false);
+    if (!hit) return hide();
+    const o = hit.object; box3.setFromObject(o);
+    const sz = box3.getSize(new THREE.Vector3()).multiplyScalar(1000), mn = box3.min.clone().multiplyScalar(1000), mx = box3.max.clone().multiplyScalar(1000);
+    const y0 = Math.min(-mn.z, -mx.z), y1 = Math.max(-mn.z, -mx.z);   // scene.scale.z = −1
+    hl.box.copy(box3); hl.visible = true;
+    const L = o.userData.layer, lname = LN[L] || L || '';
+    tip.innerHTML = `<b>${lname}</b><br>Dài (dọc nhà, x): <b>${n0(sz.x)}</b> mm<br>Rộng (ngang nhà, y): <b>${n0(sz.z)}</b> mm<br>Cao: <b>${n0(sz.y)}</b> mm`
+      + `<br><span style="opacity:.75">x ${n0(mn.x)} → ${n0(mx.x)} · y ${n0(y0)} → ${n0(y1)} · z ${n0(mn.y)} → ${n0(mx.y)}</span>`
+      + `<br><span style="opacity:.6">Kích thước của chi tiết được bấm (vd. mặt bàn, chân bàn là chi tiết riêng)</span>`;
+    const vr = document.getElementById('view').getBoundingClientRect();
+    tip.style.left = Math.min(e.clientX - vr.left + 14, vr.width - 270) + 'px'; tip.style.top = Math.min(e.clientY - vr.top + 14, vr.height - 140) + 'px'; tip.style.display = 'block';
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+}
+// ---------------------------------------------------------------- NHÃN KÍCH THƯỚC THƯỜNG TRỰC (22/12/2026)
+// Nhóm các chi tiết chạm nhau cùng công năng, cùng tầng thành một vật (tủ, bàn, sofa…), ghi dài (x) × rộng (y) × cao.
+const dimR = new CSS2DRenderer(); dimR.domElement.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:1;';
+view.appendChild(dimR.domElement); window.__dimR = dimR; { const r = view.getBoundingClientRect(); dimR.setSize(r.width, r.height); }
+{
+  const FURN = new Set(['bep', 'tugam', 'khach1', 'lamviec3', 'tang2', 'noithat']), DOOR = new Set(['cua']);
+  const fmt = v => Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  const bb = new THREE.Box3();
+  const items = [];
+  scene.updateMatrixWorld(true);
+  scene.traverse(o => {
+    if (!o.isMesh || !o.userData.layer) return;
+    const L = o.userData.layer, kind = FURN.has(L) ? 'furn' : DOOR.has(L) ? 'door' : null; if (!kind) return;
+    bb.setFromObject(o); if (bb.isEmpty()) return;
+    const a = [bb.min.x * 1000, -bb.max.z * 1000, bb.min.y * 1000], b = [bb.max.x * 1000, -bb.min.z * 1000, bb.max.y * 1000];
+    const st = a[2] < LV[2] - 100 ? 1 : a[2] < LV[3] - 100 ? 2 : a[2] < LV[4] - 100 ? 3 : 4;
+    items.push({ o, kind, L, st, a, b, flat: b[2] - a[2] < 25 && (b[0] - a[0]) * (b[1] - a[1]) > 4e5 });
+  });
+  // gộp: chạm nhau (sai số 3 mm), cùng công năng, cùng tầng; tấm phẳng lớn (thảm) đứng riêng
+  const par = items.map((_, i) => i), f = i => par[i] === i ? i : (par[i] = f(par[i]));
+  const E = 3;
+  for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
+    const p = items[i], q = items[j];
+    if (p.L !== q.L || p.st !== q.st || p.flat || q.flat) continue;
+    if (p.a[0] > q.b[0] + E || q.a[0] > p.b[0] + E || p.a[1] > q.b[1] + E || q.a[1] > p.b[1] + E || p.a[2] > q.b[2] + E || q.a[2] > p.b[2] + E) continue;
+    par[f(i)] = f(j);
+  }
+  const groups = new Map();
+  items.forEach((it, i) => { const r = f(i); if (!groups.has(r)) groups.set(r, { kind: it.kind, st: it.st, a: [...it.a], b: [...it.b], ms: [] }); const g = groups.get(r);
+    for (let k = 0; k < 3; k++) { g.a[k] = Math.min(g.a[k], it.a[k]); g.b[k] = Math.max(g.b[k], it.b[k]); } g.ms.push(it.o); });
+  const labs = [];
+  const mk = (cls, html, p, ms, kind, small) => {
+    const d = document.createElement('div'); d.className = 'dlab ' + cls; d.innerHTML = html;
+    const o = new CSS2DObject(d); o.position.copy(V3(p)); scene.add(o); labs.push({ o, ms, kind, small });
+  };
+  for (const g of groups.values()) {
+    const L = g.b[0] - g.a[0], W = g.b[1] - g.a[1], H = g.b[2] - g.a[2], big = Math.max(L, W, H);
+    if (big < 120) continue;
+    const c = [(g.a[0] + g.b[0]) / 2, (g.a[1] + g.b[1]) / 2, g.b[2] + 60];
+    const html = g.kind === 'door' ? `${fmt(Math.max(L, W))} × ${fmt(H)}` : `${fmt(L)} × ${fmt(W)} × ${fmt(H)}`;
+    mk(g.kind, html, g.kind === 'door' ? [c[0], c[1], g.a[2] + H * 0.6] : c, g.ms, g.kind, big < 400);
+  }
+  // phòng: nhãn giữa sàn, lấy theo bảng diện tích
+  const ROOMS = [
+    [1, 'Khu xe, cổng', 0, 5300, 100, 3920], [1, 'Phòng khách', 5400, 8120, 100, 3920], [1, 'Sảnh + thang', 8120, 10970, 100, 3920], [1, 'Bếp, ăn', 10970, 13818, 100, 3920],
+    [2, 'Ban công', 1110, 2400, 100, 3920], [2, 'Phòng ngủ 1', 2600, 5400, 100, 3920, 11.57], [2, 'Hành lang', 6350, 7920, 100, 1130], [2, 'WC A', 5500, 6500, 1230, 2695],
+    [2, 'Lavabo', 6600, 7920, 1230, 2695], [2, 'WC B', 6350, 7920, 2795, 3920], [2, 'Bồn cây', 5500, 6250, 2795, 3920], [2, 'Sảnh + thang', 8020, 10970, 100, 3920], [2, 'Phòng ngủ 2', 11070, 13818, 100, 3920],
+    [3, 'Ban công', 1110, 2400, 100, 3920], [3, 'Phòng làm việc', 2600, 5298, 100, 3920], [3, 'Sảnh', 5398, 6599, 100, 2895, 4.60], [3, 'Giặt sấy + kho', 6699, 7920, 1220, 3920, 3.57],
+    [3, 'Giếng trời', 5398, 6300, 2995, 3920], [3, 'Sảnh + thang', 8020, 10970, 100, 3920], [3, 'Phòng ngủ 3', 11070, 13818, 100, 3920],
+    [4, 'Sân thượng trước', 1110, 7919, 100, 3920], [4, 'Buồng thang', 8119, 10970, 100, 3920], [4, 'Sân thượng sau', 11170, 13810, 100, 3920],
+  ];
+  const all = []; scene.traverse(o => { if (o.isMesh && o.userData.layer) all.push(o); });
+  const ctr = new THREE.Vector3();
+  for (const [st, n, x0, x1, y0, y1, ar] of ROOMS) {
+    const z = (st === 4 ? LV[4] : LV[st]) + ST;
+    const ms = all.filter(o => { bb.setFromObject(o); bb.getCenter(ctr); const x = ctr.x * 1000, y = -ctr.z * 1000, zz = ctr.y * 1000; return x > x0 && x < x1 && y > y0 && y < y1 && zz > z - 200 && zz < z + 2600; }).slice(0, 40);
+    const A = ar ?? (x1 - x0) * (y1 - y0) / 1e6;
+    mk('room', `<b>${n}</b><br>${fmt(x1 - x0)} × ${fmt(y1 - y0)} · ${A.toFixed(2).replace('.', ',')} m²`, [(x0 + x1) / 2, (y0 + y1) / 2, z + 30], ms, 'room', false);
+  }
+  const cfg = JSON.parse(localStorage.getItem('dimcfg') || '{"room":true,"furn":true,"door":false,"small":false,"fs":11}');
+  const box = document.querySelector('#lyr .dimcfg');
+  box.querySelectorAll('[data-dim]').forEach(c => { c.checked = !!cfg[c.dataset.dim]; c.onchange = () => { cfg[c.dataset.dim] = c.checked; save(); }; });
+  const fs = box.querySelector('[data-dimfs]'); fs.value = cfg.fs; fs.oninput = () => { cfg.fs = +fs.value; save(); };
+  function save() { localStorage.setItem('dimcfg', JSON.stringify(cfg)); dimR.domElement.style.fontSize = cfg.fs + 'px'; upd(); }
+  // nhãn hiện khi bật trong cấu hình và còn ít nhất một chi tiết của vật/phòng đang hiện (theo bộ lọc công năng × khu vực, nút tầng, tường)
+  const shown = m => { if (!m.layers.test(camera.layers)) return false; for (let o = m; o; o = o.parent) if (!o.visible) return false; return true; };
+  function upd() { for (const l of labs) l.o.visible = !!cfg[l.kind] && (!l.small || cfg.small) && (l.ms.length === 0 ? l.kind === 'room' : l.ms.some(shown)); }
+  window.__dimUpd = upd; dimR.domElement.style.fontSize = cfg.fs + 'px';
+  let k = 0; window.__dimTick = () => { if (++k % 15 === 0) upd(); };
+  upd();
+}
+// ---------------------------------------------------------------- ĐÓNG / MỞ TỪNG MỤC (bảng điều khiển trái, bảng thông tin phải)
+{
+  const small = matchMedia('(max-width:1100px)').matches;
+  const st = JSON.parse(localStorage.getItem('fold') || 'null') || {};
+  const save = () => localStorage.setItem('fold', JSON.stringify(st));
+  // gom các phần tử sau mỗi tiêu đề (tới tiêu đề kế) vào một khối có thể đóng
+  function foldify(root, sel, key, defClosed) {
+    const hs = [...root.querySelectorAll(':scope > ' + sel)], out = [];
+    hs.forEach((h, i) => {
+      const b = document.createElement('div'); b.className = 'fold-b';
+      let n = h.nextSibling; while (n && !(n.nodeType === 1 && n.matches(sel))) { const nx = n.nextSibling; b.appendChild(n); n = nx; }
+      h.after(b); h.classList.add('fold-h');
+      const id = key + ':' + (h.firstChild?.textContent || '').trim().slice(0, 40);
+      const set = c => { h.classList.toggle('closed', c); b.classList.toggle('closed', c); };
+      set(st[id] ?? defClosed(i));
+      h.addEventListener('click', e => { if (e.target.closest('button, input, label')) return; const c = !h.classList.contains('closed'); set(c); st[id] = c; save(); });
+      out.push({ h, set, id });
+    });
+    return out;
+  }
+  foldify(document.querySelector('#lyr .body'), 'h4', 'L', () => small);
+  const aside = document.querySelector('aside');
+  const secs = foldify(aside, 'h2', 'R', i => small || i > 0);   // máy lớn: chỉ mở mục đầu (diện tích)
+  const all = document.createElement('button'); all.className = 'fold-all'; all.textContent = 'Mở / thu tất cả';
+  aside.prepend(all);
+  all.onclick = () => { const c = secs.some(x => !x.h.classList.contains('closed')); secs.forEach(x => { x.set(c); st[x.id] = c; }); save(); };
+  // ẩn / hiện cả bảng thông tin phải
+  const tog = document.getElementById('asideTog');
+  const setA = h => { document.body.classList.toggle('noaside', h); tog.textContent = h ? '◂ Thông tin' : 'Ẩn thông tin ▸'; dispatchEvent(new Event('resize')); };
+  setA(st.noaside ?? small);
+  tog.onclick = () => { st.noaside = !document.body.classList.contains('noaside'); save(); setA(st.noaside); };
+  if (small && st.lyrMin === undefined) document.getElementById('lyr').classList.add('min');
+}
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); window.__dimTick?.(); dimR.render(scene, camera); });
+</script>
+</body>
+</html>

@@ -28,6 +28,20 @@ select{width:100%;padding:5px;font-size:13px;border-radius:7px;border:1px solid 
 .lbl{position:absolute;font-size:12.5px;font-weight:700;color:#1d2b4f;background:#ffffffd9;padding:1px 5px;border-radius:4px;pointer-events:none;transform:translate(-50%,-50%);white-space:nowrap}
 .lbl.ax{color:#fff;background:#1d2b4f;border-radius:50%;width:20px;height:20px;text-align:center;line-height:20px;padding:0}
 .lbl.tag{font-weight:600;font-size:12px;border:1.5px solid currentColor;background:#fffffff0}
+
+/* đóng/mở (22/12/2026) */
+.fold-h{cursor:pointer;user-select:none}
+.fold-h::before{content:'▾';display:inline-block;width:14px;color:#999;font-size:.85em;transition:transform .15s}
+.fold-h.closed::before{transform:rotate(-90deg)}
+.fold-b.closed,#ui.min>.fold-b,#ui.min>.fold-h:not(h1),#ui.min>.small,#ui.min>hr{display:none}
+#ui h1{cursor:pointer;user-select:none}
+#ui h1::after{content:' ▾';color:#999;font-size:.8em}
+#ui.min h1::after{content:' ▸'}
+#info h2{cursor:pointer;user-select:none}
+#info h2::before{content:'▾ ';color:#999;font-size:.8em}
+#info.min h2::before{content:'▸ '}
+#info.min>*:not(h2):not(.x){display:none}
+@media (max-width:1100px){#ui{width:min(340px,calc(100vw - 20px))}#info{width:min(400px,calc(100vw - 20px));max-height:60vh}}
 </style></head><body>
 <div id="ui" class="panel">
 <h1><a href="/" style="color:inherit;text-decoration:none">← Home</a> · Kết cấu 3D</h1>
@@ -793,4 +807,23 @@ const tmp=new THREE.Vector3();
     L.d.style.top=y+'px'; placed.push({x:L.sx,y,w,h});
   }); else V2.forEach(L=>L.d.style.top=L.sy+'px');
 })();
-</script></body></html>
+</script><script>
+// đóng/mở từng mục bảng trái, thu gọn cả bảng (bấm tiêu đề), thu gọn bảng thông tin (bấm tiêu đề h2)
+(function(){
+  const small=matchMedia('(max-width:1100px)').matches, st=JSON.parse(localStorage.getItem('kcfold')||'{}'), save=()=>localStorage.setItem('kcfold',JSON.stringify(st));
+  const ui=document.getElementById('ui');
+  [...ui.querySelectorAll(':scope > h3')].forEach((h,i)=>{
+    const b=document.createElement('div'); b.className='fold-b';
+    let n=h.nextSibling; while(n&&!(n.nodeType===1&&(n.matches('h3')||n.matches('hr')))){const nx=n.nextSibling;b.appendChild(n);n=nx;}
+    h.after(b); h.classList.add('fold-h');
+    const id=h.textContent.trim(), set=c=>{h.classList.toggle('closed',c);b.classList.toggle('closed',c);};
+    set(st[id]??(small&&i>0));
+    h.onclick=()=>{const c=!h.classList.contains('closed');set(c);st[id]=c;save();};
+  });
+  const h1=ui.querySelector('h1'); ui.classList.toggle('min',st.uiMin??small);
+  h1.onclick=e=>{if(e.target.closest('a'))return;st.uiMin=!ui.classList.contains('min');ui.classList.toggle('min',st.uiMin);save();};
+  const info=document.getElementById('info'); info.classList.toggle('min',!!st.infoMin);
+  info.addEventListener('click',e=>{if(e.target.closest('h2')){st.infoMin=!info.classList.contains('min');info.classList.toggle('min',st.infoMin);save();}});
+})();
+</script>
+</body></html>
