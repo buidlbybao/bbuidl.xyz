@@ -47,6 +47,17 @@
   #walkBar { position:absolute; left:50%; top:10px; transform:translateX(-50%); z-index:5; display:none; background:rgba(20,20,20,.86); color:#fff; border-radius:9px; padding:6px 10px; font-size:12.5px; align-items:center; gap:8px; white-space:nowrap; }
   #walkBar button { font-size:12px; padding:3px 9px; border-radius:6px; }
   body.walking #walkBar { display:flex; }
+  /* tab bảng điều khiển (21/12/2026) */
+  #lyr .tabs { display:flex; gap:0; margin:8px -10px 4px; padding:0 6px; border-bottom:1px solid var(--line); position:sticky; top:-8px; background:#fff; z-index:2; }
+  #lyr .tabs button { flex:1; border:0; border-bottom:2px solid transparent; border-radius:0; background:none; padding:7px 2px 6px; font-size:12px; color:var(--mut); white-space:nowrap; }
+  #lyr .tabs button.on { border-bottom-color:var(--ink); color:var(--ink); background:none; font-weight:600; }
+  #lyr .pane { display:none; } #lyr .pane.on { display:block; }
+  #lyr .pane > h4:first-child { margin-top:8px; }
+  #lyr .fac .grid { display:grid; grid-template-columns:1fr 1fr; gap:4px; margin-top:6px; }
+  #lyr .fac .grid button { text-align:left; padding:5px 7px; line-height:1.25; }
+  #lyr .fac .grid button small { display:block; color:inherit; opacity:.7; font-size:10.5px; }
+  #lyr .fac .desc { margin:8px 0 4px; padding:7px 9px; background:#f6f3ee; border-radius:7px; line-height:1.45; }
+  @media (pointer:coarse) { #lyr button { padding:5px 9px; font-size:12.5px; } #lyr .tabs button { padding:9px 2px 8px; font-size:13px; } #lyr { width:350px; } }
   #lyr .row.fl { margin-top:6px; border-top:1px solid var(--line); padding-top:6px; }
   #lyr .row.rm { padding-left:18px; }
   #lyr .row .n { color:var(--mut); font-size:10.5px; }
@@ -74,23 +85,37 @@
 <div id="view">
   <div id="lyr"><h3>Bảng điều khiển <span>▾</span></h3>
     <div class="body">
-      <div class="btns"><button data-all>Hiện hết</button><button data-only-shell>Chỉ kết cấu + thang</button><button data-mep>Xem điện, đèn</button></div>
+      <div class="tabs"><button data-tab="view">Góc nhìn</button><button data-tab="fac">Mặt tiền</button><button data-tab="show">Ẩn / hiện</button><button data-tab="disp">Hiển thị</button><button data-tab="sun">Nắng</button></div>
+      <div class="pane" data-pane="view">
       <h4>Toàn nhà</h4>
-      <div class="btns"><button data-view="tren">Nhìn từ trên</button><button data-view="ben">Cắt dọc (phía trục A)</button><button data-xray>Tường mờ</button><button data-meas class="on">Bấm vật thể xem kích thước</button></div>
+      <div class="btns"><button data-view="tren">Nhìn từ trên</button><button data-view="ben">Cắt dọc (phía trục A)</button><button data-facview="0">Mặt tiền chính diện</button><button data-facview="1">Mặt tiền xéo</button></div>
+      <h4>Đứng trong phòng · tầm mắt 1m65</h4>
+      <div class="walk"></div>
+      </div>
+      <div class="pane" data-pane="fac"><div class="fac"></div></div>
+      <div class="pane" data-pane="show">
+      <div class="btns"><button data-all>Hiện hết</button><button data-only-shell>Chỉ kết cấu + thang</button><button data-mep>Xem điện, đèn</button></div>
       <h4>Khu vực <button data-zn-all>bật/tắt tất cả</button></h4>
       <div class="zn"></div>
       <h4>Công năng <button data-fn-all>bật/tắt tất cả</button></h4>
       <div class="fn"></div>
-      <h4>Đứng trong phòng · tầm mắt 1m65</h4>
-      <div class="walk"></div>
+      </div>
+      <div class="pane" data-pane="disp">
+      <h4>Tường, đo</h4>
+      <div class="btns"><button data-xray>Tường mờ</button><button data-meas class="on">Bấm vật thể xem kích thước</button></div>
       <h4>Hiện kích thước</h4>
       <div class="dimcfg">
-        <div class="row"><label><input type="checkbox" data-dim="room" checked> Phòng: dài × rộng, diện tích</label></div>
-        <div class="row"><label><input type="checkbox" data-dim="furn" checked> Đồ nội thất, tủ, thiết bị: dài × rộng × cao</label></div>
+        <div class="row"><label><input type="checkbox" data-dim="room" > Phòng: dài × rộng, diện tích</label></div>
+        <div class="row"><label><input type="checkbox" data-dim="furn" > Đồ nội thất, tủ, thiết bị: dài × rộng × cao</label></div>
         <div class="row"><label><input type="checkbox" data-dim="door"> Cửa, cổng: rộng × cao</label></div>
         <div class="row"><label><input type="checkbox" data-dim="small"> Cả vật nhỏ (dưới 400)</label></div>
         <div class="row"><span style="width:58px">Cỡ chữ</span><input type="range" min="9" max="15" step="1" value="11" data-dimfs style="flex:1"></div>
       </div>
+      <h4>Vật liệu thang</h4>
+      <div class="mat"><span>Cổ bậc</span><button data-k="riser" data-v="white" class="on">Trắng</button><button data-k="riser" data-v="black">Black Galaxy</button></div>
+      <div class="mat"><span>Tay vịn</span><button data-k="rail" data-v="walnut" class="on">Óc chó</button><button data-k="rail" data-v="oak">Sồi sáng</button></div>
+      </div>
+      <div class="pane" data-pane="sun">
       <h4>Nắng · mặt tiền hướng Tây Bắc (TP.HCM)</h4>
       <div class="sun">
         <div class="btns"><button data-day="80">21/3</button><button data-day="172">21/6 (hè)</button><button data-day="266">23/9</button><button data-day="355">21/12 (đông)</button><button data-day="today">Hôm nay</button></div>
@@ -99,9 +124,7 @@
         <div class="row"><label><input type="checkbox" data-sunon checked> Bật mô phỏng nắng</label></div>
         <div data-sunv style="margin-top:4px;line-height:1.45;color:#333"></div>
       </div>
-      <h4>Vật liệu thang</h4>
-      <div class="mat"><span>Cổ bậc</span><button data-k="riser" data-v="white" class="on">Trắng</button><button data-k="riser" data-v="black">Black Galaxy</button></div>
-      <div class="mat"><span>Tay vịn</span><button data-k="rail" data-v="walnut" class="on">Óc chó</button><button data-k="rail" data-v="oak">Sồi sáng</button></div>
+      </div>
     </div></div>
   <button id="asideTog">Thông tin ▸</button>
   <div id="walkBar"><span data-wn></span><span style="opacity:.75">Kéo: nhìn quanh · cuộn hoặc ↑↓: đi · ←→: quay</span><button data-wx>✕ Thoát</button></div>
@@ -1863,9 +1886,11 @@ addEventListener('resize', resize); resize();
   wallMesh.forEach(m => XM.add(m.material));
   scene.traverse(o => { if (o.isMesh && ['tuongbao', 'tuongngan', 'tuongthang', 'tran'].includes(o.userData.layer)) [].concat(o.material).forEach(m => XM.add(m)); });
   xb.onclick = () => {
-    xr = !xr; xb.classList.toggle('on', xr);
+    xr = !xr; xb.classList.toggle('on', xr); localStorage.setItem('xray', xr ? '1' : '0');
     for (const m of XM) { m.transparent = xr; m.opacity = xr ? (m === MAT.gyp ? 0.08 : 0.22) : 1; m.depthWrite = !xr; m.needsUpdate = true; }
   };
+  window.__xray = v => { if (v !== xr) xb.onclick(); };
+  if (localStorage.getItem('xray') !== '0') xb.onclick();   // mặc định tường mờ
   const mb = document.querySelector('[data-meas]'); let mOn = true; mb.onclick = () => { mOn = !mOn; mb.classList.toggle('on', mOn); if (!mOn) hide(); };
   const tip = document.getElementById('meas'), ray = new THREE.Raycaster(), v2 = new THREE.Vector2();
   ray.layers.set(1);   // chỉ bắt vật đang hiện (kênh 1 = hiện theo bộ lọc công năng × khu vực)
@@ -1955,11 +1980,11 @@ view.appendChild(dimR.domElement); window.__dimR = dimR; { const r = view.getBou
     const A = ar ?? (x1 - x0) * (y1 - y0) / 1e6;
     mk('room', `<b>${n}</b><br>${fmt(x1 - x0)} × ${fmt(y1 - y0)} · ${A.toFixed(2).replace('.', ',')} m²`, [(x0 + x1) / 2, (y0 + y1) / 2, z + 30], ms, 'room', false);
   }
-  const cfg = JSON.parse(localStorage.getItem('dimcfg') || '{"room":true,"furn":true,"door":false,"small":false,"fs":11}');
+  const cfg = JSON.parse(localStorage.getItem('dimcfg2') || '{"room":false,"furn":false,"door":false,"small":false,"fs":11}');
   const box = document.querySelector('#lyr .dimcfg');
   box.querySelectorAll('[data-dim]').forEach(c => { c.checked = !!cfg[c.dataset.dim]; c.onchange = () => { cfg[c.dataset.dim] = c.checked; save(); }; });
   const fs = box.querySelector('[data-dimfs]'); fs.value = cfg.fs; fs.oninput = () => { cfg.fs = +fs.value; save(); };
-  function save() { localStorage.setItem('dimcfg', JSON.stringify(cfg)); dimR.domElement.style.fontSize = cfg.fs + 'px'; upd(); }
+  function save() { localStorage.setItem('dimcfg2', JSON.stringify(cfg)); dimR.domElement.style.fontSize = cfg.fs + 'px'; upd(); }
   // nhãn hiện khi bật trong cấu hình và còn ít nhất một chi tiết của vật/phòng đang hiện (theo bộ lọc công năng × khu vực, nút tầng, tường)
   const shown = m => { if (!m.layers.test(camera.layers)) return false; for (let o = m; o; o = o.parent) if (!o.visible) return false; return true; };
   function upd() { for (const l of labs) l.o.visible = !!cfg[l.kind] && (!l.small || cfg.small) && (l.ms.length === 0 ? l.kind === 'room' : l.ms.some(shown)); }
@@ -1987,7 +2012,11 @@ view.appendChild(dimR.domElement); window.__dimR = dimR; { const r = view.getBou
     });
     return out;
   }
-  foldify(document.querySelector('#lyr .body'), 'h4', 'L', () => small);
+  {   // tab bảng điều khiển
+    const tabs = [...document.querySelectorAll('#lyr .tabs button')], panes = [...document.querySelectorAll('#lyr .pane')];
+    const go = k => { tabs.forEach(b => b.classList.toggle('on', b.dataset.tab === k)); panes.forEach(p => p.classList.toggle('on', p.dataset.pane === k)); st.tab = k; save(); };
+    tabs.forEach(b => b.onclick = () => go(b.dataset.tab)); go(st.tab || 'view');
+  }
   const aside = document.querySelector('aside');
   const secs = foldify(aside, 'h2', 'R', i => small || i > 0);   // máy lớn: chỉ mở mục đầu (diện tích)
   const all = document.createElement('button'); all.className = 'fold-all'; all.textContent = 'Mở / thu tất cả';
@@ -1999,6 +2028,123 @@ view.appendChild(dimR.domElement); window.__dimR = dimR; { const r = view.getBou
   setA(st.noaside ?? small);
   tog.onclick = () => { st.noaside = !document.body.classList.contains('noaside'); save(); setA(st.noaside); };
   if (small && st.lyrMin === undefined) document.getElementById('lyr').classList.add('min');
+}
+// ---------------------------------------------------------------- 10 KIỂU MẶT TIỀN để so sánh (21/12/2026)
+// Mỗi kiểu là một nhóm lớp phủ phía trước mặt đứng (x ≤ 1 000), không sửa kết cấu đã chốt. Chọn trong tab "Mặt tiền".
+{
+  const Z2 = LV[2] - 350, Z3 = LV[3] - 350, Z4 = LV[4] - 350, ZT = LV[4] + ST + 1200;
+  const ctex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+  const breeze = ctex(128, 128, (g, w) => { g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, w, w); g.globalCompositeOperation = 'destination-out';
+    for (const [cx, cy] of [[0, 0], [w, 0], [0, w], [w, w]]) { g.beginPath(); g.arc(cx, cy, w * 0.36, 0, 7); g.fill(); }
+    g.beginPath(); g.arc(w / 2, w / 2, w * 0.16, 0, 7); g.fill(); });
+  const dots = ctex(64, 64, (g, w) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, w); g.globalCompositeOperation = 'destination-out';
+    for (const [cx, cy] of [[16, 16], [48, 48]]) { g.beginPath(); g.arc(cx, cy, 9, 0, 7); g.fill(); } });
+  const brick = ctex(256, 128, (g, w, h) => { g.fillStyle = '#d9d2c6'; g.fillRect(0, 0, w, h);
+    for (let r = 0; r < 4; r++) for (let c = -1; c < 3; c++) { const x = c * 128 + (r % 2) * 64 + 3, y = r * 32 + 3;
+      g.fillStyle = `hsl(${8 + Math.random() * 10},${45 + Math.random() * 15}%,${34 + Math.random() * 10}%)`; g.fillRect(x, y, 122, 26); } });
+  const M = {
+    slat: MAT.walnutV, steel: MAT.steel,
+    frame: new THREE.MeshStandardMaterial({ color: '#55595e', roughness: 0.8 }),
+    cream: new THREE.MeshStandardMaterial({ color: '#efe6d6', roughness: 0.9, side: THREE.DoubleSide }),
+    white: new THREE.MeshStandardMaterial({ color: '#f3f1ec', roughness: 0.9 }),
+    stone: new THREE.MeshStandardMaterial({ color: '#7d7a76', roughness: 0.55, map: MAT.stone.map }),
+    leaf: MAT.khLeaf, leaf2: MAT.khLeaf2, pot: MAT.khPot,
+  };
+  const texMat = (t, rx, ry, o) => { const m = t.clone(); m.needsUpdate = true; m.repeat.set(rx, ry); return new THREE.MeshStandardMaterial({ map: m, ...o }); };
+  const FAC = [], grp = new THREE.Group(); scene.add(grp);
+  const def = (name, sub, desc, build) => { const g = new THREE.Group(); g.visible = false; grp.add(g); const pc = cur; cur = g; build(); cur = pc; FAC.push({ name, sub, desc, g }); };
+  const B = (x0, x1, y0, y1, z0, z1, m) => box(x0, x1, y0, y1, z0, z1, m);
+  def('Gốc', 'đang thiết kế', 'Mặt tiền hiện tại: ban công xây trắng, cửa nhôm kính đen, lan can thép T3, cổng nan ngang. Chưa có lớp chắn nắng.', () => {});
+  def('1 · Lam gỗ dọc', 'Japandi', '<b>Lam gỗ nhựa dọc</b> 45 × 40, bước 150, phủ từ dầm tầng 2 lên đỉnh tường tum, khung thép đen trên – dưới. Chắn nắng Tây rất tốt, vẫn thoáng và nhìn ra được. Chi phí trung bình.', () => {
+    for (let y = 130; y < 3900; y += 150) B(880, 920, y, y + 45, Z2, ZT, M.slat);
+    B(860, 1000, 100, 3920, ZT, ZT + 60, M.steel); B(860, 1000, 100, 3920, Z2 - 60, Z2, M.steel);
+  });
+  def('2 · Khung hộp nổi', 'xám đậm', '<b>Khung bê tông dày 300</b> sơn xám đậm ôm tầng 2 – tum như khung tranh, nhô 300 trước ban công. Che đầu nắng, tạo khối mạnh. Chi phí trung bình.', () => {
+    for (const [a, b2] of [[0, 300], [3720, 4020]]) B(700, 1000, a, b2, Z2 - 300, ZT + 300, M.frame);
+    B(700, 1000, 0, 4020, ZT, ZT + 300, M.frame); B(700, 1000, 0, 4020, Z2 - 300, Z2, M.frame);
+    B(820, 1000, 300, 3720, Z3, LV[3], M.frame); B(820, 1000, 300, 3720, Z4, LV[4], M.frame);
+  });
+  def('3 · Gạch bông gió', 'trắng', '<b>Mảng gạch bông gió</b> 200 × 200 trắng phủ tầng 3 và tum; tầng 2 giữ ban công xây trơn. Chắn nắng, gió vẫn lùa, rẻ. Chi phí thấp.', () => {
+    const H = ZT - Z3; B(950, 1000, 100, 3920, Z3, ZT, texMat(breeze, 3820 / 200, H / 200, { alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.9 }));
+    B(930, 1000, 100, 3920, ZT, ZT + 40, M.white);
+  });
+  def('4 · Tropical cây rủ', 'xanh', '<b>Bồn cây trên tường ban công + cây rủ</b> (trầu bà, hoa giấy) phủ mặt tường; lam ngang mảnh phía trên cửa T3. Mát, mềm; cần chăm tưới. Chi phí thấp.', () => {
+    for (const [st, top] of [[2, LV[2] + ST + 1200], [3, LV[3] + ST + 900], [4, LV[4] + ST + 1200]]) {
+      B(860, 1000, 100, 3920, top - 300, top, M.pot);
+      for (let y = 150; y < 3900; y += 160) { const L = 300 + ((y * 7919) % 900); B(900, 960, y, y + 140, top - 300 - L, top + 120, (y / 160) % 2 < 1 ? M.leaf : M.leaf2); }
+    }
+    for (let z = Z4 - 650; z < Z4; z += 110) B(880, 1000, 100, 3920, z, z + 25, M.slat);
+  });
+  def('5 · Minimal trắng – đen', 'tối giản', '<b>Tường trắng phẳng</b>, viền đen mảnh ở mép sàn, mọi khung cửa, lan can, cổng đen mờ. Rẻ nhất nhưng nóng nhất: cần rèm hoặc phim cách nhiệt. Chi phí thấp nhất.', () => {
+    for (const z of [LV[2], LV[3], LV[4]]) B(985, 1000, 0, 4020, z - 60, z, M.steel);
+    B(985, 1000, 0, 4020, ZT - 30, ZT, M.steel);
+  });
+  def('6 · Đá và gỗ', 'ấm, sang', '<b>Ốp đá xám</b> trụ cổng và một cột đứng suốt chiều cao phía trục B; <b>ốp gỗ nhựa</b> mặt tường ban công các tầng. Sang, bền. Chi phí cao.', () => {
+    for (const [a, b2] of [[80, 470], [3400, 3940]]) B(-20, 240, a, b2, LV[1], LV[1] + ST + 2620, M.stone);
+    B(940, 1000, 3540, 4020, Z2, ZT + 100, M.stone);
+    for (const [z0, z1] of [[LV[2], LV[2] + ST + 1200], [LV[3], LV[3] + ST + 900], [LV[4], ZT]]) for (let y = 110; y < 3530; y += 100) B(980, 1000, y, y + 92, z0, z1, M.slat);
+  });
+  def('7 · Bo cong mềm', 'kem', '<b>Khung bo tròn R500</b> màu kem ôm ô cửa tầng 2, 3 và tường tum, tay vịn gỗ. Mềm mại, hiện đại. Chi phí trung bình – cao.', () => {
+    const ring = (z0, z1, hz0, r = 500) => {
+      const sh = new THREE.Shape(); sh.moveTo(100, z0); sh.lineTo(3920, z0); sh.lineTo(3920, z1); sh.lineTo(100, z1); sh.closePath();
+      const h = new THREE.Path(), a = 380, b2 = 3640, c = hz0, d = z1 - 260;
+      h.moveTo(a + r, c); h.lineTo(b2 - r, c); h.absarc(b2 - r, c + r, r, -Math.PI / 2, 0); h.lineTo(b2, d - r); h.absarc(b2 - r, d - r, r, 0, Math.PI / 2);
+      h.lineTo(a + r, d); h.absarc(a + r, d - r, r, Math.PI / 2, Math.PI); h.lineTo(a, c + r); h.absarc(a + r, c + r, r, Math.PI, 1.5 * Math.PI); sh.holes.push(h);
+      const g = new THREE.ExtrudeGeometry(sh, { depth: 60, bevelEnabled: false, curveSegments: 16 });
+      g.applyMatrix4(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, S), new THREE.Vector3(0, S, 0), new THREE.Vector3(S, 0, 0)).scale(new THREE.Vector3(1, 1, 1)));
+      g.scale(1, 1, 1); g.translate(940 * S, 0, 0); g.scale(1, 1, 1);
+      const m = new THREE.Mesh(g, M.cream); m.castShadow = m.receiveShadow = true; cur.add(m);
+    };
+    ring(Z2, Z3, LV[2] + ST + 1200); ring(Z3, Z4, LV[3] + ST + 900);
+    const sh = new THREE.Shape(), z0 = Z4, z1 = ZT, R = 600; sh.moveTo(100, z0); sh.lineTo(3920, z0); sh.lineTo(3920, z1 - R); sh.absarc(3920 - R, z1 - R, R, 0, Math.PI / 2); sh.lineTo(100 + R, z1); sh.absarc(100 + R, z1 - R, R, Math.PI / 2, Math.PI); sh.closePath();
+    const g = new THREE.ExtrudeGeometry(sh, { depth: 60, bevelEnabled: false, curveSegments: 16 });
+    g.applyMatrix4(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, S), new THREE.Vector3(0, S, 0), new THREE.Vector3(S, 0, 0))); g.translate(940 * S, 0, 0);
+    const m = new THREE.Mesh(g, M.cream); m.castShadow = m.receiveShadow = true; cur.add(m);
+  });
+  def('8 · Lưới nhôm đục lỗ', 'đồng', '<b>Tấm nhôm đục lỗ màu đồng</b>, chia 4 tấm lật mở được, phủ tầng 3 và tum. Kín đáo, chắn nắng rất tốt, ban đêm lọt sáng đẹp. Chi phí cao.', () => {
+    const H = ZT - Z3, w = (3820 - 60) / 4;
+    for (let i = 0; i < 4; i++) { const y0 = 100 + i * (w + 20);
+      B(900, 920, y0, y0 + w, Z3, ZT, texMat(dots, w / 60, H / 60, { color: '#9a7347', metalness: 0.6, roughness: 0.4, alphaTest: 0.5, side: THREE.DoubleSide }));
+      B(900, 925, y0, y0 + 30, Z3, ZT, M.steel); }
+    B(880, 1000, 100, 3920, ZT, ZT + 50, M.steel); B(880, 1000, 100, 3920, Z3 - 50, Z3, M.steel);
+  });
+  def('9 · Gạch thẻ đỏ', 'Indochine', '<b>Ốp gạch thẻ nung đỏ</b> mặt tường ban công, mép sàn, tường bên và trụ cổng; cửa chia ô nhỏ khung đen. Ấm, có chất. Gạch giữ nhiệt nên chiều vẫn nóng. Chi phí trung bình.', () => {
+    const bk = (x0, x1, y0, y1, z0, z1) => B(x0, x1, y0, y1, z0, z1, texMat(brick, Math.max(1, (y1 - y0) / 480), Math.max(1, (z1 - z0) / 260), { roughness: 0.85 }));
+    for (const z of [LV[2], LV[3], LV[4]]) bk(985, 1000, 0, 4020, z - 350, z);
+    bk(985, 1000, 100, 3920, LV[2], LV[2] + ST + 1200); bk(985, 1000, 100, 3920, LV[3], LV[3] + ST + 900); bk(985, 1000, 100, 3920, LV[4], ZT);
+    for (const [a, b2] of [[0, 100], [3920, 4020]]) { bk(985, 1000, a, b2, LV[2], LV[3] - 350); bk(985, 1000, a, b2, LV[3], LV[3] + ST + 2000); }
+    for (const [a, b2] of [[100, 450], [3420, 3920]]) bk(-15, 0, a, b2, LV[1], LV[1] + ST + 2600);
+    for (const [st, y0, y1] of [[2, 634, 3334], [3, 755, 3265]]) { const F = LV[st] + ST;   // song chia ô cửa
+      for (let y = y0 + 450; y < y1 - 100; y += 450) B(2395, 2405, y, y + 12, F, F + 2150, M.steel);
+      for (const z of [F + 700, F + 1500]) B(2395, 2405, y0, y1, z, z + 12, M.steel); }
+  });
+  def('10 · Ban công so le', 'khối nổi', '<b>Ban công tầng 2 nhô thêm 500 nửa trái</b>, <b>tầng 3 nhô nửa phải</b>, tạo khối lệch. Đẹp, động; <b>phải sửa kết cấu</b> (công-xôn dài hơn) nên chỉ làm khi chưa đổ bê tông. Chi phí cao.', () => {
+    for (const [st, a, b2, top] of [[2, 100, 2050, 1200], [3, 1950, 3920, 900]]) {
+      B(500, 1000, a, b2, LV[st] - 350, LV[st] + ST, M.white);
+      B(500, 610, a, b2, LV[st] + ST, LV[st] + ST + 1200, M.white);
+      for (const y of [a, b2 - 100]) B(500, 1000, y, y + 100, LV[st] + ST, LV[st] + ST + 1200, M.white);
+    }
+  });
+  // UI
+  const box2 = document.querySelector('#lyr .fac'); let cur2 = +(localStorage.getItem('facade') || 0), timer = null;
+  box2.innerHTML = `<div class="btns"><button data-fv="0">Nhìn chính diện</button><button data-fv="1">Nhìn xéo</button><button data-fsun>Nắng 16:00 · 21/6</button><button data-fplay>▶ Lần lượt</button></div>
+    <div class="desc" data-fdesc></div><div class="grid">${FAC.map((o, i) => `<button data-fac="${i}">${o.name}<small>${o.sub}</small></button>`).join('')}</div>
+    <div class="sub" style="margin-top:6px;color:var(--mut)">Lớp phủ minh hoạ trước mặt đứng, không sửa kết cấu. Mở tab Nắng để chỉnh giờ, ngày.</div>`;
+  const desc = box2.querySelector('[data-fdesc]');
+  const pick = i => { cur2 = i; FAC.forEach((o, k) => o.g.visible = k === i); localStorage.setItem('facade', i);
+    box2.querySelectorAll('[data-fac]').forEach(b => b.classList.toggle('on', +b.dataset.fac === i)); desc.innerHTML = `<b>${FAC[i].name}</b> · ${FAC[i].desc}`; };
+  const FV = [[[-15500, 2010, 7000], [1000, 2010, 6600]], [[-11000, 10500, 8500], [1500, 1600, 6200]]];
+  const look = k => { window.__xray?.(false); window.__camAt(...FV[k]); };
+  box2.onclick = e => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.fac !== undefined) pick(+b.dataset.fac);
+    else if (b.dataset.fv !== undefined) look(+b.dataset.fv);
+    else if (b.hasAttribute('data-fsun')) { window.__sun?.(172, 960); look(1); }
+    else if (b.hasAttribute('data-fplay')) { if (timer) { clearInterval(timer); timer = null; b.textContent = '▶ Lần lượt'; b.classList.remove('on'); }
+      else { look(1); b.textContent = '❚❚ Dừng'; b.classList.add('on'); timer = setInterval(() => pick((cur2 + 1) % FAC.length), 2500); } } };
+  document.querySelectorAll('[data-facview]').forEach(b => b.onclick = () => look(+b.dataset.facview));
+  pick(Math.min(cur2, FAC.length - 1));
+  window.__fac = pick;
 }
 // ---------------------------------------------------------------- ĐỨNG TRONG PHÒNG: tầm mắt người cao 1m65 (mắt ≈ 1 550 trên sàn hoàn thiện), 21/12/2026
 {
