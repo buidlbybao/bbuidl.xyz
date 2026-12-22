@@ -44,10 +44,32 @@ select{width:100%;padding:5px;font-size:13px;border-radius:7px;border:1px solid 
 @media (max-width:1100px){#ui{width:min(340px,calc(100vw - 20px))}#info{width:min(400px,calc(100vw - 20px));max-height:60vh}}
 #panTog{position:fixed;left:10px;bottom:12px;z-index:9;padding:8px 12px;border-radius:9px;border:1px solid #ccd;background:#fff;box-shadow:0 2px 10px #0002;font-size:13px;font-weight:600;cursor:pointer}
 body.nopan #ui,body.nopan #info{display:none!important}
+
+/* UI 22/12/2026 */
+.panel{border-radius:12px;box-shadow:0 4px 18px #0002}
+#ui{width:330px;padding:10px 14px 12px}
+#ui h1{font-size:15px;display:flex;align-items:center;gap:6px}
+#ui h1 .help{margin-left:auto;width:22px;height:22px;border-radius:50%;padding:0;font-size:12px;line-height:20px}
+#ui .intro{display:none;background:#f4f6f9;border-radius:8px;padding:7px 9px;margin:4px 0 6px}
+#ui.help-on .intro{display:block}
+#ui h3.fold-h{padding:5px 0;margin:6px 0 2px;border-top:1px solid #eef0f4}
+#ui h3.fold-h:first-of-type{border-top:0}
+#ui label{min-height:24px}
+#ui button{border-radius:8px}
+#info{max-height:calc(100vh - 20px)}
+#panTog{left:auto;right:12px;bottom:12px}
+@media (max-width:1100px){
+ #info{left:0!important;right:0!important;top:auto!important;bottom:0;width:auto!important;max-height:46vh;border-radius:14px 14px 0 0}
+ #info::before{content:'';display:block;width:40px;height:4px;border-radius:2px;background:#cfd4dc;margin:-4px auto 8px}
+ #ui{max-height:calc(100vh - 20px)}
+ body.has-info #ui{max-height:calc(54vh - 20px)}
+ #panTog{bottom:auto;top:12px}
+ #ui button,#ui select{font-size:14px;padding:7px 10px}
+}
 </style></head><body>
 <div id="ui" class="panel">
 <h1><a href="/" style="color:inherit;text-decoration:none">← Home</a> · Kết cấu 3D</h1>
-<div class="small">Kéo chuột để xoay · Cuộn để phóng to · Chuột phải để di chuyển · <b>Bấm vào cây thép</b> để xem số liệu · Đến gần một cấu kiện sẽ hiện ký hiệu thép ①②③.</div>
+<div class="small intro">Kéo chuột để xoay · Cuộn để phóng to · Chuột phải để di chuyển · <b>Bấm vào cây thép</b> để xem số liệu · Đến gần một cấu kiện sẽ hiện ký hiệu thép ①②③.</div>
 
 <h3>Chọn cấu kiện để nghiệm thu</h3>
 <select id="pick"><option value="">— Toàn công trình —</option></select>
@@ -65,8 +87,8 @@ body.nopan #ui,body.nopan #info{display:none!important}
 <button id="reset">Nhìn toàn bộ</button>
 <button id="ortho">Nhìn từ trên xuống</button>
 <button id="sum">Tổng hợp thép</button>
-<hr>
-<div class="small">Số liệu lấy từ bộ bản vẽ kết cấu Kiến Quang REV-00 (TMC, KCM, KCC, KCB, KCS, KCL). Màu cam trong bảng thông tin đánh dấu chỗ <b>bản vẽ không ghi rõ hoặc tự mâu thuẫn</b>, mô hình vẽ gần đúng ở chỗ đó, cần hỏi Kiến Quang. Vị trí nối GM-2 là đề xuất, chưa có trên bản vẽ.</div>
+<hr class="intro">
+<div class="small intro">Số liệu lấy từ bộ bản vẽ kết cấu Kiến Quang REV-00 (TMC, KCM, KCC, KCB, KCS, KCL). Màu cam trong bảng thông tin đánh dấu chỗ <b>bản vẽ không ghi rõ hoặc tự mâu thuẫn</b>, mô hình vẽ gần đúng ở chỗ đó, cần hỏi Kiến Quang. Vị trí nối GM-2 là đề xuất, chưa có trên bản vẽ.</div>
 </div>
 <div id="info" class="panel"></div>
 <div id="labels"></div>
@@ -832,5 +854,11 @@ const tmp=new THREE.Vector3();
 <script>
 (function(){const b=document.getElementById('panTog'),k='kcNoPan',set=h=>{document.body.classList.toggle('nopan',h);b.textContent=h?'☰ Hiện thông tin':'Ẩn thông tin';};
 set(localStorage.getItem(k)==='1');b.onclick=()=>{const h=!document.body.classList.contains('nopan');localStorage.setItem(k,h?'1':'0');set(h);};})();
+</script>
+<script>
+(function(){const ui=document.getElementById('ui'),h1=ui.querySelector('h1'),b=document.createElement('button');b.className='help';b.textContent='?';b.title='Hướng dẫn';
+h1.appendChild(b);b.addEventListener('click',e=>{e.stopPropagation();ui.classList.toggle('help-on');});
+const info=document.getElementById('info'),obs=()=>document.body.classList.toggle('has-info',getComputedStyle(info).display!=='none');
+new MutationObserver(obs).observe(info,{attributes:true,attributeFilter:['style','class']});obs();})();
 </script>
 </body></html>

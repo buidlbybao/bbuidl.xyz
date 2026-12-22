@@ -58,8 +58,24 @@
   #lyr .fac .grid button small { display:block; color:inherit; opacity:.7; font-size:10.5px; }
   #lyr .fac .desc { margin:8px 0 4px; padding:7px 9px; background:#f6f3ee; border-radius:7px; line-height:1.45; }
   @media (pointer:coarse) { #lyr button { padding:5px 9px; font-size:12.5px; } #lyr .tabs button { padding:9px 2px 8px; font-size:13px; } #lyr { width:350px; } }
+  /* UI 22/12/2026 */
+  #lyr { width:340px; font-size:13px; padding:8px 12px 12px; box-shadow:0 4px 18px rgba(0,0,0,.08); }
+  #lyr h3 { font-size:14px; padding:2px 0 4px; }
+  #lyr .row .n { display:none; }
+  #lyr .row { min-height:26px; }
+  #lyr .row.rm { padding-left:24px; }
+  #lyr .row.fl { margin-top:4px; padding-top:5px; }
+  #lyr .row .chev { border:0; background:none; width:20px; padding:0; font-size:12px; color:var(--mut); }
+  @media (hover:hover) { #lyr .row .v button { opacity:0; transition:opacity .12s; } #lyr .row:hover .v button { opacity:1; } }
+  #lyr .seg { display:flex; margin:8px 0 6px; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  #lyr .seg button { flex:1; border:0; border-radius:0; border-right:1px solid var(--line); padding:6px 0; background:#fff; }
+  #lyr .seg button:last-child { border-right:0; }
+  #lyr .pane > .btns:first-child { margin-top:10px; }
+  #hint { left:auto; right:12px; text-align:right; max-width:50%; transition:opacity .4s; pointer-events:none; }
+  #hint.gone { opacity:0; }
+  @media (max-width:1100px) { #hint { display:none; } #lyr { max-height:62%; } }
   #lyr .row.fl { margin-top:6px; border-top:1px solid var(--line); padding-top:6px; }
-  #lyr .row.rm { padding-left:18px; }
+  #lyr .row.rm { padding-left:24px; }
   #lyr .row .n { color:var(--mut); font-size:10.5px; }
   #lyr .row .v { display:flex; gap:3px; } #lyr .row .v button { padding:1px 5px; font-size:10.5px; }
   #lyr .mat { display:flex; align-items:center; gap:4px; margin:3px 0; } #lyr .mat span { width:52px; color:var(--mut); }
@@ -1856,6 +1872,13 @@ const ZONES = [
     for (const [t, fn] of extra) { const bt = document.createElement('button'); bt.textContent = t; bt.onclick = fn; d.querySelector('.v').appendChild(bt); }
     zl.appendChild(d);
   };
+  {   // chọn nhanh tầng (21/12/2026)
+    const q = document.createElement('div'); q.className = 'seg';
+    q.innerHTML = '<button data-qf="all">Cả nhà</button>' + ZONES.map(([f, ft]) => `<button data-qf="${f}">${ft.replace('Tầng ', 'T').replace('Tum, mái', 'Tum')}</button>`).join('');
+    q.onclick = e => { const b = e.target.closest('[data-qf]'); if (!b) return; const k = b.dataset.qf;
+      if (k === 'all') Object.keys(zoneOn).forEach(z => zoneOn[z] = true); else only(floorKeys(k)); upd(); };
+    zl.before(q);
+  }
   for (const [f, ft, rooms] of ZONES) {
     const keys = floorKeys(f);
     row('fl', `<input type="checkbox" data-fl="${f}"> <b>${ft}</b>`, (e) => { keys.forEach(k => zoneOn[k] = e.target.checked); upd(); }, [['chỉ', () => only(keys)]]);
@@ -1863,7 +1886,15 @@ const ZONES = [
       const ex = [['chỉ', () => only([k, f + '-chung'])]];
       for (const [c, lbl] of VIEWS[k] || []) ex.push(['👁 ' + lbl, () => { only(keys); cam(c); }]);
       row('rm', `<input type="checkbox" data-z="${k}"> ${t} <span class="n">${cnt(o => o.userData.zone === k)}</span>`, (e) => { zoneOn[k] = e.target.checked; upd(); }, ex);
+      zl.lastChild.dataset.of = f;
     }
+  }
+  {   // tầng thu gọn: bấm ▸ để xổ danh sách phòng
+    const op = JSON.parse(localStorage.getItem('tknt-flopen') || '{}');
+    zl.querySelectorAll('.row.fl').forEach(r => { const f = r.querySelector('[data-fl]').dataset.fl, t = document.createElement('button');
+      t.className = 'chev'; r.prepend(t);
+      const set = o => { r.classList.toggle('open', o); t.textContent = o ? '▾' : '▸'; zl.querySelectorAll(`[data-of="${f}"]`).forEach(x => x.style.display = o ? '' : 'none'); };
+      set(!!op[f]); t.onclick = () => { op[f] = !r.classList.contains('open'); localStorage.setItem('tknt-flopen', JSON.stringify(op)); set(op[f]); }; });
   }
   box.querySelectorAll('[data-view]').forEach(b => b.onclick = () => cam(b.dataset.view));
   const all = (v) => { Object.keys(fnOn).forEach(k => fnOn[k] = v); Object.keys(zoneOn).forEach(k => zoneOn[k] = v); };
@@ -2475,9 +2506,9 @@ view.appendChild(dimR.domElement); window.__dimR = dimR; { const r = view.getBou
   const look = k => { if (document.body.classList.contains('walking')) document.querySelector('#walkBar [data-wx]')?.click();
     enter(); window.__sun?.(172, 960); window.__camAt(...FV[k]); if (first) { first = false; facShade(); } };
   window.__facView = look;
-  box2.onclick = e => { const tr = e.target.closest('[data-fr]'); if (tr) { pick(+tr.dataset.fr); return; }
+  box2.onclick = e => { const tr = e.target.closest('[data-fr]'); if (tr) { const was = facMode; pick(+tr.dataset.fr); if (!was) look(1); return; }
     const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.fac !== undefined) pick(+b.dataset.fac);
+    if (b.dataset.fac !== undefined) { const was = facMode; pick(+b.dataset.fac); if (!was) look(1); }
     else if (b.dataset.fv !== undefined) look(+b.dataset.fv);
     else if (b.hasAttribute('data-fshade')) { SH.length = 0; showShade(); facShade(); }
     else if (b.hasAttribute('data-fplay')) { if (timer) { clearInterval(timer); timer = null; b.textContent = '▶ Lần lượt'; b.classList.remove('on'); }
@@ -2542,6 +2573,7 @@ view.appendChild(dimR.domElement); window.__dimR = dimR; { const r = view.getBou
   document.querySelectorAll('[data-view], #lyr .zn button').forEach(b => b.addEventListener('click', () => { if (on && !b.dataset.wk) exit(); }, true));
   window.__walk = enter;
 }
+{ const h = document.getElementById('hint'); renderer.domElement.addEventListener('pointerdown', () => setTimeout(() => h?.classList.add('gone'), 2500), { once: true }); }
 renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); window.__dimTick?.(); dimR.render(scene, camera); });
 </script>
 </body>
