@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kết cấu 3D – thép theo bản vẽ Kiến Quang</title>
 <style>
 body{margin:0;font-family:-apple-system,Helvetica,Arial,sans-serif;background:#eef0f3;overflow:hidden}
@@ -65,6 +65,33 @@ body.nopan #ui,body.nopan #info{display:none!important}
  body.has-info #ui{max-height:calc(54vh - 20px)}
  #panTog{bottom:auto;top:12px}
  #ui button,#ui select{font-size:14px;padding:7px 10px}
+}
+/* HIG 22/12/2026 */
+#ui{color:#1d1d1f;font-size:13.5px;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left))}
+#ui h3.fold-h{font-size:13px;font-weight:600;color:#1d1d1f}
+#floors,#layers{background:#f5f5f7;border-radius:12px;padding:4px 10px;margin:4px 0 6px}
+#floors label,#layers label{border-bottom:1px solid #e5e5ea;margin:0;padding:4px 0}
+#floors label:last-child{border-bottom:0}
+#ui input[type=checkbox]{appearance:none;-webkit-appearance:none;width:34px;height:20px;border-radius:10px;background:#d1d1d6;position:relative;flex:none;margin:0 4px 0 0;cursor:pointer}
+#ui input[type=checkbox]::after{content:'';position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0004;transition:transform .15s}
+#ui input[type=checkbox]:checked{background:#34c759}
+#ui input[type=checkbox]:checked::after{transform:translateX(14px)}
+#ui button.on{background:#0071e3;border-color:#0071e3}
+#ui select{border-radius:9px;background:#f5f5f7;border:1px solid #e5e5ea}
+#panTog{top:auto;bottom:max(12px,env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right))}
+@media (max-width:1100px){#panTog{bottom:auto;top:max(12px,env(safe-area-inset-top))}}
+@media (pointer:coarse){
+ #ui{font-size:15px;width:min(360px,calc(100vw - 20px))}
+ #ui label{min-height:44px}
+ #ui button,#ui select{min-height:44px;font-size:14px}
+ #ui h3.fold-h{min-height:40px;display:flex;align-items:center}
+ #ui input[type=checkbox]{width:44px;height:26px;border-radius:13px}
+ #ui input[type=checkbox]::after{width:22px;height:22px}
+ #ui input[type=checkbox]:checked::after{transform:translateX(18px)}
+ #ui h1 .help{width:36px;height:36px;font-size:15px}
+ #info .x{font-size:24px;padding:8px;margin:-8px -6px 0 0}
+ #panTog{min-height:44px}
+ #layers .cols2{grid-template-columns:1fr!important;display:grid}
 }
 </style></head><body>
 <div id="ui" class="panel">
