@@ -50,6 +50,15 @@
   #walkBar button.on { background:#ffd9a0; color:#222; }
   #walkBar [data-wn] { text-align:center; line-height:1.25; min-width:130px; } #walkBar small { opacity:.75; } #walkBar [data-wstep] { font-size:18px; }
   body.walking #hint { display:none; }
+  #lyr .sty .g { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }
+  #lyr .sty .g button { text-align:left; padding:0; border-radius:12px; overflow:hidden; background:#fff; border:1px solid var(--line); line-height:1.25; }
+  #lyr .sty .g button.on { outline:2px solid #0071e3; background:#fff; color:inherit; border-color:transparent; }
+  #lyr .sty .g img { display:block; width:100%; aspect-ratio:3/2; object-fit:cover; background:#e8e4dc; }
+  #lyr .sty .g b { display:block; padding:6px 8px 0; font-size:13px; } #lyr .sty .g small { display:block; padding:0 8px 5px; font-size:11.5px; color:#6e6e73; }
+  #lyr .sty .sw { display:flex; width:100%; height:8px; min-width:0; margin:0; border:0; border-radius:0; } #lyr .sty .sw i { flex:1; }
+  #lyr .sty .d { margin:8px 0 2px; padding:9px 11px; background:#f5f5f7; border-radius:12px; line-height:1.45; }
+  #lyr .sty .go { display:flex; gap:6px; margin-top:7px; flex-wrap:wrap; }
+  #styLoad { position:absolute; inset:0; z-index:9; display:none; align-items:center; justify-content:center; background:rgba(236,232,225,.94); font-size:15px; color:#444; } #styLoad.on { display:flex; }
   #matCard { position:absolute; right:12px; bottom:84px; z-index:5; display:none; width:300px; max-height:62%; overflow:auto; background:rgba(255,255,255,.96); border-radius:14px; box-shadow:0 6px 24px rgba(0,0,0,.18); padding:12px 14px; font-size:12.5px; line-height:1.4; color:#1d1d1f; }
   body.walking #matCard.on { display:block; }
   #matCard b.t { font-size:14px; display:block; } #matCard .st { color:#6e6e73; margin-bottom:8px; }
@@ -147,13 +156,14 @@
 <div id="view">
   <div id="lyr"><h3>Bảng điều khiển <span>▾</span></h3>
     <div class="body">
-      <div class="tabs"><button data-tab="view"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg><span>Góc nhìn</span></button><button data-tab="fac"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h6M9 11h6M9 15h6"/></svg><span>Mặt tiền</span></button><button data-tab="show"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Ẩn / hiện</span></button><button data-tab="disp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></svg><span>Hiển thị</span></button><button data-tab="sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Nắng</span></button></div>
+      <div class="tabs"><button data-tab="view"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg><span>Góc nhìn</span></button><button data-tab="sty"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12V9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M3 12h2v3h14v-3h2v6H3z"/><path d="M5 18v2M19 18v2"/></svg><span>Nội thất</span></button><button data-tab="fac"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h6M9 11h6M9 15h6"/></svg><span>Mặt tiền</span></button><button data-tab="show"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Ẩn / hiện</span></button><button data-tab="disp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></svg><span>Hiển thị</span></button><button data-tab="sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Nắng</span></button></div>
       <div class="pane" data-pane="view">
       <h4>Toàn nhà</h4>
       <div class="btns"><button data-view="tren">Nhìn từ trên</button><button data-view="ben">Cắt dọc (phía trục A)</button><button data-facview="0">Mặt tiền chính diện</button><button data-facview="1">Mặt tiền xéo</button></div>
       <h4>Đứng trong phòng · tầm mắt 1m65</h4>
       <div class="walk"></div>
       </div>
+      <div class="pane" data-pane="sty"><div class="sty"></div></div>
       <div class="pane" data-pane="fac"><div class="fac"></div></div>
       <div class="pane" data-pane="show">
       <div class="btns"><button data-all>Hiện hết</button><button data-only-shell>Chỉ kết cấu + thang</button><button data-mep>Xem điện, đèn</button></div>
@@ -191,6 +201,7 @@
   <button id="asideTog">Thông tin ▸</button>
   <div id="walkBar"><button data-wstep="-1" aria-label="Góc trước">‹</button><span data-wn></span><button data-wstep="1" aria-label="Góc sau">›</button><button data-wmat>Vật liệu</button><button data-wnight>Buổi tối</button><button data-wx>✕ Thoát</button></div>
   <div id="fchip"><span data-ft></span><button data-fx aria-label="Bỏ lọc">✕</button></div>
+  <div id="styLoad">Đang dựng kiểu nội thất…</div>
   <div id="matCard"></div>
   <div id="meas"></div>
   <div id="hint">Kéo để xoay · cuộn để phóng to · chuột phải để dời · giữ lâu một dòng ở tab Ẩn / hiện để xem riêng mục đó</div>
@@ -1416,24 +1427,27 @@ cur = G[3];
 const K = { VIEWS: [], SPECS: [], LIGHTS: [], id: '' };
 {
   let seed = 7; const r01 = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  // kiểu nội thất: K.map = { '#hex cũ': '#hex mới' } áp cho mọi phòng gốc; K.mapOn tắt khi chạy phòng riêng của kiểu
+  K.map = {}; K.mapOn = false; const cm = K.cm = h => (K.mapOn && typeof h === 'string' && K.map[h.toLowerCase()]) || h;
   K.begin = id => { K.id = id; seed = 101 + parseInt(id, 10) * 977; };
   const R = K.R = (a = 0, b = 1) => a + r01() * (b - a);
   // ---- texture canvas; kích thước ô mẫu tính bằng mm (UV của K.box / K.uv là mm)
   const cvs = K.cvs = (w, h = w) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
   const tx = K.tx = (c, tw, th = tw, srgb = true) => { const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / tw, 1 / th); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
-  const std = K.std = o => new THREE.MeshStandardMaterial(o), phy = K.phy = o => new THREE.MeshPhysicalMaterial(o);
+  const mo = o => o && o.color ? { ...o, color: cm(o.color) } : o, std = K.std = o => new THREE.MeshStandardMaterial(mo(o)), phy = K.phy = o => new THREE.MeshPhysicalMaterial(mo(o));
   const memo = {}; const M = K.M = {};
-  const lazy = (k, f) => Object.defineProperty(M, k, { get: () => memo[k] ??= f(), enumerable: true });
+  const lazy = (k, f) => Object.defineProperty(M, k, { get: () => { if (memo[k]) return memo[k]; const o = K.mapOn; K.mapOn = true; try { return memo[k] = f(); } finally { K.mapOn = o; } }, enumerable: true, configurable: true });
+  K.setM = (k, f) => { delete memo[k]; Object.defineProperty(M, k, { get: () => { if (memo[k]) return memo[k]; const o = K.mapOn; K.mapOn = false; try { return memo[k] = f(); } finally { K.mapOn = o; } }, enumerable: true, configurable: true }); };   // thay hẳn một vật liệu chung
   const speck = K.speck = (g, w, h, n, a, s0 = 1, s1 = 2.5) => { for (let i = 0; i < n; i++) { g.fillStyle = r01() < 0.5 ? `rgba(0,0,0,${R(0, a)})` : `rgba(255,255,255,${R(0, a)})`; const s = R(s0, s1); g.fillRect(R(0, w), R(0, h), s, s); } };
   const blot = K.blot = (g, w, h, n, a, r0, r1) => { for (let i = 0; i < n; i++) { const x = R(0, w), y = R(0, h), r = R(r0, r1), k = r01() < 0.5 ? '0,0,0' : '255,255,255', al = R(0, a);
     for (const dx of [-w, 0, w]) for (const dy of [-h, 0, h]) { const q = g.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, r); q.addColorStop(0, `rgba(${k},${al})`); q.addColorStop(1, `rgba(${k},0)`); g.fillStyle = q; g.fillRect(x + dx - r, y + dy - r, 2 * r, 2 * r); } } };
   let stu, stuB; const stucco = () => { if (!stu) { const c = cvs(512), g = c.getContext('2d'), b = cvs(512), q = b.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 512, 512); blot(g, 512, 512, 24, 0.035, 60, 180); q.fillStyle = '#808080'; q.fillRect(0, 0, 512, 512); speck(q, 512, 512, 14000, 0.22, 1, 2.4); stu = tx(c, 1800); stuB = tx(b, 420, 420, false); } return [stu, stuB]; };
   // sơn tường: K.paint('#hex')
-  const pc = {}; K.paintMat = hex => pc[hex] ??= (() => { const [m, b] = stucco(); return std({ color: hex, map: m, bumpMap: b, bumpScale: 0.35, roughness: 0.94 }); })();
+  const pc = {}; K.paintMat = h0 => { const hex = cm(h0); return pc[hex] ??= (() => { const [m, b] = stucco(); return std({ color: hex, map: m, bumpMap: b, bumpScale: 0.35, roughness: 0.94 }); })(); };
   // vữa khoáng / microcement: loang mây rõ hơn
-  const mc = {}; K.mineral = hex => mc[hex] ??= (() => { const c = cvs(1024), g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 1024, 1024); blot(g, 1024, 1024, 60, 0.09, 60, 320); speck(g, 1024, 1024, 9000, 0.05); return std({ color: hex, map: tx(c, 2600), bumpMap: stucco()[1], bumpScale: 0.5, roughness: 0.82 }); })();
+  const mc = {}; K.mineral = h0 => { const hex = cm(h0); return mc[hex] ??= (() => { const c = cvs(1024), g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 1024, 1024); blot(g, 1024, 1024, 60, 0.09, 60, 320); speck(g, 1024, 1024, 9000, 0.05); return std({ color: hex, map: tx(c, 2600), bumpMap: stucco()[1], bumpScale: 0.5, roughness: 0.82 }); })(); };
   // gạch: w × h mm, ron; style: 'stone' vân đá vôi | 'terrazzo' | 'plain' | 'glaze' men thủ công
-  K.tile = ({ w = 600, h = 600, joint = 2, base = '#d8cebd', grout = '#b9ad9b', vary = 0.03, style = 'stone', chips = ['#8a7a66', '#efe8dc', '#5f5a52'], stagger = 0, nx = 3, ny = 3, rough, scale = 0.5 }) => {
+  K.tile = ({ w = 600, h = 600, joint = 2, base = '#d8cebd', grout = '#b9ad9b', vary = 0.03, style = 'stone', chips = ['#8a7a66', '#efe8dc', '#5f5a52'], stagger = 0, nx = 3, ny = 3, rough, scale = 0.5 }) => { base = cm(base); grout = cm(grout); chips = chips.map(cm);
     const sc = Math.min(scale, 1536 / (w * nx), 1536 / (h * ny)), W = Math.round(w * nx * sc), H = Math.round(h * ny * sc), c = cvs(W, H), b = cvs(W, H), g = c.getContext('2d'), q = b.getContext('2d'), tw = W / nx, th = H / ny, j = Math.max(1, joint * sc);
     g.fillStyle = grout; g.fillRect(0, 0, W, H); q.fillStyle = '#3a3a3a'; q.fillRect(0, 0, W, H);
     for (let r = 0; r < ny; r++) { const off = (r % 2) * stagger * tw; for (let i = -1; i < nx; i++) { const x = i * tw + off, y = r * th; if (off === 0 && i < 0) continue; const col = new THREE.Color(base).offsetHSL(R(-0.006, 0.006), R(-0.03, 0.03), R(-vary, vary)); g.save(); g.beginPath(); g.rect(x + j / 2, y + j / 2, tw - j, th - j); g.clip(); g.fillStyle = '#' + col.getHexString(); g.fillRect(x, y, tw, th);
@@ -1443,15 +1457,15 @@ const K = { VIEWS: [], SPECS: [], LIGHTS: [], id: '' };
       g.restore(); const v = style === 'glaze' ? Math.round(R(190, 230)) : 210; q.fillStyle = `rgb(${v},${v},${v})`; q.fillRect(x + j / 2, y + j / 2, tw - j, th - j); } }
     speck(g, W, H, W * H / 90, 0.05, 1, 2); return std({ map: tx(c, w * nx, h * ny), bumpMap: tx(b, w * nx, h * ny, false), bumpScale: style === 'glaze' ? 1.4 : 0.7, roughness: rough ?? (style === 'glaze' ? 0.22 : style === 'terrazzo' ? 0.45 : 0.55) }); };
   // sàn gỗ / ván: ván dọc theo trục U (x với mặt sàn)
-  K.planks = ({ w = 180, len = 1220, n = 6, base = '#c9a77c', dark = '#7a5636', rough = 0.55, joint = 1.5 }) => { const W = 1536, H = 768, c = cvs(W, H), b = cvs(W, H), g = c.getContext('2d'), q = b.getContext('2d'), ph = H / n, L = W / 2; q.fillStyle = '#c8c8c8'; q.fillRect(0, 0, W, H);
+  K.planks = ({ w = 180, len = 1220, n = 6, base = '#c9a77c', dark = '#7a5636', rough = 0.55, joint = 1.5 }) => { base = cm(base); dark = cm(dark); const W = 1536, H = 768, c = cvs(W, H), b = cvs(W, H), g = c.getContext('2d'), q = b.getContext('2d'), ph = H / n, L = W / 2; q.fillStyle = '#c8c8c8'; q.fillRect(0, 0, W, H);
     for (let r = 0; r < n; r++) { const off = -((r * 0.37) % 1) * L; for (let i = 0; i < 4; i++) { const x = off + i * L, y = r * ph, id = (i % 2) + r * 2, sv = seed; seed = 5000 + id * 131; const col = new THREE.Color(base).offsetHSL(R(-0.008, 0.008), R(-0.04, 0.04), R(-0.045, 0.045)); g.save(); g.beginPath(); g.rect(x, y, L, ph); g.clip(); g.fillStyle = '#' + col.getHexString(); g.fillRect(x, y, L, ph);
       for (let k = 0; k < 26; k++) { g.strokeStyle = dark; g.globalAlpha = R(0.03, 0.16); g.lineWidth = R(0.5, 2.2); const y0 = y + R(0, ph), f = R(90, 240), a = R(1, 6), p0 = R(0, 6); g.beginPath(); for (let xx = 0; xx <= L; xx += 14) g.lineTo(x + xx, y0 + Math.sin(xx / f + p0) * a); g.stroke(); }
       g.restore(); g.globalAlpha = 1; g.fillStyle = 'rgba(50,32,18,.45)'; g.fillRect(x, y, joint, ph); q.fillStyle = '#404040'; q.fillRect(x, y, joint, ph); seed = sv; } g.fillStyle = 'rgba(50,32,18,.4)'; g.fillRect(0, r * ph, W, joint); q.fillStyle = '#404040'; q.fillRect(0, r * ph, W, joint); }
     return std({ map: tx(c, len * 2, w * n), bumpMap: tx(b, len * 2, w * n, false), bumpScale: 0.6, roughness: rough }); };
   // vải dệt: K.fabric('#hex', cỡ sợi mm)
-  const fc = {}; K.fabric = (hex, t = 26) => fc[hex + t] ??= (() => { const c = cvs(128), g = c.getContext('2d'), b = cvs(128), q = b.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 128, 128); for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) { const v = (x + y) % 2, k = v ? R(225, 255) : R(196, 232); g.fillStyle = `rgb(${k},${k},${k})`; g.fillRect(x * 4, y * 4, 4, 4); const z = v ? 210 : 110; q.fillStyle = `rgb(${z},${z},${z})`; q.fillRect(x * 4, y * 4, 4, 4); } return std({ color: hex, map: tx(c, t * 4), bumpMap: tx(b, t * 4, t * 4, false), bumpScale: 0.8, roughness: 0.97 }); })();
+  const fc = {}; K.fabric = (h0, t = 26) => { const hex = cm(h0); return fc[hex + t] ??= (() => { const c = cvs(128), g = c.getContext('2d'), b = cvs(128), q = b.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 128, 128); for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) { const v = (x + y) % 2, k = v ? R(225, 255) : R(196, 232); g.fillStyle = `rgb(${k},${k},${k})`; g.fillRect(x * 4, y * 4, 4, 4); const z = v ? 210 : 110; q.fillStyle = `rgb(${z},${z},${z})`; q.fillRect(x * 4, y * 4, 4, 4); } return std({ color: hex, map: tx(c, t * 4), bumpMap: tx(b, t * 4, t * 4, false), bumpScale: 0.8, roughness: 0.97 }); })(); };
   // gỗ vân thẳng: dir 'v' vân đứng, 'h' vân ngang
-  const wc = {}; K.wood = (hex = '#5a3a26', dir = 'v', rough = 0.5) => wc[hex + dir + rough] ??= (() => { const c = cvs(512, 1024), g = c.getContext('2d'), d = '#' + new THREE.Color(hex).multiplyScalar(0.45).getHexString(); g.fillStyle = hex; g.fillRect(0, 0, 512, 1024); for (let i = 0; i < 230; i++) { g.strokeStyle = r01() < 0.75 ? d : '#ffffff'; g.globalAlpha = r01() < 0.75 ? R(0.05, 0.3) : R(0.02, 0.07); g.lineWidth = R(0.5, 2.6); const x0 = R(0, 512), f = R(90, 260), a = R(1, 9), p0 = R(0, 6); g.beginPath(); for (let y = 0; y <= 1024; y += 12) g.lineTo(x0 + Math.sin(y / f + p0) * a, y); g.stroke(); } const t = tx(c, 600, 1200); if (dir === 'h') { t.rotation = Math.PI / 2; } return std({ map: t, roughness: rough }); })();
+  const wc = {}; K.wood = (h0 = '#5a3a26', dir = 'v', rough = 0.5) => { const hex = cm(h0); return wc[hex + dir + rough] ??= (() => { const c = cvs(512, 1024), g = c.getContext('2d'), d = '#' + new THREE.Color(hex).multiplyScalar(0.45).getHexString(); g.fillStyle = hex; g.fillRect(0, 0, 512, 1024); for (let i = 0; i < 230; i++) { g.strokeStyle = r01() < 0.75 ? d : '#ffffff'; g.globalAlpha = r01() < 0.75 ? R(0.05, 0.3) : R(0.02, 0.07); g.lineWidth = R(0.5, 2.6); const x0 = R(0, 512), f = R(90, 260), a = R(1, 9), p0 = R(0, 6); g.beginPath(); for (let y = 0; y <= 1024; y += 12) g.lineTo(x0 + Math.sin(y / f + p0) * a, y); g.stroke(); } const t = tx(c, 600, 1200); if (dir === 'h') { t.rotation = Math.PI / 2; } return std({ map: t, roughness: rough }); })(); };
   // ---- BẢNG VẬT LIỆU CHUNG CỦA CẢ NHÀ
   lazy('p1', () => K.paintMat('#f1ebe0')); lazy('p2', () => K.paintMat('#faf8f3')); lazy('p3', () => K.paintMat('#d8ccba'));   // P1 trắng ấm (tường chính) · P2 trắng trần · P3 cát (mảng phụ)
   lazy('floorT1', () => K.tile({ base: '#d9cfbf', grout: '#bfb3a1' }));                                                 // G1 đá vôi ấm 600 × 600 mờ: tầng 1, sảnh, hành lang
@@ -1524,7 +1538,7 @@ const K = { VIEWS: [], SPECS: [], LIGHTS: [], id: '' };
   K.rec = (r, t, o) => { tally(r, 'den'); LREC.push({ r, t, ...o }); };   // ghi một đèn đặc biệt vào bảng mã: t = 'pendant' | 'floor' | 'table' | 'strip' | 'spot' | 'wall' …, o = { x, y, txt }
   // ---- góc đứng xem (mắt 1 550) và hồ sơ hoàn thiện
   K.view = (st, name, x, y, to) => K.VIEWS.push({ id: K.id, st, name, x, y, to });          // to = [x, y, cao so sàn?]
-  K.spec = o => K.SPECS.push({ id: K.id, ...o });
+  K.spec = o => { if (K.mapOn && K.sty) o = { ...o, palette: o.palette.map(p => { const h = K.map[p[1].toLowerCase()]; return h ? [K.names?.[h.toLowerCase()] || p[0], h, p[2]] : p; }), note: `<b>Kiểu ${K.sty.name}:</b> phòng này giữ bố cục và đồ của bản Gốc, đổi màu và vật liệu theo bảng màu ở trên; tên màu trong bảng dưới là của bản Gốc.<br>` + (o.note || '') }; K.SPECS.push({ id: K.id, ...o }); };
 }
 
 LAYER = 'bancong';
@@ -1832,8 +1846,15 @@ const LREC = [];   // bản ghi đèn, công tắc để lập bảng mã (21/12
   }
   K.E = { dl, cove, wl, foot, el, W, cyl2, pot, bistro, db };
 }
+// ================================================================ KIỂU NỘI THẤT (23/12/2026): nạp styles/sNN.js khi chọn
+const STYLES = [{"id": "00", "name": "Gốc · Japandi nhiệt đới", "sub": "óc chó, vải lanh, cây xanh", "desc": "Bản đang thiết kế: tường trắng ấm, gỗ óc chó, thép đen mảnh, chấm màu đất nung và ô liu.", "sw": ["#f1ebe0", "#553622", "#c9a77c", "#b9ab98", "#b0694a"]}, {"name": "Wabi-sabi", "sub": "vữa đất, travertine, lanh giặt", "desc": "Tĩnh, thô, ấm: tường đất trát tay, hốc bo tròn, gỗ tẩy trắng, đèn giấy dó. Hợp người thích ít đồ, chuộng vẻ cũ dần theo thời gian. Nhược điểm: vữa đất kỵ nước, dễ xước, cần thợ trát giỏi.", "sw": ["#ebe4d9", "#b8ab9d", "#cfc2af", "#bfaf99", "#3a352f"], "cost": "trung bình", "care": "Quét bụi khô, không lau ướt tường, dầu gỗ mỗi năm", "id": "01"}, {"name": "Đông Dương hiện đại", "sub": "gạch bông, mây, gỗ cẩm lai", "desc": "Hoài niệm mà gọn: gạch bông, chân tường xanh cổ vịt, gỗ cẩm lai, mây, sơn mài, đèn đồng. Hợp gia đình thích chất Việt có chiều sâu. Nhược điểm: phòng đậm màu, nhiều khe cần hút bụi.", "sw": ["#efe5cf", "#375648", "#4a2219", "#cfa768", "#c08a2c"], "cost": "cao", "care": "Hút bụi mây, lá sách mỗi tuần; phủ bóng gạch bông", "id": "02"}, {"name": "Bắc Âu sáng", "sub": "tần bì, len xám, xanh bụi", "desc": "Nhà trắng thoáng, gỗ nhạt chân tiện, len xám, chấm xanh bụi và vàng bơ, đèn giấy tròn to. Thân thiện, dễ dọn, hợp gia đình trẻ có con nhỏ và ngân sách vừa phải. Nhược điểm: màu sáng dễ thấy vết bẩn.", "sw": ["#f5f6f3", "#dcc7a4", "#c9cbcb", "#8fa6b4", "#ecca7e"], "cost": "trung bình", "care": "lau tường, giặt vỏ nệm định kỳ, dầu sáp gỗ mỗi năm", "id": "03"}, {"name": "Mid-century Retro", "sub": "teak, két, mù tạt, terrazzo", "desc": "Vui, ấm, tự tin như nhà phố thập niên 60: đồ teak chân vót, mảng tường mù tạt và xanh két, đèn sputnik, terrazzo hạt to. Hợp gia đình trẻ thích màu và đồ có cá tính. Nhược điểm: màu đậm dễ chán, khó thay từng món.", "sw": ["#cf9136", "#2f6f70", "#a5683c", "#cb612c", "#f4ead8"], "cost": "trung bình", "care": "lau dầu teak 6 tháng/lần, chống thấm terrazzo", "id": "04"}, {"name": "Sang trọng tối", "sub": "đá sẫm, gỗ hun khói, da cognac", "desc": "Êm và kín như phòng khách sạn: đá sẫm vân đối xứng, khuynh diệp hun khói, kính sọc đồng, nhung và da trong vỏ trần sàn sáng. Hợp người thích tối ấm, tiếp khách buổi tối. Nhược điểm: đắt, dễ lộ bụi và vân tay.", "sw": ["#cbc1b4", "#54473e", "#322d2a", "#74503a", "#b89d74"], "cost": "cao", "care": "Lau khô mỗi tuần; dưỡng da, chải nhung định kỳ", "id": "05"}, {"name": "Kem bo cong", "sub": "bouclé, sồi sáng, da caramel", "desc": "Êm, sáng, ăn ảnh: tường cong, vòm tròn, bouclé, sồi sáng, vi xi măng liền, chút caramel. Hợp gia đình trẻ thích phong cách Hàn. Nhược điểm chính: đồ màu kem dễ bám bẩn, thi công góc cong cần thợ khéo.", "sw": ["#ebe1d1", "#efe6d7", "#d9c8ad", "#cfab7d", "#a67b56"], "cost": "trung bình", "care": "hút bụi bouclé hằng tuần, thấm ngay vết bẩn", "id": "06"}, {"name": "Công nghiệp Loft", "sub": "Gạch đỏ, bê tông, da, thép", "desc": "Chất xưởng cũ nhưng ấm: gạch đỏ, bê tông, sàn xi măng mài, thép đen, gỗ già và da cognac. Hợp người thích đồ mộc, có dấu thời gian. Nhược điểm: tông trầm, cần đủ đèn; gạch và thép dễ bám bụi.", "sw": ["#a8a298", "#8a4f39", "#7d4a2a", "#30494c", "#211f1e"], "cost": "cao", "care": "Hút bụi gạch hằng tháng, dưỡng da 6 tháng/lần", "id": "07"}, {"name": "Địa Trung Hải", "sub": "vôi trắng, đất nung, xanh biển", "desc": "Tươi sáng như nhà nghỉ ven biển: tường vôi khoét vòm, sàn đất nung, cửa chớp xanh, gạch vẽ tay, mây và sắt rèn. Hợp nhà thích nắng, mộc mạc, nhiều màu. Nhược điểm: sàn, nan chớp và hốc tường cần chăm hơn đồ phẳng.", "sw": ["#f6f1e6", "#bd8262", "#4a7a96", "#b98f62", "#dfb03a"], "cost": "trung bình", "care": "Phủ chống thấm sàn 2–3 năm/lần, hút bụi nan chớp", "id": "08"}, {"name": "Art Deco đương đại", "sub": "nhung, đồng, đá đen trắng", "desc": "Quyến rũ, tươi sáng: vách hồng phấn và xanh ngọc, mô-típ quạt, vỏ sò, nhung múi, chỉ đồng, đá đen trắng. Hợp gia đình thích cá tính, hay tiếp khách. Nhược điểm: nhiều chi tiết, thi công kỹ và tốn công lau bụi.", "sw": ["#f1ddd2", "#7f9c9c", "#41696c", "#c08c82", "#c99a4e"], "cost": "cao", "care": "Hút bụi nhung mỗi tuần, lau đồng bằng khăn khô", "id": "09"}, {"name": "Nghỉ dưỡng nhiệt đới", "sub": "tre đan, đá xanh, lá chuối", "desc": "Cảm giác villa Bali: trần tre đan, gỗ teak mật ong, đá xanh, tranh lá chuối, giường màn rủ, chấm đỏ dâm bụt. Hợp người yêu cây và không khí nghỉ dưỡng. Nhược điểm: nhiều đồ đan, bám bụi và cần chống ẩm.", "sw": ["#f4ecdb", "#a9743c", "#6f9482", "#2c5b41", "#d9553d"], "cost": "cao", "care": "hút bụi đồ đan mỗi tuần, tưới cây, chống mối ẩm", "id": "10"}]; let STY = null;
+{ const q = new URLSearchParams(location.search).get('style'), id = q ?? localStorage.getItem('style') ?? '00';
+  if (/^\d\d$/.test(id) && id !== '00') try { const r = await fetch('styles/s' + id + '.js?v=2612231030'); if (!r.ok) throw new Error('HTTP ' + r.status); STY = eval('(' + (await r.text()) + ')\n//# sourceURL=s' + id + '.js'); STY.id = id; K.sty = STY; STY.rooms ??= {};
+    for (const t of await Promise.all(['a', 'b'].map(x => fetch('styles/s' + id + x + '.js?v=2612231030').then(r => r.ok ? r.text().then(c => [x, c]) : null).catch(() => null)))) if (t) try { Object.assign(STY.rooms, eval('(' + t[1] + ')\n//# sourceURL=s' + id + t[0] + '.js')); } catch (e) { console.error('STYLE ' + id + t[0], e.stack || e); }
+    K.map = Object.fromEntries(Object.entries(STY.map || {}).map(([a, b]) => [a.toLowerCase(), b])); K.names = Object.fromEntries(Object.entries(STY.names || {}).map(([a, b]) => [a.toLowerCase(), b])); STY.theme?.(); } catch (e) { console.error('STYLE ' + id, e.stack || e); STY = null; K.map = {}; K.sty = null; } }
+const runRoom = (id, own) => { const c = cur, l = LAYER; K.begin(id); const f = STY?.rooms?.[id]; K.mapOn = !f; try { (f || own)(); } catch (e) { console.error('ROOM ' + id, e.stack || e); } cur = c; LAYER = l; K.mapOn = false; };
 // ================================================================ 12 KHU, mỗi khu một file nguồn trong rooms/ (23/12/2026)
-{ const _c = cur, _l = LAYER; K.begin('01');
+runRoom('01', () => {
 // ZONE 01 · KHU XE, CỔNG (T1, x 0 → 5 300, y 100 → 3 920) · màu nhấn ô liu than #5F6355
 // Bố trí: trục B 3 xe đỗ chéo 75° (x 1 060 → 3 420), chừa x 3 420 → 4 550 trống trước tủ điện + sạc EV.
 // Trục A: chậu cây (sân trời) → ổ cắm → hốc áo mưa (x 2 760 → 3 260) → ghế + kệ nón (3 300 → 4 480) → tủ giày + gương (4 500 → 5 300).
@@ -2101,8 +2122,8 @@ K.spec({ title: 'Hồ sơ · Khu xe, cổng', style: 'Mái đón óc chó gập 
     ['Mức chi phí', 'Trung bình (ước tính); phần cao nhất là mái đón nan và vách óc chó.']],
   note: 'Cánh cửa chính phía trục A khi mở 90° nằm sát trước tủ giày (cách mặt tủ ≈ 40): hằng ngày nên mở cặp cánh phía trục B, tủ giày vẫn dùng được. Kích thước cần đo lại tại hiện trường.' });
 
-cur = _c; LAYER = _l; }
-{ const _c = cur, _l = LAYER; K.begin('02');
+});
+runRoom('02', () => {
 // ================= 02 · PHÒNG KHÁCH TẦNG 1 (x 5 400 → 8 120, y 100 → 3 920) =================
 // Bố cục (mm): sofa x 5 760 → 7 760, y 2 890 → 3 790 tựa vách lam trục B · bàn trà x 5 880 → 7 000, y 1 960 → 2 580 · ghế thư giãn tâm (7 595, 2 080)
 // TV 75" x 6 035 → 7 715 trên tường trục A, kệ treo x 5 990 → 7 780, sâu 305 · bàn thờ x 5 422 → 5 902, y 230 → 600 · lối đi trống y 600 → 1 720.
@@ -2406,8 +2427,8 @@ K.spec({
   replaces: ['Phòng khách tầng 1'],
 });
 
-cur = _c; LAYER = _l; }
-{ const _c = cur, _l = LAYER; K.begin('03');
+});
+runRoom('03', () => {
 // ================================================================ 03 · BẾP TẦNG 1 (23/12/2026): nâng hoàn thiện, giữ nguyên bố trí tủ và thiết bị
 cur = G[1]; LAYER = 'bep';
 const F = K.F(1), CL = K.CL(1), M = K.M, nc = { cast: false };
@@ -2600,8 +2621,8 @@ K.spec({ title: 'Hồ sơ · Bếp tầng 1', style: 'Gỗ óc chó trầm ôm m
   note: 'Ke kệ đứng và kệ treo phải bắt vào tường gạch bằng tắc kê thép. Rèm cửa sổ cách mép bếp từ ≈ 160: chỉ dùng vải chống cháy, cuốn lên khi nấu.',
   replaces: ['Bếp · vật liệu, thiết bị, đèn'] });
 
-cur = _c; LAYER = _l; }
-{ const _c = cur, _l = LAYER; K.begin('04');
+});
+runRoom('04', () => {
 // ================================================================ ZONE 04 · CẦU THANG, TẦNG 1 → TUM (x 8 120 → 10 970, y 100 → 3 920)
 // Ý: một mảng vữa khoáng vàng đất chạy liền 13 m trên tường trục B, chùm đèn gốm thả từ giếng trời xuống tầng 1.
 // Lòng thang trống thật: x 9 080 → 10 010, y 1 275 → 2 960 (giữa các tay vịn). Mép chao đèn nằm trong x 9 261 → 9 829, y 1 536 → 2 744, cách tay vịn ≥ 185.
@@ -2853,8 +2874,8 @@ K.spec({ title: 'Hồ sơ · Cầu thang', style: 'Một mảng vữa khoáng v�
   note: 'Khung treo bắt vào dầm bê tông, có cáp an toàn độc lập; kỹ sư kiểm tải và vị trí khoan. Giàn giáo lòng thang nên dùng một lần cho cả trần, vữa, kính và đèn. Tranh che tủ điện phải mở được 90°, có nhãn "Tủ điện". Mái kính giếng trời cần bản vẽ chi tiết trước khi đặt hàng.',
   replaces: ['Tủ gầm thang tầng 1'] });
 
-cur = _c; LAYER = _l; }
-{ const _c = cur, _l = LAYER; K.begin('05');
+});
+runRoom('05', () => {
 // ================================================================ r05 · PHÒNG NGỦ 1 (T2, phía trước)
 // Bố trí (mm): rèm x 2600→2800 · mảng đầu giường tường B x 2810→5290 · giường x 2830→4490, y 1800→3820 · táp x 4560→5270
 // tủ áo tường A x 2810→4500, y 100→700 · băng ngồi treo x 4505→5295 · bàn trang điểm treo trục 3: x 5100→5396, y 1200→1980
@@ -3035,8 +3056,8 @@ K.spec({ title: 'Hồ sơ · Phòng ngủ 1', style: 'Vách óc chó và mảng 
     ['Bảo trì · chi phí', 'Hút bụi mây, vải 2 tuần/lần; giặt voan 3 tháng/lần; không lau ướt óc chó. Mức chi phí ước tính: trung bình – cao (vách óc chó và tủ là phần lớn nhất).'] ],
   note: 'Phần cần thợ kiểm tra: đầu lanh tô LT-600E đang nhô 100 vào phòng tại y 2 695 → 2 795, cao ≈ +2 180. Hồ sơ này bọc nó thành hộp rọi tranh, không đục cắt kết cấu. Điểm cấp điện điều hoà dời từ tường A sang tường B, cùng x ≈ 5 000.' });
 
-cur = _c; LAYER = _l; }
-{ const _c = cur, _l = LAYER; K.begin('06');
+});
+runRoom('06', () => {
 // ===== 06 · TẦNG 2: KHỐI WC (xí, lavabo, tắm đứng, giếng trời) + HÀNH LANG. Đồng xước là kim loại duy nhất; men ngọc #6F8F86 chỉ ở gạch và gốm.
 cur = G[2]; LAYER = 'tang2';
 const F = K.F(2), CH = K.CL(2) - F, M = K.M, nc = { cast: false };          // CH = 2 870
@@ -3258,8 +3279,8 @@ K.spec({ title: 'Hồ sơ · Khối WC và hành lang tầng 2', style: 'Spa nh�
   note: '<b>An toàn điện:</b> RCBO 30 mA riêng cho WC và từng máy nước nóng, nối đẳng thế phần kim loại. Phòng tắm tới cao 2 250: thiết bị ≥ IPX5, đèn kệ 24 V SELV IP67, bộ nguồn đặt ngoài phòng tắm; khe trần IP65; đèn vườn 24 V IP67. Lavabo và phòng xí ≥ IP44, ổ máy sấy tóc có nắp. <b>Cần xác nhận trước khi thi công:</b> tâm thoát bồn cầu theo mã mua, vị trí ga vườn so với dầm, tải chậu cây, kích thước máy nước nóng so với khoang chứa, vị trí ống trong hộp gen.',
   replaces: ['Tầng 2 · phòng ngủ, WC'] });
 
-cur = _c; LAYER = _l; }
-{ const _c = cur, _l = LAYER; K.begin('07');
+});
+runRoom('07', () => {
 // ================= R07 · PHÒNG NGỦ 2 (tầng 2, sau) x 11 070 → 13 818, y 100 → 3 920
 cur = G[2]; LAYER = 'tang2';
 const st = 2, F = K.F(st), CL = K.CL(st), M = K.M, HB = 1150, YB = 3816, DROP = 90, H0 = 2870;
@@ -3493,8 +3514,8 @@ K.spec({ title: 'Hồ sơ · Phòng ngủ 2', style: 'Tổ ấm đất nung: m�
     ['Mức chi phí', 'Ước tính, chưa có báo giá: tủ áo cao · giường, bàn trung bình · sơn, trần, rèm trung bình · đồ trang trí thấp.']],
   note: 'An toàn: bậu cửa sổ cao ≈ 880 và có bàn 750 ngay dưới nên trẻ có thể trèo; cần kính dán an toàn và chốt giới hạn độ mở 100 mm. Gờ thạch cao cần đặt gỗ gia cường tại vị trí treo tủ đầu giường, đèn đọc. Tranh trên đầu giường bắt 2 vít chống lật.' });
 
-cur = _c; LAYER = _l; }
-{ const _c = cur, _l = LAYER; K.begin('08');
+});
+runRoom('08', () => {
 // ZONE 08 · BAN CÔNG T2 + T3. Dải 600 sát lan can (x 1 110 → 1 710) để trống hoàn toàn; cây dồn vào hai góc sau, đồ ngồi tựa cánh kính cố định phía trục B, cánh mở phía trục A thông thoáng.
 LAYER = 'noithat';
 const CLAY = K.std({ color: '#b5744f', roughness: 0.9, map: K.mineral('#b5744f').map }), CLAYD = K.std({ color: '#9a5f3f', roughness: 0.95 }), SOIL = K.std({ color: '#3b2c21', roughness: 1 });
@@ -3620,8 +3641,8 @@ K.spec({ title: 'Hồ sơ · Ban công tầng 2 + 3', style: 'Hai hiên nhỏ c�
   note: '<b>An toàn trẻ nhỏ:</b> bỏ các bồn cao 450 – 500 sát lan can. Mọi chậu và đồ ngồi đặt cách mặt trong lan can ≥ 600. Ghế, bàn vẫn có thể bị trẻ kéo ra để trèo: nên neo ghế dài và bàn vào chân tường, cất ghế T3 khi không dùng, khoá cửa và không để trẻ ở ban công một mình.',
   replaces: [] });
 
-cur = _c; LAYER = _l; }
-{ const _c = cur, _l = LAYER; K.begin('09');
+});
+runRoom('09', () => {
 // r09 · PHÒNG LÀM VIỆC TẦNG 3 — "Góc rêu yên tĩnh"
 // x 2600→5298, y 100→3920 + hốc vào x 5298→6250, y 100→1120 (bản vẽ 23/12/2026). Lối đi dọc tường A luôn trống; bàn tựa tường B; góc đọc tựa tường trục 3 nhìn ra ban công.
 cur = G[3]; LAYER = 'lamviec3';
@@ -3884,8 +3905,8 @@ K.spec({
   replaces: ['Phòng làm việc tầng 3'],
 });
 
-cur = _c; LAYER = _l; }
-{ const _c = cur, _l = LAYER; K.begin('10');
+});
+runRoom('10', () => {
 // T3 · WC, GIẶT SẤY, KHO KỆ, GIẾNG TRỜI, HÀNH LANG (theo bản vẽ kiến trúc 23/12/2026)
 // WC x 5398→6599, y 1220→2895 · giặt x 6699→8020, y 1120→3920 · giếng trời x 5500→6300, y 3020→3820 · hành lang x 6350→8120, y 100→1120
 cur = G[3]; LAYER = 'giat3';
@@ -4108,8 +4129,8 @@ K.spec({ title: 'Hồ sơ · WC, giặt sấy, kho kệ tầng 3', style: 'Đún
     ['Đèn, chi phí', 'Hành lang 2 downlight 7 W 3 000 K, đèn chân tường 1 W cảm biến. WC 2 downlight 7 W, LED mép hộp 2 700 K. Giặt, kho 3 downlight 7 W, LED trên gương 4 000 K. Trong WC tối thiểu IP65 gần chỗ tắm. Mức chi phí (ước tính): trung bình.']],
   note: '<b>An toàn:</b> RCBO 30 mA riêng cho WC, NL3 và máy giặt sấy; nối đẳng thế phần kim loại; ổ gần chậu có nắp che. Miệng giếng trên sân thượng có mái kính và rào lam (xem hồ sơ sân thượng). Kính các cửa sổ ra giếng dùng loại mờ, vì giếng thông thẳng xuống phòng tắm tầng 2. Đèn trong giếng cần chọn vị trí thay được từ cửa sổ kho (cánh chớp tháo bằng dụng cụ). Đo lại tại công trình trước khi đặt đồ.' });
 
-cur = _c; LAYER = _l; }
-{ const _c = cur, _l = LAYER; K.begin('11');
+});
+runRoom('11', () => {
 // PHÒNG NGỦ 3 · nơi ngủ yên: vôi khoáng xanh xám, đầu giường linen múi dọc, gờ óc chó, tủ lùa khung giấy, đèn lồng giấy
 cur = G[3]; LAYER = 'tang3';
 const F = K.F(3), CL = K.CL(3), DR = 90, HB = CL - DR - F;   // HB = đáy viền trần so với sàn (2 780)
@@ -4325,8 +4346,8 @@ K.spec({ title: 'Hồ sơ · Phòng ngủ 3', style: 'Chỗ ngủ yên như sư�
     ['Mức chi phí', 'Trung bình (ước tính); tủ áo và vách đầu giường chiếm phần lớn']],
   note: 'Điều hoà 9 000 BTU đặt trên tường A, thổi dọc lối đi, không thổi thẳng đầu giường. Đo lại hiện trạng sau khi trát rồi mới đặt đồ gỗ.', replaces: [] });
 
-cur = _c; LAYER = _l; }
-{ const _c = cur, _l = LAYER; K.begin('12');
+});
+runRoom('12', () => {
 // ================= r12 · SÂN THƯỢNG TRƯỚC + SAU (tum) =================
 cur = G[3]; LAYER = 'tum4';
 const F = K.F(4), Z = F + 10, M = K.M, R = K.R;               // Z = mặt lát hoàn thiện
@@ -4542,8 +4563,9 @@ K.spec({
   note: '<b>Giếng trời:</b> không lát đè, không đặt đồ hay đi lên kính; kỹ sư kiểm tra gờ, neo khung, tải người bảo trì và gió hút trước khi đặt hàng; thử ngâm và phun nước quanh gờ. Khe thoáng vẫn có thể lọt mưa tạt khi gió lớn: đáy giếng cần phễu thu. <b>An toàn trẻ em:</b> ghế, đôn, bàn trà di chuyển được nên trẻ có thể kéo ra sát lan can; cần người lớn trông và cất đôn khi không dùng. Lối cửa tum hai phía (y 275 → 1 175) luôn để trống. Tải trọng, gió và số máy lạnh trong hồ sơ này là ước tính thiết kế, chưa phải tính toán kết cấu.',
   replaces: ['Ban công · sân thượng'] });
 
-cur = _c; LAYER = _l; }
+});
 
+if (STY?.post) { const c = cur, l = LAYER; K.begin('90'); try { STY.post(); } catch (e) { console.error('POST', e.stack || e); } cur = c; LAYER = l; }
 // nút bật/tắt ký hiệu điện + bảng thống kê theo phòng
 {
   const b = document.getElementById('elecBtn');
@@ -6417,6 +6439,17 @@ def('10 · Đông Dương mới', 'cuốn vòm, cửa lá sách', '<b>Ba nhịp 
   // nút chọn góc nhìn khác thì thoát chế độ đứng
   document.querySelectorAll('[data-view], #lyr .zn button').forEach(b => b.addEventListener('click', () => { if (on && !b.dataset.wk) exit(); }, true));
   window.__walk = enter; window.__walkExit = exit; window.__spots = SPOTS;
+  // tab Nội thất: chọn kiểu (tải lại trang, giữ nguyên phòng đang đứng)
+  { const el = document.querySelector('#lyr .sty'), load = document.getElementById('styLoad'), sid = STY?.id || '00', S0 = STYLES.find(o => o.id === sid) || STYLES[0];
+    if (S0) { el.innerHTML = `<div class="d"><b>${S0.name}</b> · ${S0.desc}${S0.cost ? `<br><i>Chi phí (ước đoán): ${S0.cost}. Chăm sóc: ${S0.care}.</i>` : ''}<div class="go"><button data-sg="02">Xem phòng khách</button><button data-sg="05">Xem phòng ngủ 1</button><button data-sg="03">Xem bếp</button></div></div><div class="g">${STYLES.map(o => `<button data-sid="${o.id}" class="${o.id === sid ? 'on' : ''}"><img loading="lazy" alt="" src="styles/s${o.id}.jpg?v=2612231030"><span class="sw">${o.sw.map(c => `<i style="background:${c}"></i>`).join('')}</span><b>${o.name}</b><small>${o.sub}</small></button>`).join('')}</div>`;
+      const go = id => { const i = SPOTS.findIndex(o => o[5] === id); if (i >= 0) enter(i); };
+      el.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.sg) return go(b.dataset.sg); if (b.dataset.sid === sid) return go('02');
+        localStorage.setItem('style', b.dataset.sid); sessionStorage.setItem('styWalk', JSON.stringify({ r: on ? SPOTS[now][5] : '02', k: on ? SPOTS.filter(o => o[5] === SPOTS[now][5]).indexOf(SPOTS[now]) : 0, min: document.getElementById('lyr').classList.contains('min'), sc: document.getElementById('lyr').scrollTop })); load.classList.add('on');
+        const u = new URL(location.href); u.searchParams.delete('style'); history.replaceState(null, '', u); setTimeout(() => location.reload(), 40); };
+      const w = JSON.parse(sessionStorage.getItem('styWalk') || 'null'); sessionStorage.removeItem('styWalk');
+      if (w) setTimeout(() => { const L = SPOTS.map((o, i) => i).filter(i => SPOTS[i][5] === w.r); if (L.length) enter(L[Math.min(w.k, L.length - 1)]); const ly = document.getElementById('lyr'); ly.classList.toggle('min', !!w.min); ly.scrollTop = w.sc || 0; }, 0);
+      if (sid !== '00') document.querySelector('aside h1')?.insertAdjacentHTML('afterend', `<div class="note" style="margin:6px 0">Đang xem kiểu nội thất <b>${S0.name}</b>. Mọi phòng được thiết kế riêng cho kiểu này; mặt bằng, cầu thang và cửa giữ như bản Gốc.</div>`); }
+    document.querySelector(`[data-k="rail"][data-v="${STY?.rail || 'walnut'}"]`)?.click(); if (STY?.riser) document.querySelector(`[data-k="riser"][data-v="${STY.riser}"]`)?.click(); }
 }
 { const h = document.getElementById('hint'); renderer.domElement.addEventListener('pointerdown', () => setTimeout(() => h?.classList.add('gone'), 2500), { once: true }); }
 renderer.shadowMap.autoUpdate = false; { const upS = window.__shadow = () => { renderer.shadowMap.needsUpdate = true; }; upS(); for (const ev of ['click', 'input', 'change', 'pointerup']) document.addEventListener(ev, () => { upS(); setTimeout(upS, 120); }, true); setInterval(upS, 2500); }
