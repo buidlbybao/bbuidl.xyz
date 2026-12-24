@@ -48,6 +48,7 @@
   #walkBar button { font-size:12px; padding:3px 9px; border-radius:6px; }
   body.walking #walkBar { display:flex; }
   #walkBar button.on { background:#ffd9a0; color:#222; }
+  #walkBar .wsc { display:flex; gap:2px; background:rgba(255,255,255,.12); border-radius:8px; padding:2px; } #walkBar .wsc[hidden] { display:none; } #walkBar .wsc button { background:transparent; color:#fff; border:0; } #walkBar .wsc button.on { background:#ffd9a0; color:#222; } @media (max-width:900px) { #walkBar { flex-wrap:wrap; justify-content:center; max-width:calc(100vw - 20px); } }
   #walkBar [data-wn] { text-align:center; line-height:1.25; min-width:130px; } #walkBar small { opacity:.75; } #walkBar [data-wstep] { font-size:18px; }
   body.walking #hint { display:none; }
   #lyr .sty .g { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }
@@ -202,7 +203,7 @@
       </div>
     </div></div>
   <button id="asideTog">Thông tin ▸</button>
-  <div id="walkBar"><button data-wstep="-1" aria-label="Góc trước">‹</button><span data-wn></span><button data-wstep="1" aria-label="Góc sau">›</button><button data-wmat>Vật liệu</button><button data-wnight>Buổi tối</button><button data-wx>✕ Thoát</button></div>
+  <div id="walkBar"><button data-wstep="-1" aria-label="Góc trước">‹</button><span data-wn></span><button data-wstep="1" aria-label="Góc sau">›</button><button data-wmat>Vật liệu</button><button data-wnight>Buổi tối</button><span class="wsc" data-wsc hidden role="group" aria-label="Cảnh đèn"><button data-sc="tat">Tắt</button><button data-sc="sang">Sáng</button><button data-sc="toi">Dịu</button><button data-sc="doc">Đọc</button><button data-sc="dem">Đêm</button></span><button data-wx>✕ Thoát</button></div>
   <div id="fchip"><span data-ft></span><button data-fx aria-label="Bỏ lọc">✕</button></div>
   <div id="styLoad">Đang dựng kiểu nội thất…</div>
   <div id="matCard"></div>
@@ -1427,7 +1428,8 @@ cur = G[3];
   LAYER = 'cua'; box(11070, 11930, 230, 270, F + 5, LV[3] + 2190, MAT.walnutV);   // cánh cửa mở 90°
 }
 // ================================================================ BỘ DỰNG PHÒNG (K): vật liệu chung, hình khối, đèn, hồ sơ hoàn thiện (23/12/2026)
-const K = { VIEWS: [], SPECS: [], LIGHTS: [], id: '' };
+const K = { VIEWS: [], SPECS: [], LIGHTS: [], FX: [], scene: 'sang', id: '' };   // FX: đèn có cảnh sáng (kiểu có bảng đèn riêng), s = { sang, toi, doc, dem }
+K.setScene = k => { K.scene = k; for (const o of K.FX) o.set(k === 'tat' ? 0 : o.s[k] || 0); };
 {
   let seed = 7; const r01 = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   // kiểu nội thất: K.map = { '#hex cũ': '#hex mới' } áp cho mọi phòng gốc; K.mapOn tắt khi chạy phòng riêng của kiểu
@@ -1861,7 +1863,7 @@ const PICK = (() => { const q = new URLSearchParams(location.search), ok = v => 
   const m = ok(main) ? main : '00'; return { main: m, mix: Object.fromEntries(Object.entries(mix).filter(([z, v]) => ZN.includes(z) && ok(v) && v !== m)) }; })();
 const styOf = z => PICK.mix[z] || PICK.main;
 { const MAT0 = { ...MAT }, fresh = K.ctxSave(), CT = {}; let live = null;
-  const get = async (u, need) => { for (let t = 0; ; t++) { try { const r = await fetch(u + '?v=2612250018' + (t ? '&t=' + t : '')); if (r.ok) return await r.text(); if (r.status === 404 && !need) return null; throw new Error(u + ' HTTP ' + r.status); } catch (e) { if (t >= 3) throw e; await new Promise(q => setTimeout(q, 500 * (t + 1))); } } };
+  const get = async (u, need) => { for (let t = 0; ; t++) { try { const r = await fetch(u + '?v=2612250242' + (t ? '&t=' + t : '')); if (r.ok) return await r.text(); if (r.status === 404 && !need) return null; throw new Error(u + ' HTTP ' + r.status); } catch (e) { if (t >= 3) throw e; await new Promise(q => setTimeout(q, 500 * (t + 1))); } } };
   const ids = [...new Set([PICK.main, ...ZN.map(styOf)])], src = {};
   await Promise.all(ids.filter(i => i !== '00').map(async i => { try { src[i] = await Promise.all([get('styles/s' + i + '.js', true), get('styles/s' + i + 'a.js', true), get('styles/s' + i + 'b.js', true)]); } catch (e) { console.error('STYLE ' + i, e); } }));
   const enter = id => { if (live === id) return; if (live) Object.assign(CT[live].k, K.ctxSave()); live = id; const c = CT[id]; K.ctxLoad(c.k); STY = c.sty; if (c.mat) Object.assign(MAT, c.mat); else Object.assign(MAT, MAT0); };
@@ -4624,10 +4626,10 @@ if (STY?.post) { const c = cur, l = LAYER; K.begin('90'); try { STY.post(); } ca
   for (const [k, name] of ROOMS) {
     const L = recs.filter(o => o.r === k && o.t !== 'sw' && o.t !== 'sw2'), S = recs.filter(o => o.r === k && (o.t === 'sw' || o.t === 'sw2'));
     if (!L.length && !S.length) continue;
-    const K = k.toUpperCase(); const groups = [...new Set(L.map(o => TY[o.t]?.[1]))];
+    const K = k.toUpperCase(); const groups = [...new Set(L.map(o => o.g || TY[o.t]?.[1]))];
     h += `<tr><td colspan="3" style="background:#f3f0ea"><b>${name}</b> · nhóm: ${groups.join(' · ')}</td></tr>`;
-    L.forEach((o, i) => { h += `<tr><td>Đ-${K}-${String(i + 1).padStart(2, '0')}</td><td>${TY[o.t]?.[0] || o.t}</td><td>${pos(o)} · ${TY[o.t]?.[1]}</td></tr>`; });
-    S.forEach((o, i) => { h += `<tr><td>CT-${K}-${String(i + 1).padStart(2, '0')}</td><td>Công tắc ${o.n} phím${o.t === 'sw2' ? ' (có phím 2 chiều)' : ''}</td><td>${pos(o)}</td></tr>`; });
+    L.forEach((o, i) => { h += `<tr><td>Đ-${K}-${String(i + 1).padStart(2, '0')}</td><td>${o.d || TY[o.t]?.[0] || o.t}</td><td>${pos(o)} · ${o.g ? 'phím ' + o.g : TY[o.t]?.[1]}</td></tr>`; });
+    S.forEach((o, i) => { h += `<tr><td>CT-${K}-${String(i + 1).padStart(2, '0')}</td><td>Công tắc ${o.n} phím${o.t === 'sw2' ? ' (có phím 2 chiều)' : ''}</td><td>${o.keys ? '<b>' + o.keys.join(' · ') + '</b><br>' : ''}${pos(o)}</td></tr>`; });
   }
   const sec = document.createElement('div');
   sec.innerHTML = `<h2>Bảng mã đèn – công tắc</h2>
@@ -4659,15 +4661,17 @@ sun.shadow.bias = -0.0005; scene.add(sun, sun.target);
     const ref = at?.isConnected ? at : null; for (const n of [...d.childNodes]) ref ? ref.before(n) : aside.append(n); }
   const card = document.getElementById('matCard'), bm = document.querySelector('[data-wmat]'), bn = document.querySelector('[data-wnight]'); let day = 600;
   bm.onclick = () => { card.classList.toggle('on'); bm.classList.toggle('on', card.classList.contains('on')); };
-  bn.onclick = () => { const v = bn.classList.toggle('on'); if (v) day = window.__sunMin(); window.__sun(0, v ? 1110 : day); };
+  const wsc = document.querySelector('[data-wsc]'), setSc = k => { K.setScene(k); wsc.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.sc === k)); window.__sunApply?.(); window.__lightTick?.(true); }; window.__scene2 = setSc; wsc.hidden = !K.FX.length; K.setScene('sang'); wsc.querySelector('[data-sc=sang]').classList.add('on');
+  wsc.onclick = e => { const k = e.target.dataset?.sc; if (!k) return; if (['toi', 'doc', 'dem'].includes(k) && !bn.classList.contains('on')) { bn.classList.add('on'); day = window.__sunMin(); window.__sun(0, 1110); } setSc(k); };
+  bn.onclick = () => { const v = bn.classList.toggle('on'); if (v) day = window.__sunMin(); window.__sun(0, v ? 1110 : day); if (K.FX.length) setSc(v ? 'toi' : 'sang'); };
   const EC = Object.entries(MAT).filter(([k]) => /^el_(sw|so|tv|ip|hv)/.test(k)).map(([, m]) => [m, m.color.getHex(), m.emissive?.getHex()]);   // đứng trong phòng: ký hiệu điện hiện thành mặt nạ trắng ngà như thật
-  window.__walkRoom = id => { EC.forEach(([m, c, e]) => { m.color.set(id === null ? c : '#ece8df'); m.emissive?.set(id === null ? e : 0); }); if (id === null && bn.classList.contains('on')) { bn.classList.remove('on'); window.__sun(0, day); } const o = K.SPECS.find(q => q.id === id); bm.style.display = o ? '' : 'none'; card.innerHTML = o ? `<b class="t">${o.title}</b><div class="st">${o.style}</div>${sw(o.palette)}` : ''; };
+  window.__walkRoom = id => { EC.forEach(([m, c, e]) => { m.color.set(id === null ? c : '#ece8df'); m.emissive?.set(id === null ? e : 0); }); if (id === null && bn.classList.contains('on')) { bn.classList.remove('on'); window.__sun(0, day); if (K.FX.length) setSc('sang'); } const o = K.SPECS.find(q => q.id === id); bm.style.display = o ? '' : 'none'; card.innerHTML = o ? `<b class="t">${o.title}</b><div class="st">${o.style}</div>${sw(o.palette)}` : ''; };
   // bể 12 đèn điểm: gán cho các nguồn gần người xem nhất (số đèn không đổi nên máy không phải biên dịch lại shader)
   for (const k of [1, 2, 3]) for (const l of [...G[k].children]) if (l.isLight) { K.LIGHTS.push({ p: [l.position.x / S, l.position.z / S, l.position.y / S], color: '#' + l.color.getHexString(), i: l.isSpotLight ? 0.6 : l.intensity, d: l.distance }); l.target?.removeFromParent(); l.removeFromParent(); }
   const pool = [...Array(12)].map(() => { const l = new THREE.PointLight('#fff', 0, 4, 1.6); scene.add(l); return l; }), v = new THREE.Vector3(), fl = z => z < LV[2] ? 1 : z < LV[3] ? 2 : z < LV[4] ? 3 : 4;
-  let n = 0; window.__lightTick = (force) => { if (!force && n++ % 12) return; const w = document.body.classList.contains('walking'); v.copy(w ? camera.position : controls.target).divide(scene.scale).divideScalar(S); const f = fl(v.y);
-    const L = K.LIGHTS.filter(o => !w || fl(o.p[2]) === f).map(o => [Math.hypot(o.p[0] - v.x, o.p[1] - v.z, (o.p[2] - v.y) * 1.4), o]).sort((a, b) => a[0] - b[0]);
-    pool.forEach((l, i) => { const o = L[i]?.[1]; if (!o) { l.intensity = 0; return; } if (l.userData.o !== o) { l.userData.o = o; l.position.copy(V3(o.p)); l.color.set(o.color); l.distance = o.d; } l.intensity = o.i; }); };
+  let n = 0; const ADAPT = { toi: 1.9, doc: 1.2, dem: 7 }, lv = o => o.i * (o.s ? (K.scene === 'tat' ? 0 : (o.s[K.scene] || 0) * (ADAPT[K.scene] || 1) * (K.day ? 0.55 : 1)) : 1); window.__lightTick = (force) => { if (!force && n++ % 12) return; const w = document.body.classList.contains('walking'); v.copy(w ? camera.position : controls.target).divide(scene.scale).divideScalar(S); const f = fl(v.y);
+    const L = K.LIGHTS.filter(o => !w || fl(o.p[2]) === f).map(o => [Math.hypot(o.p[0] - v.x, o.p[1] - v.z, (o.p[2] - v.y) * 1.4), o]).filter(a => lv(a[1]) > 0.004).sort((a, b) => a[0] - b[0]);
+    pool.forEach((l, i) => { const o = L[i]?.[1]; if (!o) { l.intensity = 0; return; } if (l.userData.o !== o) { l.userData.o = o; l.position.copy(V3(o.p)); l.color.set(o.color); l.distance = o.d; } l.intensity = lv(o); }); };
 }
 // ---------------------------------------------------------------- MÔ PHỎNG NẮNG (22/12/2026)
 // Vị trí: TP.HCM ≈ 10,8° B, 106,7° Đ, giờ UTC+7. Mặt tiền (phía x 0, ra đường) quay hướng Tây Bắc (phương vị 315°):
@@ -4724,7 +4728,7 @@ sun.shadow.bias = -0.0005; scene.add(sun, sun.target);
     if (hemi) hemi.intensity = 0.12 + 0.25 * Math.max(0, Math.min(1, (alt + 6) / 20));
     scene.background.set(alt > 0 ? '#e9eef2' : '#9aa3ad');
     envI(0.12 + 0.15 * Math.max(0, Math.min(1, (alt + 6) / 30))); renderer.toneMappingExposure = 1.1;
-    if (document.body.classList.contains('walking')) { const q = Math.max(0, Math.min(1, (alt + 4) / 22)); if (hemi) hemi.intensity = 0.16 + 0.56 * q; envI(0.10 + 0.33 * q); renderer.toneMappingExposure = 1.08; scene.background.set(alt > 0 ? '#e9f0f4' : '#27303d'); }
+    if (document.body.classList.contains('walking')) { const q = Math.max(0, Math.min(1, (alt + 4) / 22)); if (hemi) hemi.intensity = 0.16 + 0.56 * q; envI(0.10 + 0.33 * q); renderer.toneMappingExposure = 1.08; scene.background.set(alt > 0 ? '#e9f0f4' : '#27303d'); K.day = alt > 0; if (alt <= 0 && K.FX.length) { const w = { tat: 0.25, dem: 0.45, toi: 0.85, doc: 0.8 }[K.scene] ?? 1; if (hemi) hemi.intensity *= w; envI(0.10 * w); } }
     const inc = Math.cos((az - FACE) * D2R) * ca;   // cos góc tới trên mặt đứng mặt tiền
     const face = alt <= 0 ? 'Mặt trời đã lặn / chưa mọc.' :
       inc > 0.05 ? (() => { const hz = Math.abs(((az - FACE + 540) % 360) - 180); return hz > 70 ? `Nắng <b>xiên gần song song mặt tiền</b> (lệch ${Math.round(hz)}° so với hướng mặt tiền), chỉ rọi mép cửa.` : `<b style="color:#c4561c">Nắng chiếu vào mặt tiền</b>, lệch ${Math.round(hz)}° so với hướng mặt tiền, ${alt < 35 ? 'nắng xiên thấp, rọi sâu vào phòng' : 'nắng cao, ban công che bớt'}.`; })() :
@@ -6468,7 +6472,7 @@ def('10 · Đông Dương mới', 'cuốn vòm, cửa lá sách', '<b>Ba nhịp 
   document.querySelectorAll('[data-view], #lyr .zn button').forEach(b => b.addEventListener('click', () => { if (on && !b.dataset.wk) exit(); }, true));
   window.__walk = enter; window.__walkExit = exit; window.__spots = SPOTS;
   // tab Nội thất: chọn kiểu cả nhà hoặc trộn theo từng phòng (tải lại trang, giữ nguyên phòng đang đứng)
-  { const el = document.querySelector('#lyr .sty'), load = document.getElementById('styLoad'), V = '?v=2612250018', by = id => STYLES.find(o => o.id === id) || STYLES[0], S0 = by(PICK.main), nMix = Object.keys(PICK.mix).length;
+  { const el = document.querySelector('#lyr .sty'), load = document.getElementById('styLoad'), V = '?v=2612250242', by = id => STYLES.find(o => o.id === id) || STYLES[0], S0 = by(PICK.main), nMix = Object.keys(PICK.mix).length;
     const RL = { '01': 'Khu xe', '02': 'Phòng khách', '03': 'Bếp', '04': 'Cầu thang', '05': 'Phòng ngủ 1', '06': 'WC tầng 2', '07': 'Phòng ngủ 2', '08': 'Ban công', '09': 'Phòng làm việc', '10': 'WC, giặt T3', '11': 'Phòng ngủ 3', '12': 'Sân thượng' };
     const go = id => { const i = SPOTS.findIndex(o => o[5] === id); if (i >= 0) enter(i); };
     let mode = sessionStorage.getItem('styMode') || (nMix ? 'room' : 'all'), room = sessionStorage.getItem('styRoom') || '02', grp = sessionStorage.getItem('styGrp') || '';

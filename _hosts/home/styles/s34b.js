@@ -33,7 +33,7 @@
   const lt = (x, y, z, i, d) => STY.lib.lt(x, y, z, i * 1.35, d * 1.25);
 return {
   // ================================================================ 06 · KHỐI WC TẦNG 2 + HÀNH LANG: chậu đá be đặt trên tủ óc chó treo, gương bo có quầng; vữa kem xám liền tường, sàn, bệ tắm
-  '06': () => {
+  '06': () => { const _sn = STY.lib.snap();
     cur = G[2]; LAYER = 'tang2'; const L = STY.lib, m = L.m, M = K.M, F = K.F(2), FF = F + 3, CH = K.CL(2) - F, LC = CH - 120, nc = NC, WC = L.tileB('#cfc0aa', 600, 600, { oz: F }), SL = L.tileB('#c8b8a1', 600, 600, { oz: F }), GZ = L.glaze(30, F + 1520), GARD = L.lime('#dcd1c0');
     Object.getOwnPropertyDescriptor(m, 'amber') || Object.defineProperty(m, 'amber', { value: K.std({ color: '#5a3318', roughness: 0.25 }), enumerable: true });
     const mv = (r, t, n = 1) => { RC[r][t] -= n; };
@@ -105,17 +105,18 @@ return {
         ['Tường', 'Gạch be hạt cát 600 × 600 đặt thẳng hàng từ sàn. Từ +1 500 trên lavabo và sau bồn cầu là gạch thẻ men trắng ngà 75 × 300 xếp đứng, ngăn bằng một chỉ gỗ óc chó 36 đã phủ PU. Chống thấm khu tắm ≥ 2 200, ngâm thử 48 giờ.'],
         ['Trần', 'Chống ẩm +2 870; lavabo và khu tắm hạ còn 2 750, đèn giấu trong khe 140 sát tường.'],
         ['Lavabo', 'Khối đá be 1 378 × 560 dày 190 khoét chậu liền 360 × 730, mặt +880, gờ sau 110 bo góc. Tủ óc chó treo ba cánh, khe tay nắm đen, đáy +330. Vòi đứng đen mờ. Lối trước ≈ 850.'],
-        ['Gương', 'Gương vòm khung óc chó 880 × 1 120, sưởi chống mờ, quầng sáng nhẹ; hai đèn bóng kính sữa IP44 hai bên.'],
+        ['Gương', 'Gương vòm khung óc chó 880 × 1 120, sưởi chống mờ, quầng nhẹ ở mép dưới; hai thanh đèn nắp sữa dài 900 IP44 đứng hai bên, rọi thẳng vào mặt.'],
         ['Phòng xí', 'Bồn cầu <b>một khối đặt sàn</b> 380 × 690 × 690, tâm x 6 000. Hai kệ ống thép đen mặt gỗ 480 × 120 ở +1 060 và +1 360. Máy nước nóng NL1 trong khoang kem xám trên +2 130, cánh nhấn mở. Trước bồn còn ≈ 760.'],
         ['Phòng tắm', 'Sen cây đen mờ, bát tròn 260 cao ≈ 2 110, thanh trộn nhiệt, sen tay. Bệ đá 412 × 572 × 440, kệ gỗ biến tính có đèn giấu. Vách kính sọc khung óc chó 520 × 2 000 bo góc 180 ngăn vườn. NL2 trong khoang trên bệ.'],
         ['Cửa', 'Cửa WC 700 óc chó phủ PU cả sáu mặt. Cửa tắm 690 × 2 150: khung nhôm vân gỗ óc chó, kính sọc cường lực 8, hai thanh ngang.'],
         ['Giếng trời', 'Sỏi cát dày 45, một cây nhiều thân ≈ 2,4 m trong hố trồng có ga riêng Ø90 và lỗ tràn; một chum gốm cao 430.'],
-        ['Đèn', 'LED giấu 24 V 2 700 – 3 000 K CRI ≥ 90; 3 đèn âm tròn 7 W; rọi cây IP67.'],
+        ['Đèn', '3 đèn âm lùi sâu, 5 đoạn LED dây 24 V giấu, 1 đèn ngoài trời; tổng 94 W. Nhóm: Sáng · Đêm · Gương · Tắm · Tắm dịu. Vị trí từng đèn, độ rọi, mạch điện: trang <a href="/chieu-sang">Hệ chiếu sáng</a>.'],
         ['Bảo trì, chi phí', 'Gạt nước tường và kính sọc sau khi tắm, không dùng chất tẩy axit. Mức chi phí ước tính: trung bình – cao, phần lớn ở khối đá và vách kính.']],
       note: '<b>An toàn điện:</b> RCBO 30 mA riêng cho WC và từng máy nước nóng, nối đẳng thế. Trong phòng tắm tới cao 2 250 dùng thiết bị ≥ IPX5, LED 24 V SELV IP67, nguồn đặt ngoài. Khung cửa, vách trong khu ướt dùng nhôm vân gỗ, không dùng gỗ thật. <b>Cần xác nhận:</b> tâm thoát bồn cầu, kích thước máy nước nóng so với khoang, ke đỡ tủ và khối đá ≈ 120 kg (ước tính).', replaces: ['Tầng 2 · phòng ngủ, WC'] });
-  },
+      STY.lib.sys('06', _sn);
+    },
   // ================================================================ 07 · PHÒNG NGỦ 2 (người trẻ): tường vôi da bò, gối tựa treo trên thanh óc chó, bục giường kéo dài thành ghế
-  '07': () => {
+  '07': () => { const _sn = STY.lib.snap();
     // tường da bò trục B x 11 074 → 13 170 · bục óc chó x 11 096 → 12 540, y 1 420 → 3 808 (cuối giường là ghế sâu 340) · thanh óc chó treo gối ở +1 120 · táp đá be · tủ lùa màu kem xám · bàn óc chó dưới cửa sổ
     cur = G[2]; LAYER = 'tang2'; const st = 2, L = STY.lib, m = L.m, M = K.M, F = K.F(2), FF = F + 3, CL = K.CL(2), H = CL - F, YB = 3816, YC = 2516, nc = NC, X0 = 11074, XE = 13170, dark = K.fabric('#a3937f', 20);
     K.wipe(st, 11070, 13818, 100, 3920, ['tang2']); K.wipe(st, 11070, 11990, 200, 300, ['cua']); K.relight('pn2', st, 11070, 13818, 100, 3920);
@@ -160,13 +161,14 @@ return {
         ['Tủ treo', '1 200 × 330 × 1 000, đáy +1 430: khung óc chó, hai cánh kem xám, cột hở ba ngăn 290 và hốc dài 290, đèn giấu mép trên. Bắt ke vào tường gạch, thử tải 100 kg. Máy lạnh trong hộp phía trên, khe thoáng ≥ 70 %.'],
         ['Sàn, trần', 'Gỗ kỹ thuật bản 273 nâu ấm #8e6f53 dầu lì; thảm len bện 1 660 × 1 500. Trần +2 870 trắng kem.'],
         ['Cửa, rèm', 'Cánh óc chó 868, khung óc chó bo mềm, mở nép tường A. Màn cuốn cản sáng màu lanh, không dây kéo.'],
-        ['Đèn', '3 downlight 7 W 3 000 K, LED tủ treo rọi thẳng mặt bàn, đèn tường bóng sữa 2 700 K. Học lâu cần thêm đèn bàn 4 000 K. CRI ≥ 90, IP20.'],
+        ['Đèn', '2 đèn âm lùi sâu, 3 đoạn LED dây 24 V giấu, 1 bóng kính sữa, 2 đèn đọc đầu nhỏ; tổng 70 W. Nhóm: Sáng · Bàn · Dịu · Đọc · Đêm. Vị trí từng đèn, độ rọi, mạch điện: trang <a href="/chieu-sang">Hệ chiếu sáng</a>.'],
         ['Bảo trì, chi phí', 'Hút bụi đầu giường 2 tuần/lần, dầu mặt bàn mỗi năm. Mức chi phí ước tính: trung bình – cao, phần lớn ở góc bàn và tủ treo.']],
       note: 'Bậu cửa sổ cao ≈ 880, tủ thấp 750 ngay dưới: kính dán an toàn và chốt giới hạn mở 100 mm. Khi kéo ghế ra ngồi, lối giữa ghế và chân giường còn ≈ 550.' });
-  },
+      STY.lib.sys('07', _sn);
+    },
 
   // ================================================================ 09 · PHÒNG LÀM VIỆC TẦNG 3: bàn óc chó cạnh tròn trước một bảng len lớn, ghế bành sâu cạnh cửa kính
-  '09': () => {
+  '09': () => { const _sn = STY.lib.snap();
     // bảng len trục B x 2 900 → 5 000 cao 820 → 2 180 · bàn x 3 250 → 4 650, y 3 284 → 3 884 · ghế bành (4 760, 1 800) nhìn ra ban công · phông họp: tấm kem xám nổi x 3 060 → 4 860 và gờ óc chó trên trục A
     cur = G[3]; LAYER = 'lamviec3'; const st = 3, L = STY.lib, m = L.m, M = K.M, F = K.F(3), FF = F + 3, C = K.CL(3), H = C - F, X0 = 2600, X1 = 5298, XR = 6250, YR = 1120, YA = 100, YB = 3920, nc = NC, WY = YB - 4;
     K.wipe(3, 2600, 5300, 100, 3920, ['lamviec3']); K.wipe(3, 5300, 6360, 130, 1110, ['cua'], -20, 2300); K.relight('lv3', 3, 2600, 5300, 100, 3920);
@@ -222,12 +224,13 @@ return {
         ['Trần, rèm', 'Trần phẳng +2 870. Khe rèm âm 150: voan lanh hai bên, màn cuốn lọc nắng 3 – 5 % hạ từ 14 giờ. Máy lạnh trong hộp liền trục A.'],
         ['Sàn', 'Gỗ kỹ thuật bản 273 nâu ấm #8e6f53 chạy liền vào hốc, nẹp kim loại 6 ở ngưỡng x 6 300. Thảm len bện 1 760 × 1 500.'],
         ['Cửa, lối đi', 'Cánh óc chó 866, khung bo mềm, chặn ở ≈ 84°. Dải dọc tường A trống ≈ 700 – 1 000 từ hốc ra ban công.'],
-        ['Đèn, điện', 'Mục tiêu <b>500 lux</b> mặt bàn, đo lại khi nghiệm thu: 5 downlight 9 W 3 000 – 4 000 K, đèn bàn chao xếp ly, hắt sau bảng. 2 ổ đôi + 1 ổ mạng cao 806. CRI ≥ 90, IP20.'],
+        ['Đèn, điện', '5 đèn âm lùi sâu, 2 đoạn LED dây 24 V giấu, 1 đèn đọc đầu nhỏ; tổng 111 W. Nhóm: Bàn · Dịu · Sáng · Đọc. Vị trí từng đèn, độ rọi, mạch điện: trang <a href="/chieu-sang">Hệ chiếu sáng</a>. Dưới bàn 2 ổ đôi và 1 ổ mạng cao 806.'],
         ['Bảo trì, chi phí', 'Hút bụi len hằng tuần, dầu mặt bàn 6 tháng/lần. Mức chi phí ước tính: trung bình.']],
       note: 'Gọi hình quay lưng về trục A: bật riêng mạch phông họp, tắt downlight phía sau. Len ép chỉ giảm vang, không cách âm với đường phố; chọn loại chậm cháy.', replaces: ['Phòng làm việc tầng 3'] });
-  },
+      STY.lib.sys('09', _sn);
+    },
   // ================================================================ 10 · WC, GIẶT, KHO, HÀNH LANG TẦNG 3: quầy óc chó gấp đồ với chậu đá be, tường ô kệ óc chó đầy giỏ
-  '10': () => {
+  '10': () => { const _sn = STY.lib.snap();
     cur = G[3]; LAYER = 'giat3'; const st = 3, L = STY.lib, m = L.m, M = K.M, F = K.F(3), FF = F + 3, CH = K.CL(3) - F, HD = 2180, nc = NC, WC = L.tileB('#cfc0aa', 600, 600, { oz: F, ox: 5398 }), SL = L.tileB('#c8b8a1', 600, 600, { oz: F, ox: 1220 }), GZ = L.glaze(0, F + 900), WELL = L.lime('#dcd1c0');
     const b = (x0, x1, y0, y1, h0, h1, q, o) => K.box(x0, x1, y0, y1, F + h0, F + h1, q, o), anon = l => l.forEach(o => { delete o.userData.item; delete o.userData.name; });
     // ---- gỡ đèn, ổ cũ (giữ đúng cách đếm mã của bản gốc)
@@ -297,11 +300,12 @@ return {
         ['Kho', 'Ô kệ óc chó hở 1 223 × 276 kịch trần: 3 cột × 5 đợt, dưới là 3 cánh; giỏ len 330 × 230 × 300 có quai, dán tên. Tủ thấp 285 × 640 × 900 dưới cửa sổ. Nắp thăm gen sau cột phải.'],
         ['Phơi trong nhà', 'Giàn nâng hạ gỗ 1 300 × 460, cao 2 620 khi rút.'],
         ['Giếng trời, NL3', 'Giếng 800 × 800 thông tầng, sơn vôi sáng trên lớp chống thấm, không lối vào. Bình ngang trong hộp óc chó 715 × 312 trên bồn cầu, đáy +2 060, cánh tháo được.'],
-        ['Đèn, chi phí', '5 đèn âm tròn 7 W 3 000 K, các đường hắt giấu; trong WC tối thiểu IP65 gần chỗ tắm. Mức chi phí (ước tính): trung bình.']],
+        ['Đèn, chi phí', '3 đèn âm lùi sâu, 2 đoạn LED dây 24 V giấu; tổng 58 W. Nhóm: Sáng · Đêm · Giặt, kho. Vị trí từng đèn, độ rọi, mạch điện: trang <a href="/chieu-sang">Hệ chiếu sáng</a>. Mức chi phí (ước tính): trung bình.']],
       note: '<b>An toàn:</b> RCBO 30 mA riêng cho WC, NL3 và máy giặt sấy; nối đẳng thế; ổ gần chậu có nắp che. Neo tường ô kệ chống lật. Phòng giặt ẩm: hút gió chạy khi phơi, giỏ len chọn sợi tổng hợp chống mốc.' });
-  },
+      STY.lib.sys('10', _sn);
+    },
   // ================================================================ 11 · PHÒNG NGỦ 3 (khách, ông bà): ba tấm óc chó đứng có quầng giữa khe, giường bọc lanh, băng ngồi dài sát tường
-  '11': () => {
+  '11': () => { const _sn = STY.lib.snap();
     // ba tấm óc chó x 11 110 → 13 150 cao 2 400 · giường bọc lanh x 11 096 → 12 536 · táp đá be · tủ lùa khung óc chó lòng lanh x 13 220 → 13 818 · bàn trà óc chó dưới cửa sổ · băng vữa dài x 12 060 → 13 320 trên trục A
     cur = G[3]; LAYER = 'tang3'; const st = 3, L = STY.lib, m = L.m, M = K.M, F = K.F(3), FF = F + 3, CL = K.CL(3), H = CL - F, YB = 3816, nc = NC, X0 = 11074, XE = 13220, pad = K.fabric('#dcd7cc', 16);
     K.wipe(3, 11000, 13830, 100, 3920, ['tang3']); K.wipe(3, 11060, 11980, 225, 275, ['cua']); K.relight('pn3', 3, 11070, 13818, 100, 3920);
@@ -347,9 +351,10 @@ return {
         ['Máy lạnh', 'Trong hộp liền sâu 240, nan tháo được, thổi dọc lối đi, không thổi thẳng đầu giường; khe thoáng ≥ 70 %.'],
         ['Sàn, trần', 'Óc chó bản 273 dầu lì, không gờ bậc. Trần phẳng +2 870. Thảm len bện 1 340 × 1 360 có đế chống trượt.'],
         ['Cửa, rèm', 'Cánh óc chó 868, khung bo mềm. Màn cuốn cản sáng và voan lanh hai bên trong hộp phẳng 100.'],
-        ['Đèn', '3 downlight 7 W 3 000 K; đèn bàn, khe tấm óc chó 2 700 K; đèn ngủ cảm biến 1 W ở lối ra cửa. CRI ≥ 90, IP20.'],
+        ['Đèn', '2 đèn âm lùi sâu, 4 đoạn LED dây 24 V giấu, 1 bóng kính sữa, 2 đèn đọc đầu nhỏ; tổng 87 W. Nhóm: Sáng · Bàn · Dịu · Đọc · Đêm. Vị trí từng đèn, độ rọi, mạch điện: trang <a href="/chieu-sang">Hệ chiếu sáng</a>.'],
         ['Bảo trì, chi phí', 'Hút bụi giường bọc 2 tuần/lần, dầu gỗ mỗi năm. Mức chi phí ước tính: trung bình – cao.']],
       note: 'Bậu cửa sổ thấp hơn 900 và có bàn bên dưới: dùng kính dán an toàn, chốt giới hạn mở 100 mm. Nắp băng ngồi dùng bản lề giảm chấn để không kẹp tay trẻ.', replaces: [] });
-  },
+      STY.lib.sys('11', _sn);
+    },
 }; })()
 
