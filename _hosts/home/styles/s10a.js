@@ -208,7 +208,7 @@ K.item('Bàn thờ ông Táo', () => { const x = 13180, z = NZ0 + 25;
   for (const s of [-1, 1]) { K.lathe(x + s * 160, 3800, z, [[0, 0], [24, 0], [34, 40], [30, 85], [14, 115], [20, 142], [15, 142], [10, 115], [0, 110]], M.ceramicW, 24); K.lathe(x + s * 100, 3725, z, [[0, 0], [14, 0], [24, 26], [21, 26], [12, 6], [0, 5]], M.ceramicW, 20); } });
 for (const s of [-1, 1]) L.flowers(13180 + s * 160, 3800, NZ0 + 150, 120, 3);
 // ---- quạt lá cọ Ø1 100 có đèn
-const QX = 12280, QY = 2150, QZ = F + 2900;
+const QX = 12280, QY = 2150, QZ = CL - 300;
 K.wipe(1, 11600, 12800, 1550, 2750, ['bep'], 2650, 3300);
 K.item('Quạt trần lá cọ đan Ø1 100', () => { K.lathe(QX, QY, CL - 55, [[14, 0], [40, 4], [70, 30], [74, 53], [0, 53]], L.teak); K.cyl(QX, QY, QZ + 50, CL - 50, 12, L.dark); K.lathe(QX, QY, QZ - 32, [[0, 0], [92, 0], [104, 14], [98, 44], [70, 72], [30, 92], [18, 108], [0, 108]], L.teak, 36); const sh = new THREE.Shape(); sh.moveTo(0.09, -0.02); sh.bezierCurveTo(0.2, -0.06, 0.26, -0.125, 0.38, -0.112); sh.bezierCurveTo(0.48, -0.1, 0.52, -0.04, 0.55, 0); sh.bezierCurveTo(0.52, 0.04, 0.48, 0.1, 0.38, 0.112); sh.bezierCurveTo(0.26, 0.125, 0.2, 0.06, 0.09, 0.02); sh.closePath();
   for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5 + 0.3, g = new THREE.ExtrudeGeometry(sh, { depth: 0.008, bevelEnabled: false, curveSegments: 10 }); g.scale(1000 * S, 1000 * S, 1000 * S); const u = g.attributes.uv; for (let k = 0; k < u.count; k++) u.setXY(k, u.getX(k) * 1000, u.getY(k) * 1000); g.rotateX(-Math.PI / 2 + 0.18); g.rotateY(a); const m = add(g, L.weaveD); m.position.copy(V3([QX, QY, QZ + 14])); const c = Math.cos(a), s = -Math.sin(a); K.bar([QX + c * 80, QY + s * 80, QZ + 12], [QX + c * 540, QY + s * 540, QZ + 12], 16, 14, L.teak); } });

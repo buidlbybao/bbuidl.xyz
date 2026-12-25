@@ -284,7 +284,7 @@ K.item('Bàn thờ ông Táo', () => { const x = 13180, z = NZ0 + 25, red = K.st
   for (const s of [-1, 1]) { L.vase(x + s * 170, 3790, z, { h: 125, mat: M.ceramicW }); K.lathe(x + s * 100, 3725, z, [[0, 0], [14, 0], [24, 26], [21, 26], [12, 6], [0, 5]], M.ceramicW, 20); for (let i = 0; i < 6; i++) L.ball(x + s * 170 + Math.cos(i * 2.4) * 20, 3790 + Math.sin(i * 2.4) * 16, z + 140 + (i % 3) * 13, 13, i % 2 ? gold : red); } });
 
 // ---- 6. QUẠT TRẦN Ø1 100 CÓ ĐÈN
-const QX = 12200, QY = 2150, QZ = F + 2920;
+const QX = 12200, QY = 2150, QZ = CL - 280;
 K.wipe(1, 11600, 12800, 1550, 2750, ['bep'], 2650, 3300); K.on('tran', () => L.medallion(QX, QY, CL, 400));
 K.item('Quạt trần Ø1 100, bầu đồng giật bậc', () => { K.lathe(QX, QY, CL - 74, [[14, 0], [30, 2], [30, 14], [52, 14], [52, 30], [76, 30], [76, 44], [0, 44]], gold); K.cyl(QX, QY, QZ + 60, CL - 60, 11, gold); K.lathe(QX, QY, QZ - 34, [[0, 0], [116, 0], [116, 24], [98, 24], [98, 48], [78, 48], [78, 70], [54, 70], [54, 92], [16, 92], [0, 104]], gold, 40);
   const sh = new THREE.Shape(); sh.moveTo(0.095, -0.03); sh.lineTo(0.2, -0.062); sh.lineTo(0.47, -0.07); sh.quadraticCurveTo(0.55, -0.06, 0.55, 0); sh.quadraticCurveTo(0.55, 0.06, 0.47, 0.07); sh.lineTo(0.2, 0.062); sh.lineTo(0.095, 0.03); sh.closePath();

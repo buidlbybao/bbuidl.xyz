@@ -303,7 +303,7 @@ K.item('Bát chanh, khay gỗ', () => { L.rd(12880, 13260, 1450, 1720, CT + 2, C
   bush(o, 13730, 1400, CT + 100, 85, 170, 80, { len: 46, asp: 0.6 }); tuft(o, 13730, 1530, CT + 90, 210, 60, { w: 7, spread: 0.35 }); bush(o, 13730, 1795, CT + 105, 95, 200, 90, { len: 34, asp: 0.5, hue: [0.27, 0.33] }); K.inst(leafG, M.leaf, o); }
 
 // ================= 6. QUẠT TRẦN Ø1 100 CÓ ĐÈN (12 200, 2 150)
-const QX = 12200, QY = 2150, QZ = F + 2920;
+const QX = 12200, QY = 2150, QZ = CL - 280;
 K.wipe(1, 11600, 12800, 1550, 2750, ['bep'], 2650, 3300);
 K.item('Quạt trần Ø1 100 + đèn', () => { const b = L.white; K.lathe(QX, QY, CL - 55, [[14, 0], [40, 4], [66, 30], [70, 53], [0, 53]], b); K.cyl(QX, QY, QZ + 60, CL - 50, 11, b); K.lathe(QX, QY, QZ - 30, [[0, 0], [108, 0], [114, 10], [112, 46], [84, 70], [18, 84], [0, 84]], b, 36); K.cyl(QX, QY, QZ + 52, QZ + 64, 40, L.ash);
   const sh = new THREE.Shape(); sh.moveTo(0.10, -0.030); sh.lineTo(0.20, -0.052); sh.lineTo(0.485, -0.066); sh.absarc(0.485, 0, 0.066, -Math.PI / 2, Math.PI / 2, false); sh.lineTo(0.20, 0.052); sh.lineTo(0.10, 0.030); sh.closePath();

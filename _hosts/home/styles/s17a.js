@@ -226,7 +226,7 @@ K.item('Bàn thờ ông Táo', () => { const x = 13180, z = NZ0 + 25;
   for (const s of [-1, 1]) { K.lathe(x + s * 160, 3800, z, [[0, 0], [24, 0], [34, 40], [30, 85], [14, 115], [20, 142], [15, 142], [10, 115], [0, 110]], M.ceramicW, 24); K.lathe(x + s * 100, 3725, z, [[0, 0], [14, 0], [24, 26], [21, 26], [12, 6], [0, 5]], M.ceramicW, 20); } });
 for (const s of [-1, 1]) K.plant(13180 + s * 160, 3800, NZ0 + 160, { h: 95, r: 70, kind: 'fine', n: 26, l: [0.2, 0.36] });
 // ================= 5. TRẦN, QUẠT BA MÀU
-const QX = 12200, QY = 2150, QZ = F + 2860, zd = L.ceilPlane(1, 11360, 13040, 1310, 2990, { drop: 60, side: 'x0', k: 0.3 });
+const QX = 12200, QY = 2150, QZ = CL - 340, zd = L.ceilPlane(1, 11360, 13040, 1310, 2990, { drop: 60, side: 'x0', k: 0.3 });
 K.wipe(1, 11600, 12800, 1550, 2750, ['bep'], 2650, 3236);
 K.item('Quạt trần Ø1 120 ba cánh ba màu', () => { const b = L.chrome; L.cap(QX, QY, zd - 40, zd, 70, DEN, 40); K.cyl(QX, QY, QZ + 60, zd - 36, 11, b); L.cap(QX, QY, QZ - 24, QZ + 52, 96, b, 40); L.cap(QX, QY, QZ + 52, QZ + 62, 60, DEN, 32);
   [DO, VA, XA].forEach((m, i) => { const sh = new THREE.Shape([[0.08, -0.04], [0.2, -0.04], [0.24, -0.075], [0.56, -0.075], [0.56, 0.075], [0.24, 0.075], [0.2, 0.04], [0.08, 0.04]].map(p => new THREE.Vector2(...p))), g = new THREE.ExtrudeGeometry(sh, { depth: 0.008, bevelEnabled: false }); g.scale(1000 * S, 1000 * S, 1000 * S); g.rotateX(-Math.PI / 2 + 0.2); g.rotateY(i * 2.0944 + 0.42); add(g, m).position.copy(V3([QX, QY, QZ + 14])); }); });

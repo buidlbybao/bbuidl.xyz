@@ -201,7 +201,7 @@ K.item('Bàn thờ ông Táo', () => { const x = 13180, z = NZ0 + 25, joss = K.s
   L.disc('y', 3890, -1, x, z + 215, 120, 0, 5, L.gold); rd(x - 62, x + 62, 3856, 3870, z, z + 190, 4, L.then); K.box(x - 44, x + 44, 3853, 3856, z + 34, z + 164, L.goldP, nc); K.lathe(x, 3765, z, [[0, 0], [38, 0], [40, 8], [58, 34], [62, 62], [56, 78], [62, 86], [56, 86], [50, 76], [0, 72]], L.por); for (const [e, h] of [[-9, 165], [0, 185], [9, 160]]) K.cyl(x + e, 3765, z + 70, z + h, 1.6, joss, { seg: 6 }); for (const s of [-1, 1]) { K.lathe(x + s * 165, 3800, z, [[0, 0], [24, 0], [34, 40], [30, 85], [14, 115], [20, 142], [15, 142], [10, 115], [0, 110]], L.por, 24); L.vase(x + s * 100, 3715, z, { kind: 'bowl', k: 0.26 }); } });
 for (const s of [-1, 1]) K.plant(13180 + s * 165, 3800, NZ0 + 160, { h: 95, r: 66, kind: 'fine', n: 26, hue: [0.13, 0.17], l: [0.4, 0.55] });
 // ---- 6. quạt trần Ø1 100: cánh then, mặt dưới vàng
-const QX = 12200, QY = 2150, QZ = F + 2920; K.wipe(1, 11600, 12800, 1550, 2750, ['bep'], 2650, 3300);
+const QX = 12200, QY = 2150, QZ = CL - 280; K.wipe(1, 11600, 12800, 1550, 2750, ['bep'], 2650, 3300);
 K.item('Quạt trần Ø1 100 cánh then', () => { K.cyl(QX, QY, CL - 34, CL, 66, L.thenM); K.cyl(QX, QY, QZ + 50, CL - 30, 11, L.thenM); K.lathe(QX, QY, QZ - 24, [[0, 0], [122, 0], [126, 26], [112, 60], [40, 78], [0, 78]], L.then, 44); for (let i = 0; i < 4; i++) { const g = L.at(QX, QY, QZ + 14, i * Math.PI / 2 + 0.3, () => { K.ext('z', L.rr(110, 550, -46, 46, 44), 2, 9, L.then); K.ext('z', L.rr(112, 548, -44, 44, 42), 0.5, 2, L.gold); }); g.rotation.x = 0; } });
 // ---- 7. tường A: bệ then, ba tranh quả, 2 đôn cao
 const LX0 = 11750, LX1 = 13250;

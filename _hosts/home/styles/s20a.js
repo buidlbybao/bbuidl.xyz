@@ -245,7 +245,7 @@ L.group('Hũ gốm, nồi men, bát trái cây', () => { const jar = (x, y, r, h
 { const o = [], z = [L.pot(13730, 1400, 1, { r: 62, h: 116, z0: CT }), L.pot(13730, 1530, 1, { r: 55, h: 102, mat: L.glaze(C.plum), band: C.rose, z0: CT }), L.pot(13730, 1795, 1, { r: 64, h: 120, mat: L.glaze(C.must), band: C.terra, z0: CT })]; L.bush(o, 13730, 1400, z[0], 85, 170, 80, { len: 46, asp: 0.6 }); L.tuft(o, 13730, 1530, z[1], 210, 60, { w: 7, spread: 0.35 }); L.bush(o, 13730, 1795, z[2], 95, 200, 90, { len: 34, asp: 0.5, hue: [0.25, 0.3] }); L.put(o); }
 
 // ================= 6. QUẠT TRẦN Ø1 100 CÓ ĐÈN (12 200, 2 150)
-const QX = 12200, QY = 2150, QZ = F + 2920;
+const QX = 12200, QY = 2150, QZ = CL - 280;
 K.wipe(1, 11600, 12800, 1550, 2750, ['bep'], 2650, 3300);
 K.item('Quạt trần Ø1 100 cánh gỗ + đèn', () => { const b = L.brass; K.lathe(QX, QY, CL - 55, [[14, 0], [40, 4], [66, 30], [70, 53], [0, 53]], b); K.cyl(QX, QY, QZ + 60, CL - 50, 11, b); K.lathe(QX, QY, QZ - 30, [[0, 0], [108, 0], [114, 10], [112, 46], [84, 70], [18, 84], [0, 84]], b, 32);
   const sh = new THREE.Shape(); sh.moveTo(0.10, -0.030); sh.lineTo(0.20, -0.050); sh.lineTo(0.49, -0.070); sh.lineTo(0.55, -0.030); sh.lineTo(0.55, 0.030); sh.lineTo(0.49, 0.070); sh.lineTo(0.20, 0.050); sh.lineTo(0.10, 0.030); sh.closePath();
