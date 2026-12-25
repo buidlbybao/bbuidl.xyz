@@ -180,7 +180,6 @@ K.item('Tranh tường ô phào vẽ tay 1 896 × 1 640', () => { const a0 = 112
   g.fillStyle = '#22324a'; g.beginPath(); g.ellipse(255, 640, 92, 88, 0.2, 0, P2); g.fill(); g.fillStyle = '#b98b3e'; g.beginPath(); g.ellipse(290, 880, 44, 42, 0, 0, P2); g.fill();
   L.fit(L.wbox('y', 3916, -1, a0, a1, z0, z1, 0, 3, L.flat(c, 0.92), nc), 'y', a0, a1, z0, z1); });
 K.item('Nét ô phào vẽ tiếp trên tường cạnh giường', () => { for (const [a, b] of [[1260, 2440], [2560, 3740]]) for (const [e, w] of [[0, 1], [34, 0.5]]) L.sweep('x', 11074, 1, L.path(a + e, b - e, F + HB + 130 + e, CL - 190 - e, 'in', 72), [[-4 * w, 0], [-4 * w, 1.5], [4 * w, 1.5], [4 * w, 0]], I); });
-for (const [x, s] of [[11395, 1], [12262, -1]]) { L.arm('y', 3912, -1, x, F + 1420, { len: 190, da: s * 60, dz: 40, s: 0.68, dir: [s * 0.25, -0.3, -1] }); K.rec('pn2', 'read', { f: 'y', c: 3920, a: x, h: 1420 }); }
 // ---- GIƯỜNG, TÁP
 const SX = 11825;
 clus('Giường, táp', () => {
@@ -233,9 +232,9 @@ K.spec({ title: 'Hồ sơ · Phòng ngủ 2', style: 'Xưởng vẽ tả ngạn 
     ['Bàn, ghế', 'Bàn 1 700 × 500 × 750 mặt sồi 28 trên hai giá vẽ đen, hộc 3 ngăn xanh mực. Ghế vòng cung thép đen, đệm nhung. Kệ thép 740 × 200, 3 tầng.'],
     ['Cửa, gương', 'Cánh 868 × 38 xanh mực hai ô phào, mở 90° sát tường A. Gương đứng 560 × 1 560 khung đen, đáy +510 (trên ổ cắm).'],
     ['Rèm', 'Rèm xếp lớp lanh trắng viền hai sọc xanh mực, lót cản sáng, rộng 1 290. Nắng sớm hướng Đông Nam.'],
-    ['Đèn', 'Đèn nhện ba tay 18 W ở lối đi, 2 downlight 7 W, hắt tranh 10 W/m, 2 tay đọc sách 3 W, đèn táp 6 W, tay đòn bàn học 9 W 4 000 K. CRI ≥ 90, IP20.'],
+    ['Đèn', 'Đèn nhện ba tay 18 W ở lối đi, 2 downlight 7 W, hắt tranh 10 W/m, đèn táp 6 W, tay đòn bàn học 9 W 4 000 K. CRI ≥ 90, IP20.'],
     ['Bảo trì, chi phí', 'Hút bụi vải lông cừu mỗi tuần. Mức chi phí (ước tính): trung bình; ô phào vẽ rẻ hơn phào thật nhiều lần.'] ],
-  note: 'An toàn: bậu cửa sổ ≈ 880 và có bàn 750 ngay dưới nên trẻ có thể trèo; cần kính dán an toàn và chốt giới hạn mở 100. Gờ thạch cao đặt gỗ gia cường tại đèn đọc. Gương cánh tủ phải có phim chống vỡ. Hai giá vẽ phải bắt vít vào mặt bàn.' });
+  note: 'An toàn: bậu cửa sổ ≈ 880 và có bàn 750 ngay dưới nên trẻ có thể trèo; cần kính dán an toàn và chốt giới hạn mở 100.  Gương cánh tủ phải có phim chống vỡ. Hai giá vẽ phải bắt vít vào mặt bàn.' });
 },
 '09': () => {
 // ================= 09 · PHÒNG LÀM VIỆC TẦNG 3 (x 2 600 → 5 298, y 100 → 3 920 + hốc vào tới x 6 250) =================
@@ -459,7 +458,6 @@ K.contact(3, 12640, 13080, 3420, 3790, 0.3); });
 L.commode('y', YB, -1, 12640, 13120, FF, F + 560, 380, { n: 1, mat: W, top: L.marbleG, leg: 130, name: 'Táp chân cao một cánh' });
 L.tableLamp(12880, 3640, F + 560, { h: 440, mat: L.plaster, shade: L.lin }); K.rec('pn3', 'table', { x: 12880, y: 3640, txt: 'đèn bàn đế sỏi chao lanh trên táp, 7 W 2 700 K, dimmer' });
 clus('Đồ trên táp', () => { L.books(12740, 3520, F + 560, { w: 160, d: 120, mats: [velD, W], yaw: 0.2 }); K.cyl(13040, 3530, F + 560, F + 636, 32, M.ceramicW, { seg: 22 }); });
-for (const [x, s] of [[11205, 1], [12440, -1]]) { L.arm('y', 3912, -1, x, F + 1330, { len: 180, da: s * 70, dz: 34, s: 0.62, mat: B, dir: [s * 0.25, -0.3, -1] }); K.rec('pn3', 'read', { f: 'y', c: 3920, a: x, h: 1330 }); }
 L.rug(11480, 13120, 1220, 3300, FF, { kind: 'bord' });
 // ---- TỦ ÁO LÙA xám ngọc trai
 const TOP = CL - 4, GM = L.gris;
@@ -499,7 +497,7 @@ K.spec({ title: 'Hồ sơ · Phòng ngủ 3', style: 'Tranh toàn cảnh đơn s
     ['Tủ áo', '1 995 × 600, kịch trần, 2 cánh lùa hai ô phào xám ngọc trai, tay nắm vàng cổ. Lòng treo lọt ≈ 510.'],
     ['Bàn, ghế', 'Bàn phẳng 1 700 × 500 × 750, mặt giả da đen viền vàng cổ, 3 ngăn, chân thon bọc kim loại 70. Ghế bọc lanh, ngồi cao 460, chân sau choãi vững.'],
     ['Tranh, cây', 'Tranh 670 × 870 khung vàng cổ. Cây tỉa cầu trong chậu Versailles 260.'],
-    ['Đèn', 'Chao thạch cao hắt lên 16 W ở lối đi, ngoài vùng giường; 3 downlight 7 W; đèn táp 7 W; 2 tay đọc sách 3 W; LED hắt tranh; đèn bàn 7 W; đèn ngủ cảm biến 1 W. 2 700 – 3 000 K, CRI ≥ 90, IP20.'],
+    ['Đèn', 'Chao thạch cao hắt lên 16 W ở lối đi, ngoài vùng giường; 3 downlight 7 W; đèn táp 7 W; LED hắt tranh; đèn bàn 7 W; đèn ngủ cảm biến 1 W. 2 700 – 3 000 K, CRI ≥ 90, IP20.'],
     ['Bảo trì, chi phí', 'Phủi giấy bằng chổi lông, không lau ướt. Mức chi phí (ước tính): trung bình – cao; tủ áo, phào và giấy in riêng chiếm phần lớn.']],
   note: 'Điều hoà 9 000 BTU trên tường A, thổi dọc lối đi, không thổi thẳng đầu giường. Đo lại hiện trạng sau khi trát rồi mới đặt đồ gỗ, giấy.', replaces: [] });
 },

@@ -159,9 +159,9 @@ K.spec({ title: 'Hồ sơ · Phòng ngủ 2', style: 'Căn phòng thanh cúc cho
     ['Bàn, ghế', 'Bàn 1 700 × 500 × 750 sơn bóng, góc bo R200, hộc 3 ngăn ô gối, chân trụ Ø220. Ghế xoay vỏ tròn; nếu học > 3 giờ / ngày nên thay bằng ghế công thái học cùng màu. Hai kệ 740 × 210.'],
     ['Cửa, gương', 'Cánh 868 × 32 ốp ô gối bóng, núm cầu, mở 90° sát tường A. Gương mép sóng 600 × 1 480, đáy +540 (trên ổ cắm).'],
     ['Rèm', 'Rèm cuốn vải xanh lót cản sáng rộng 1 290, hộp tròn 86. Nắng sớm hướng Đông Nam.'],
-    ['Đèn', 'Ba chỏm trần 14 W, 2 downlight 7 W, hắt trần 10 W/m, đèn thả 8 W trên táp, 2 đèn đọc 3 W, đèn bàn 8 W. 2 700 – 3 000 K, CRI ≥ 90, IP20.'],
+    ['Đèn', 'Ba chỏm trần 14 W, 2 downlight 7 W, hắt trần 10 W/m, đèn thả 8 W trên táp, đèn bàn 8 W. 2 700 – 3 000 K, CRI ≥ 90, IP20.'],
     ['Bảo trì, chi phí', 'Lau ống và cánh bóng bằng khăn sợi nhỏ; hút bụi vách nhung. Mức chi phí (ước tính): trung bình – cao.']],
-  note: 'An toàn: bậu cửa sổ ≈ 880 và có bàn 750 ngay dưới nên trẻ có thể trèo; cần kính dán an toàn và chốt giới hạn mở 100. Gờ thạch cao đặt gỗ gia cường tại đèn đọc và kẹp ống. Gương cánh tủ phải có phim chống vỡ.' });
+  note: 'An toàn: bậu cửa sổ ≈ 880 và có bàn 750 ngay dưới nên trẻ có thể trèo; cần kính dán an toàn và chốt giới hạn mở 100. Gờ thạch cao đặt gỗ gia cường tại kẹp ống. Gương cánh tủ phải có phim chống vỡ.' });
 })(),
 '09': () => STY.lib.run(() => {
 // ================= 09 · PHÒNG LÀM VIỆC THUỐC LÁ (x 2 600 → 5 298, y 100 → 3 920 + hốc vào tới x 6 250) =================
@@ -349,7 +349,7 @@ K.contact(3, 11120, 12540, 1760, 3790, 0.45, 18); L.bed(11130, 12520, 1752, 3706
 K.item('Gối ngủ, gối ống', () => { for (const s of [-1, 1]) { L.pillow(11825 + s * 345, 3570, F + 710, 620, 420, 170, L.fb(T1.l), { lean: 0.46, yaw: s * 0.03 }); L.pillow(11825 + s * 335, 3410, F + 670, 600, 370, 165, L.fb(T1.x), { lean: 0.64, yaw: -s * 0.04 }); } L.roll(11825, 3230, F + 640, 640, 80, L.cor(T1.d, 30), 0.04, Lq); });
 K.contact(3, 12650, 13090, 3370, 3800, 0.45); K.item('Táp trụ men xanh chai Ø420 × 530', () => { K.lathe(12870, 3580, FF, [[0, 0], [170, 0], [205, 20], [210, 90], [176, 170], [172, 250], [206, 330], [210, 450], [200, 510], [180, 527], [0, 527]], L.lq(T1.c, 0.12), 52); L.books(12800, 3610, FF + 527, [Mx, Md], { w: 190, d: 135, yaw: 0.2 }); });
 L.mush(12930, 3560, FF + 527, { h: 360, r: 150, mat: L.lq(T1.l, 0.35), stem: Lq, glow: '#ffd2a4' }); K.rec('pn3', 'table', { x: 12930, y: 3560, txt: 'đèn nấm trên táp 6 W 2 700 K, dimmer' });
-K.on('den', () => K.item('Hai đèn đọc, LED sau gờ', () => { for (const x of [11400, 12262]) { L.wdisc('y', 3872, -1, x, F + 1330, 36, 0, 24, Ld); K.tube([[x, 3850, F + 1330], [x, 3790, F + 1340], [x, 3764, F + 1300]], 9, Ld, { seg: 10 }); K.lathe(x, 3762, F + 1240, [[40, 0], [42, 6], [30, 44], [12, 58], [0, 60]], Lq, 22); K.cyl(x, 3762, F + 1242, F + 1247, 34, M.lamp, nc); } K.box(11300, 13180, 3846, 3856, F + HT + 34, F + HT + 41, L.gl(glow, 1.3), nc); })); for (const x of [11400, 12262]) K.rec('pn3', 'read', { f: 'y', c: 3920, a: x, h: 1330 });
+K.on('den', () => K.item('LED sau gờ đầu giường', () => { K.box(11300, 13180, 3846, 3856, F + HT + 34, F + HT + 41, L.gl(glow, 1.3), nc); })); for (const x of [11400, 12262]) K.rec('pn3', 'read', { f: 'y', c: 3920, a: x, h: 1330 });
 L.rug([L.lobe(12380, 2300, 1010, 10, 0.1, 140), L.lobe(12380, 2300, 820, 10, 0.1, 140)], FF, [L.bc('#e09f80'), L.bc('#f0bd9f')], { kind: 'len hoa mười cánh Ø2 020' });
 // ---- TỦ ÁO LÙA bọc nhung tăm
 const TOP = CL - DR - 2;
@@ -390,7 +390,7 @@ K.spec({ title: 'Hồ sơ · Phòng ngủ 3', style: 'Mơ chín: màu ấm như 
     ['Tủ áo', '1 995 × 600, cao 2 780, 2 cánh lùa: một cánh gương an toàn bo góc, một cánh bọc nhung tăm gân 52. Lòng treo lọt ≈ 510.'],
     ['Bàn, ghế', 'Bàn 1 700 × 500 × 750 hai đầu bo R200, 3 ngăn kéo mỏng, hai chân trụ thắt. Ghế ôm bouclé 640, ngồi ≈ 415.'],
     ['Tranh, cây', 'Tranh cắt lớp đơn sắc 620 × 820. Cành lá khô màu mơ trong chậu Ø270.'],
-    ['Đèn', 'Vòm Ø520 đáy +2 240 ở lối đi, ngoài vùng giường; 3 downlight 7 W; hắt trần ≈ 9,4 m; 2 đèn nấm; 2 đèn đọc 3 W; đèn ngủ cảm biến 1 W. 2 700 – 3 000 K, CRI ≥ 90, IP20.'],
+    ['Đèn', 'Vòm Ø520 đáy +2 240 ở lối đi, ngoài vùng giường; 3 downlight 7 W; hắt trần ≈ 9,4 m; 2 đèn nấm; đèn ngủ cảm biến 1 W. 2 700 – 3 000 K, CRI ≥ 90, IP20.'],
     ['Bảo trì, chi phí', 'Hút bụi vải xếp nếp và bouclé 2 tuần / lần. Mức chi phí (ước tính): trung bình – cao; vách vải và tủ chiếm phần lớn.']],
   note: 'Điều hoà 9 000 BTU trên tường A, thổi dọc lối đi, không thổi thẳng đầu giường. Đèn vòm đáy +2 240: người cao đi dưới vẫn thoáng. Cánh gương có phim chống vỡ. Đo lại hiện trạng sau khi trát rồi mới đặt đồ gỗ.', replaces: [] });
 })(),

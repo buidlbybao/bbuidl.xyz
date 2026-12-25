@@ -367,7 +367,7 @@
       ['Hốc cây', 'Hốc bầu dục 660 × 1 640 sâu 96, lòng nâu rêu; ghế tấm thông 770 × 364 mặt +440, nệm len; nhánh thép móc áo.'],
       ['Kệ soi gương', '780 × 292, mặt +752, hai cành thép neo tường. Gương mặt hồ 600 × 870 viền thép. Đôn khúc thông Ø330 cất dưới kệ.'],
       ['Đà gỗ', 'Hộp tuyết tùng 126 × 200 bọc đầu lanh tô đang nhô 100, lưng phủ rêu bảo quản. Không đục cắt kết cấu.'],
-      ['Đèn', '4 downlight 7 W 2 700 K, không có đèn trên giường. Đèn nấm 4 W, chùm 6 giọt sương trên táp, 2 đèn đọc 3 W, hắt lòng trần, hốc, sau gương (CRI ≥ 95). Dimmer, IP20.'],
+      ['Đèn', '4 downlight 7 W 2 700 K, không có đèn trên giường. Đèn nấm 4 W, chùm 6 giọt sương trên táp, hắt lòng trần, hốc, sau gương (CRI ≥ 95). Dimmer, IP20.'],
       ['Điều hoà', 'Tường B, x 4 505 → 5 260, đáy +2 480, lọt hốc, vỏ sơn #c9d0c8 lẫn vào mù. Thổi ngang lối đi.'],
       ['Bảo trì, chi phí', 'Hút bụi gò len và rêu trên đà mỗi tháng, đầu hút lông mềm. Gỗ còn vỏ: dầu cứng mỗi năm. Chi phí ước tính: trung bình – cao.'],
     ],

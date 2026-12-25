@@ -401,7 +401,6 @@
       L.bed(2, 3660, 2838, 0, { l: 2076 });
       L.drawers(2, 4900, 3690, 0, { w: 560, d: 400 });
       K.item('Đồ trên táp', () => { L.stack(4760, 3650, FF + 546, { n: 3, w: 190, d: 150 }); L.mug(5080, 3610, FF + 546, m.stoneware); });
-      L.wallDome('y', 3896, -1, [2905, 4415], F + 1330, { r: 66, out: 200 }); for (const x of [2905, 4415]) { K.rec('pn1', 'read', { f: 'y', c: 3896, a: x, h: 1330 }); }
       K.on('den', () => K.item('Đèn lồng treo ròng rọc', () => { const x = 4900, y = 3640, z = F + 1010; L.cageRaw(x, y, z, 1.15); L.rod([x, y, z + 258], [x, y, F + 1978], 4, m.steel, 6); L.pipes([[x, 3896, F + 2030], [x, y - 46, F + 2030]], 12, m.steel, { flange: [[0, 'y', -1]] }); const t = add(new THREE.TorusGeometry(34 * S, 8 * S, 8, 28), m.steel); t.rotation.y = Math.PI / 2; t.position.copy(V3([x, y + 34, F + 1978])); L.rod([x - 10, y + 34, F + 1978], [x + 10, y + 34, F + 1978], 11, m.steel); L.rod([x, y + 34, F + 1978], [x, y + 34, F + 2030], 6, m.steel); L.rod([x, y + 68, F + 1978], [x, 3890, F + 1620], 4, m.steel, 6); L.rod([x, 3896, F + 1620], [x, 3874, F + 1620], 13, m.brassA); })); K.rec('pn1', 'pendant', { x: 4900, y: 3640, txt: 'lồng thép bóng sợi LED 4 W, 2 200 K, đáy +1 010' });
       K.item('Điều hoà treo tường AC3 vỏ than', () => { const g = K.std({ color: '#3d3b39', roughness: 0.6 }); L.rb(4520, 5285, 3722, 3894, F + 2480, F + 2760, 30, g); K.box(4560, 5245, 3726, 3790, F + 2476, F + 2484, g); });
       // ---- tủ áo thép kính, băng + giá treo
@@ -433,7 +432,7 @@
           ['Tủ áo', '1 688 × 600, kịch trần. 4 cánh khung thép, kính sọc ám khói dán phim an toàn, khoang trên cánh thép. Đèn trong tủ bật khi mở cửa. Từ tủ tới chân giường 1 100.'],
           ['Táp, giá treo', 'Táp tôn sơn men 560 × 400 × 546, 2 ngăn kéo. Giá ống nước 760 × 360: băng gỗ +440, suốt treo +1 640, kệ +1 812; neo vào tường gạch, thử tải băng ngồi ≥ 200 kg.'],
           ['Bàn trang điểm', 'Mặt gỗ dày 44, 780 × 296, mặt +750, đỡ bằng ống nước bắt tường. Gương tròn Ø620 dây da. Đôn vặn ren cất dưới bàn.'],
-          ['Đèn', 'Ray 3 đầu 9 W 2 700 K rọi tủ và tranh; 2 đèn đọc chao men 4 W; đèn lồng 4 W 2 200 K trên táp; 2 đèn gương 5 W 3 000 K; đèn ốp chụp lưới ở hốc cửa. Đều có dimmer, IP20.'],
+          ['Đèn', 'Ray 3 đầu 9 W 2 700 K rọi tủ và tranh; đèn lồng 4 W 2 200 K trên táp; 2 đèn gương 5 W 3 000 K; đèn ốp chụp lưới ở hốc cửa. Đều có dimmer, IP20.'],
           ['Điều hoà', 'Tường B, x 4 520 → 5 285, đáy +2 480, vỏ sơn than; thổi ngang lối đi về tường A. Ống nước ngưng dốc ≥ 1 %.'],
           ['Bảo trì, chi phí', 'Hút bụi mặt gạch và thảm mỗi tháng; dưỡng da 6 tháng/lần; lau kính sọc theo chiều rãnh. Mức chi phí ước tính: trung bình – cao (tủ thép kính nặng nhất).'] ],
         note: 'Đầu lanh tô LT-600E nhô 100 vào phòng tại y 2 695 → 2 795, cao ≈ +2 180: bọc bằng hộp thép chữ I làm đèn rọi tranh, không đục cắt kết cấu.' });

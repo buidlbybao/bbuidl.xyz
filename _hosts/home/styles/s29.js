@@ -336,7 +336,7 @@ K.spec({
     ['Băng, móc áo', 'Băng nhung 750 × 370, mặt +390, lưng 4 ô gối, 4 núm móc cao 1 580. Neo tường gạch.'],
     ['Bàn trang điểm', 'Treo trục 3: 820 × 330, mặt +748; gương tròn Ø720; đôn Ø380 đẩy vào gầm. Lối cạnh giường còn ≈ 600.'],
     ['Rèm · nắng tây bắc', 'Voan xanh + nhung cản sáng ≥ 95 %, kéo từ 14 giờ. Kính dán phim cách nhiệt, hỏi nhà cung cấp để tránh nứt nhiệt.'],
-    ['Đèn', 'Vầng trần Ø2 300 hắt gián tiếp 2 700 K có dimmer, 3 downlight 7 W ngoài giường, 2 đèn đọc 3 W, 2 chỏm cạnh gương CRI ≥ 95, đèn nấm 8 W. Không có đèn treo trên giường.'],
+    ['Đèn', 'Vầng trần Ø2 300 hắt gián tiếp 2 700 K có dimmer, 3 downlight 7 W ngoài giường, 2 chỏm cạnh gương CRI ≥ 95, đèn nấm 8 W. Không có đèn treo trên giường.'],
     ['Điều hoà', 'Tường B, x 4 520 → 5 285, đáy +2 480, sơn vỏ cùng màu (sơn phun nhựa, không sơn cửa gió); khoá cánh gió không quét về gối.'],
     ['Bảo trì · chi phí', 'Hút bụi rèm, diềm hai tuần một lần; sàn nhuộm chấm lại chỗ xước. Mức chi phí ước tính: cao.'],
   ],

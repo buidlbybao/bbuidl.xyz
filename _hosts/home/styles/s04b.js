@@ -219,7 +219,6 @@ _b: () => STY.rooms.__h ??= (() => {
   L.cabinet(12860, 3610, 180, { st: 2, w: 470, d: 370, h: 520, leg: 190, name: 'Táp teak 470 × 370 × 520', cols: [{ k: 'drawers', n: 2, col: 'cam' }] });
   K.item('Sách, đồng hồ báo thức', () => { L.books(12760, 3600, FF + 520, ['mutat', 'ket'], { w: 190, d: 140 }); L.at(12980, 3580, FF + 520, 170, () => { for (const q of [-1, 1]) L.leg([q * 34, 0, 0], [q * 18, 0, 26], 5, 5, M.brass, false); H.disc(0, -22, 66, 50, 44, L.lac('cam')); H.disc(0, 22, 66, 42, 2, L.lac('kem')); K.bar([0, 25, 66], [0, 25, 96], 4, 2, M.black); K.bar([0, 25, 66], [22, 25, 72], 4, 2, M.black); }); });
   L.pendant(12860, 3560, F + 1290, CL, { kind: 'globe', r: 120 }); K.rec('pn2', 'pendant', { x: 12860, y: 3560, txt: 'cầu sữa Ø240, 6 W 2 700 K, công tắc đầu giường' });
-  L.sconce('y', YB - 3, -1, [11330, 12310], F + 1146, { col: 'cam', s: 0.55, up: false }); for (const x of [11330, 12310]) K.rec('pn2', 'read', { f: 'y', c: YB, a: x, h: 1146 });
   // ---- TỦ ÁO 2 CÁNH LÙA: đĩa tròn lớn chẻ đôi
   L.contact(2, 13200, 13800, 1935, 3900, 0.45);
   K.item('Tủ áo lùa 1 995 × 600, đĩa tròn chẻ đôi', () => { const t = CL - 4, W = M.walnut, y0 = 1925, hf = (yc, zc, R, sg) => { const p = []; for (let i = 0; i <= 30; i++) { const a = -Math.PI / 2 + Math.PI * i / 30; p.push([yc + sg * R * Math.cos(a), zc + R * Math.sin(a)]); } return p; };
@@ -261,7 +260,7 @@ _b: () => STY.rooms.__h ??= (() => {
       ['Bàn, ghế', 'Bàn teak 1 700 × 500 × 750, 4 ngăn kéo mỏng bốn màu, chân xoè. Ghế vỏ đúc xanh két, ngồi 440; ngồi học lâu nên thay ghế chỉnh được độ cao.'],
       ['Góc nghe nhạc', 'Tủ 760 × 350 × 560 để máy quay đĩa và ngăn đĩa than. Kệ String 710 × 220 hai tầng ở +1 300, +1 640. Tranh boomerang 620 × 820.'],
       ['Rèm', 'Rèm cuốn cản sáng in cung tròn, rộng 1 320, thanh teak dưới; hướng Đông Nam có nắng sớm.'],
-      ['Đèn', '4 downlight 7 W 3 000 K; LED quanh đĩa trần 10 W/m 2 700 K; cầu sữa Ø240 cạnh giường, không treo trên giường; 2 đèn đọc nón cam 3 W; đèn nấm bàn học 8 W 4 000 K. CRI ≥ 90, IP20.'],
+      ['Đèn', '4 downlight 7 W 3 000 K; LED quanh đĩa trần 10 W/m 2 700 K; cầu sữa Ø240 cạnh giường, không treo trên giường; đèn nấm bàn học 8 W 4 000 K. CRI ≥ 90, IP20.'],
       ['Chi phí, bảo trì', 'Mức chi phí ước tính: trung bình; tủ áo là phần lớn nhất. Giữ mỗi màu 0,5 lít để dặm. Teak lau dầu 6 tháng/lần.'] ],
     note: 'An toàn: bậu cửa sổ ≈ 870, ngay trên bàn 750; cần kính dán an toàn và chốt giới hạn độ mở 100 mm. Tủ đĩa, kệ String bắt vít vào tường. Đi giữa chân giường và tủ đĩa còn ≈ 1 250.', replaces: [] });
 },
@@ -496,7 +495,6 @@ _b: () => STY.rooms.__h ??= (() => {
   L.cabinet(12860, 3610, 180, { st: 3, w: 500, d: 380, h: 560, leg: 200, name: 'Táp teak 500 × 380 × 560', cols: [{ k: 'drawers', n: 1 }] });
   K.on('den', () => K.item('Đèn bàn chân teak, chao vải', () => { const x = 12950, y = 3640, z = FF + 560; K.lathe(x, y, z, [[0, 0], [62, 0], [66, 14], [40, 60], [52, 130], [34, 210], [14, 250], [12, 290], [0, 290]], M.walnut, 32); K.cyl(x, y, z + 236, z + 246, 24, M.brass); K.cyl(x, y, z + 270, z + 470, 150, H.sh ??= K.std({ color: '#f6e6c4', roughness: 0.95, emissive: '#ffcb85', emissiveIntensity: 0.5, side: THREE.DoubleSide }), { r2: 112, seg: 40, open: true }); L.ball(x, y, z + 360, 40, M.lamp); })); K.rec('pn3', 'table', { x: 12950, y: 3640, txt: 'đèn bàn chao vải, 6 W 2 700 K' });
   K.item('Sách, cốc nước', () => { const z = L.books(12730, 3590, FF + 560, ['reu', 'kem'], { w: 180, d: 140 }); K.lathe(12745, 3590, z, [[0, 0], [28, 0], [36, 14], [37, 74], [33, 74], [30, 14], [0, 10]], L.lac('kem'), 24); });
-  L.sconce('y', 3916, -1, [11420, 12330], F + 1300, { col: 'kem', s: 0.55, up: false }); for (const x of [11420, 12330]) K.rec('pn3', 'read', { f: 'y', c: 3920, a: x, h: 1300 });
   H.pic('Tranh "Đồi trăng" 1 000 × 620', 'y', 3916, -1, 11375, 12375, F + 1560, F + 2180, (g, w, h) => { g.fillStyle = '#f1e6cd'; g.fillRect(0, 0, w, h); const D = (x, y, r, c) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }; D(w * 0.7, h * 0.36, h * 0.2, '#cf9136'); D(w * 0.22, h * 1.12, h * 0.78, '#8b8852'); D(w * 0.22, h * 1.12, h * 0.6, '#a9a676'); D(w * 0.22, h * 1.12, h * 0.42, '#cfc79b'); D(w * 0.78, h * 1.2, h * 0.7, '#6b6a3a'); D(w * 0.78, h * 1.2, h * 0.52, '#8b8852'); D(w * 0.78, h * 1.2, h * 0.34, '#a5683c'); K.speck(g, w, h, 9000, 0.05); });
   // ---- TỦ ÁO LÙA: teak phẳng, tay nắm viên thuốc
   L.contact(3, 13230, 13800, 1930, 3910, 0.42);
@@ -538,7 +536,7 @@ _b: () => STY.rooms.__h ??= (() => {
       ['Bàn viết, ghế', 'Bàn teak 1 700 × 500 × 750, 3 ngăn kéo mỏng. Ghế teak lưng cong, ngồi 450.'],
       ['Góc đọc', 'Ghế bành teak 690 × 740, ngồi ≈ 420, tay vịn 564 để tì khi đứng dậy. Bàn tròn Ø340 × 500. Gương mặt trời Ø660. Còn ≈ 780 tới chân giường.'],
       ['Rèm', 'Rèm cuốn kem cản sáng 1 320, mép vỏ sò, chỉ ô liu.'],
-      ['Đèn', 'Đèn 4 tầng chao Ø460 9 W 2 700 K, nằm giữa giường và tủ, không trên mặt giường; 4 downlight 7 W 3 000 K; đèn bàn 6 W; 2 đèn đọc 3 W; đèn viết 7 W 4 000 K; đèn ngủ cảm biến 1 W trên lối ra cửa. IP20, CRI ≥ 90, dimmer.'],
+      ['Đèn', 'Đèn 4 tầng chao Ø460 9 W 2 700 K, nằm giữa giường và tủ, không trên mặt giường; 4 downlight 7 W 3 000 K; đèn bàn 6 W; đèn viết 7 W 4 000 K; đèn ngủ cảm biến 1 W trên lối ra cửa. IP20, CRI ≥ 90, dimmer.'],
       ['Chi phí, bảo trì', 'Mức chi phí ước tính: trung bình; tủ áo và vách teak chiếm phần lớn. Bouclé hút bụi hằng tuần, tránh móng vật nuôi.'] ],
     note: 'Điều hoà trên tường A, thổi dọc lối đi, không thẳng đầu giường. Đo lại sau khi trát rồi mới đặt đồ gỗ. Cửa sổ bậu ≈ 870: chốt giới hạn độ mở 100 mm.', replaces: [] });
 },

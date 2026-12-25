@@ -339,7 +339,7 @@
       ['Hốc vòm ngồi', '650 rộng, đỉnh +2 060, sâu 96; bệ gỗ dày 70, mặt +440, sâu 280, đệm lanh, 4 móc cành. Neo vào tường gạch, thử tải ≥ 200 kg.'],
       ['Kệ trang điểm', 'Tấm gỗ treo 780 × 292 × 80, mặt +752. Gương viên sỏi 580 × 820. Đôn khúc gỗ Ø330 cất dưới kệ. Lối cạnh giường ≈ 610.'],
       ['Đà gỗ', 'Hộp gỗ cũ 126 × 200 dài 2 690 bọc đầu lanh tô đang nhô 100 vào phòng. Không đục cắt kết cấu. LED mặt dưới rọi tranh giấy 560 × 720.'],
-      ['Đèn', '4 downlight 7 W 2 700 K, không có đèn trên giường. Hắt quanh lỗ trần, đáy hốc dài, hốc vòm, sau gương (CRI ≥ 95). Lồng giấy dó Ø330 trên bục táp 6 W; 2 đèn đọc 3 W. Dimmer, IP20.'],
+      ['Đèn', '4 downlight 7 W 2 700 K, không có đèn trên giường. Hắt quanh lỗ trần, đáy hốc dài, hốc vòm, sau gương (CRI ≥ 95). Lồng giấy dó Ø330 trên bục táp 6 W. Dimmer, IP20.'],
       ['Điều hoà', 'Tường B, x 4 505 → 5 260, đáy +2 480, lọt hốc nên chỉ nhô ≈ 95. Thổi ngang lối đi, không quét về phía gối.'],
       ['Bảo trì, chi phí', 'Vữa đất: quét khô, không lau ướt. Lanh giặt 30 °C, không cần ủi. Gỗ thoa dầu mỗi năm. Chi phí ước tính: trung bình – cao, phần lớn ở công trát và tủ.'],
     ],

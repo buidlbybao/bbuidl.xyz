@@ -161,7 +161,7 @@ return {
         ['Tủ treo', '1 200 × 330 × 860, đáy +1 430: khung óc chó, hai cánh kem xám, cột hở ba ngăn 290 và hốc dài 290, đèn giấu mép trên. Bắt ke vào tường gạch, thử tải 100 kg. Máy lạnh trong hộp phía trên, khe thoáng ≥ 70 %.'],
         ['Sàn, trần', 'Gỗ kỹ thuật bản 273 nâu ấm #8e6f53 dầu lì; thảm len bện 1 660 × 1 500. Trần +2 760 trắng kem.'],
         ['Cửa, rèm', 'Cánh óc chó 868, khung óc chó bo mềm, mở nép tường A. Màn cuốn cản sáng màu lanh, không dây kéo.'],
-        ['Đèn', '2 đèn âm lùi sâu, 3 đoạn LED dây 24 V giấu, 1 bóng kính sữa, 2 đèn đọc đầu nhỏ; tổng 70 W. Nhóm: Sáng · Bàn · Dịu · Đọc · Đêm. Vị trí từng đèn, độ rọi, mạch điện: trang <a href="/chieu-sang">Hệ chiếu sáng</a>.'],
+        ['Đèn', '2 đèn âm lùi sâu, 3 đoạn LED dây 24 V giấu, 1 bóng kính sữa; tổng 58 W. Nhóm: Sáng · Bàn · Dịu · Đêm. Vị trí từng đèn, độ rọi, mạch điện: trang <a href="/chieu-sang">Hệ chiếu sáng</a>.'],
         ['Bảo trì, chi phí', 'Hút bụi đầu giường 2 tuần/lần, dầu mặt bàn mỗi năm. Mức chi phí ước tính: trung bình – cao, phần lớn ở góc bàn và tủ treo.']],
       note: 'Bậu cửa sổ cao ≈ 880, tủ thấp 750 ngay dưới: kính dán an toàn và chốt giới hạn mở 100 mm. Khi kéo ghế ra ngồi, lối giữa ghế và chân giường còn ≈ 550.' });
       STY.lib.sys('07', _sn);
@@ -225,7 +225,7 @@ return {
         ['Trần, rèm', 'Trần phẳng +2 760. Khe rèm âm 150: voan lanh hai bên, màn cuốn lọc nắng 3 – 5 % hạ từ 14 giờ. Máy lạnh treo tường 12 000 BTU đặt lộ mặt trong hộc trần trục A, thổi ngang phòng, cánh gió chỉnh lên để không tạt vào mặt người ngồi.'],
         ['Sàn', 'Gỗ kỹ thuật bản 273 nâu ấm #8e6f53 chạy liền vào hốc, nẹp kim loại 6 ở ngưỡng x 6 300. Thảm len bện 1 760 × 1 500.'],
         ['Cửa, lối đi', 'Cánh óc chó 866, khung bo mềm, chặn ở ≈ 84°. Dải dọc tường A trống ≈ 700 – 1 000 từ hốc ra ban công.'],
-        ['Đèn, điện', '6 đèn âm lùi sâu, 2 đoạn LED dây 24 V giấu, 1 đèn đọc đầu nhỏ; tổng 127 W. Nhóm: Bàn · Dịu · Sáng · Đọc. Vị trí từng đèn, độ rọi, mạch điện: trang <a href="/chieu-sang">Hệ chiếu sáng</a>. Dưới mỗi bàn 2 ổ đôi và 1 ổ mạng cao 806.'],
+        ['Đèn, điện', '6 đèn âm lùi sâu, 2 đoạn LED dây 24 V giấu; tổng 118 W. Nhóm: Bàn · Dịu · Sáng. Vị trí từng đèn, độ rọi, mạch điện: trang <a href="/chieu-sang">Hệ chiếu sáng</a>. Dưới mỗi bàn 2 ổ đôi và 1 ổ mạng cao 806.'],
         ['Bảo trì, chi phí', 'Hút bụi len hằng tuần, dầu mặt bàn 6 tháng/lần. Mức chi phí ước tính: trung bình.']],
       note: 'Gọi hình quay lưng về trục A: bật riêng mạch phông họp, tắt đèn âm phía sau. Bàn gần cửa kính hứng nắng chiều tây bắc: hạ màn cuốn. Len ép chỉ giảm vang, không cách âm với đường phố; chọn loại chậm cháy.', replaces: ['Phòng làm việc tầng 3'] });
       STY.lib.sys('09', _sn);
@@ -352,7 +352,7 @@ return {
         ['Máy lạnh', 'Trong hộp liền sâu 240, nan tháo được, thổi dọc lối đi, không thổi thẳng đầu giường; khe thoáng ≥ 70 %.'],
         ['Sàn, trần', 'Óc chó bản 273 dầu lì, không gờ bậc. Trần phẳng +2 870. Thảm len bện 1 340 × 1 360 có đế chống trượt.'],
         ['Cửa, rèm', 'Cánh óc chó 868, khung bo mềm. Màn cuốn cản sáng và voan lanh hai bên trong hộp phẳng 100.'],
-        ['Đèn', '2 đèn âm lùi sâu, 4 đoạn LED dây 24 V giấu, 1 bóng kính sữa, 2 đèn đọc đầu nhỏ; tổng 86 W. Nhóm: Sáng · Bàn · Dịu · Đọc · Đêm. Vị trí từng đèn, độ rọi, mạch điện: trang <a href="/chieu-sang">Hệ chiếu sáng</a>.'],
+        ['Đèn', '2 đèn âm lùi sâu, 4 đoạn LED dây 24 V giấu, 1 bóng kính sữa; tổng 68 W. Nhóm: Sáng · Bàn · Dịu · Đêm. Vị trí từng đèn, độ rọi, mạch điện: trang <a href="/chieu-sang">Hệ chiếu sáng</a>.'],
         ['Bảo trì, chi phí', 'Hút bụi giường bọc 2 tuần/lần, dầu gỗ mỗi năm. Mức chi phí ước tính: trung bình – cao.']],
       note: 'Bậu cửa sổ thấp hơn 900 và có bàn bên dưới: dùng kính dán an toàn, chốt giới hạn mở 100 mm. Nắp băng ngồi dùng bản lề giảm chấn để không kẹp tay trẻ.', replaces: [] });
       STY.lib.sys('11', _sn);

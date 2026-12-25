@@ -197,7 +197,7 @@ return {
   for (const [x, y] of [[11850, 1150], [12700, 2700], [13480, 950]]) K.E.dl('pn2', st, x, y); cur = G[2]; LAYER = 'tang2';
   K.glow('y', 3690, -1, 11080, 13170, 1150, 2800, { color: WARM, k: 0.14, st }); K.glow('y', YB, -1, 12560, 13170, 500, 1500, { type: 'pool', color: WARM, k: 0.22, st }); K.glow('z', F + 752, 1, 13330, 13800, 1200, 1760, { type: 'pool', k: 0.4, st }); K.glow('y', 134, 1, 11950, 13090, 600, 2800, { type: 'cone', color: WARM, k: 0.3, st });
   K.light(12300, 1900, CL - 350, { i: 1.25, d: 5, color: LC }); K.light(12900, 3300, F + 1500, { i: 0.65, d: 2.8, color: LC }); K.light(13500, 1450, F + 1150, { i: 0.55, d: 2.4, color: LC }); K.light(12000, 3300, F + 1900, { i: 0.6, d: 2.8, color: LC });
-  tidy(2, OLD, [['Cửa thông, khuôn cửa', /Khuôn/], ['Đồ trên kệ, trên bàn', /Sách|Máy tính|Kệ tấm/], ['Đèn đọc nhánh thép', /Đèn đọc/], ['Tủ áo lùa, bảng ghim', /Tủ áo|Ảnh, bản đồ/], ['Bản đồ núi đắp lớp', /Bản đồ núi|Cờ ghim/]]);
+  tidy(2, OLD, [['Cửa thông, khuôn cửa', /Khuôn/], ['Đồ trên kệ, trên bàn', /Sách|Máy tính|Kệ tấm/], ['Tủ áo lùa, bảng ghim', /Tủ áo|Ảnh, bản đồ/], ['Bản đồ núi đắp lớp', /Bản đồ núi|Cờ ghim/]]);
   K.view(st, 'Từ cửa vào', 11500, 640, [12560, 3500, 1130]);
   K.view(st, 'Bàn, vách leo', 11950, 1900, [13400, 430, 1080]);
   K.view(st, 'Từ bàn về giường', 13080, 700, [11900, 3500, 960]);
@@ -212,7 +212,7 @@ return {
       ['Bàn, ghế', 'Tấm thông 1 693 × 494 × 56, mặt +750, hai chân cành thép kê đá. Ghế lưng nhánh khung tuyết tùng.'],
       ['Vách leo mini', 'Ván ép bạch dương 18 mặt thông 1 000 × 2 250 trên khung thép neo tường gạch, 54 lỗ ren M10, 14 mấu nhựa. Nệm rơi 1 020 × 850 × 160. Chỉ đu và leo thấp dưới 1 500, tải thử 200 kg.'],
       ['Táp, kệ', 'Táp composite dáng bốn hòn cuội chồng, mặt ≈ +450. Kệ thông 620 × 214 ở +1 396.'],
-      ['Đèn', '3 spot mũ nấm 7 W trên nhánh thép, 3 downlight 7 W, khe trần rọi bản đồ, 2 đèn đọc 3 W, đèn bàn 6 W 4 000 K. Còn lại 2 700 K, dimmer.'],
+      ['Đèn', '3 spot mũ nấm 7 W trên nhánh thép, 3 downlight 7 W, khe trần rọi bản đồ, đèn bàn 6 W 4 000 K. Còn lại 2 700 K, dimmer.'],
       ['Bảo trì, chi phí', 'Hút bụi mép lớp núi mỗi tháng; siết mấu leo mỗi 3 tháng; bần phủ sáp gốc nước. Chi phí ước tính: trung bình.']],
     note: 'Vách leo: không leo quá đầu, không leo khi nệm rơi chưa trải; tháo mấu dưới 1 200 nếu nhà có trẻ dưới 6 tuổi. Bậu cửa sổ cao ≈ 880 và có bàn ngay dưới: kính dán an toàn, chốt giới hạn độ mở 100 mm. Không có đèn chùm trên giường.', replaces: [] });
 },
@@ -456,7 +456,7 @@ return {
   K.rec('pn3', 'strip', { x: 12120, y: 3466, txt: 'khe trần rọi lướt tường dương xỉ 2,1 m, 2 700 K' });
   K.glow('y', YB, -1, 11080, 13170, 1000, 2830, { color: WARM, k: 0.16, st }); K.glow('y', YB, -1, 12560, 13160, 480, 1500, { type: 'pool', color: WARM, k: 0.2, st }); K.glow('y', 104, 1, 11950, 13200, 900, 2300, { type: 'cone', color: WARM, k: 0.3, st }); K.glow('z', F + 752, 1, 13330, 13800, 430, 960, { type: 'pool', k: 0.35, st }); K.glow('x', 11074, 1, 1190, 1710, 20, 420, { type: 'pool', k: 0.3, st }); L.dapple('z', F + 20, 1, 11700, 13300, 500, 1900, { st: 3, k: 0.22 });
   K.light(12250, 1850, CL - 380, { i: 1.25, d: 5.2, color: LC }); K.light(12880, 3500, F + 1050, { i: 0.75, d: 2.8, color: LC }); K.light(12000, 3600, F + 1500, { i: 0.5, d: 2.6, color: LC }); K.light(13480, 760, F + 1150, { i: 0.5, d: 2.2, color: LC });
-  tidy(3, OLD, [['Cửa thông, khuôn cửa', /Khuôn/], ['Đèn đọc nhánh thép', /Đèn đọc/], ['Rèm nhuộm chuyển sương – rêu', /Rèm|rèm/], ['Ba tranh lá ép', /Tranh ép/]]);
+  tidy(3, OLD, [['Cửa thông, khuôn cửa', /Khuôn/], ['Rèm nhuộm chuyển sương – rêu', /Rèm|rèm/], ['Ba tranh lá ép', /Tranh ép/]]);
   K.view(3, 'Tường dương xỉ hoá thạch', 12560, 760, [12130, 3700, 1080]);
   K.view(3, 'Bàn thông bên cửa sổ', 11750, 1600, [13700, 960, 1060]);
   K.view(3, 'Tường A, chỗ hành lý', 12950, 3060, [12240, 100, 1060]);
@@ -471,7 +471,7 @@ return {
       ['Tủ áo', '1 890 × 640, kịch trần, 2 cánh lùa khung tuyết tùng 52, ô nhựa ép dương xỉ thật 4 mm, tay nắm đồng tối 300.'],
       ['Bàn, ghế', 'Tấm thông 1 693 × 494 × 56, mặt +750, hai khúc thông làm chân, ngăn kéo 860. Ghế lưng nhánh đệm len sáng.'],
       ['Tường A', 'Ghế băng 1 050 × 350 cao 440 để va li và ngồi mang giày, chân cành thép; ba tranh lá ép 310 × 460.'],
-      ['Đèn', '2 downlight 7 W, tán lá 14 W, khe trần rọi tường 2,1 m, đèn nấm 5 W, 2 đèn đọc 3 W, đèn bàn 6 W 4 000 K, đèn ngủ cảm biến lối ra cửa. Còn lại 2 700 K, dimmer.'],
+      ['Đèn', '2 downlight 7 W, tán lá 14 W, khe trần rọi tường 2,1 m, đèn nấm 5 W, đèn bàn 6 W 4 000 K, đèn ngủ cảm biến lối ra cửa. Còn lại 2 700 K, dimmer.'],
       ['Bảo trì, chi phí', 'Tường in nổi: hút bụi đầu lông mềm mỗi tháng. Chi phí ước tính: trung bình – cao, phần lớn ở vữa in và cánh tủ.']],
     note: 'Bậu cửa sổ cao ≈ 870 và có bàn ngay dưới: kính dán an toàn, chốt giới hạn độ mở 100 mm. Phòng cho người lớn tuổi nên không dùng rêu bảo quản, tránh bụi và mùi. Tranh, ô tủ ép lá: giữ khỏi nắng thẳng để khỏi phai.', replaces: [] });
 },

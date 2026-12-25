@@ -225,7 +225,7 @@ _b: () => STY.rooms.__h ??= (() => {
       ['Bàn, ghế', 'Bàn 1 700 × 500 × 750 mặt linoleum đen, hai khung ống kín, một hộc vàng 420. Ghế công xôn tựa tròn, ngồi 455; ngồi học lâu nên thay ghế chỉnh được độ cao.'],
       ['Góc nhạc', 'Tủ 700 × 340 × 480, hai loa đứng 250 × 280 × 700, tranh khối 640 × 900, kệ lưới 680 × 620 ở +1 230.'],
       ['Rèm', 'Rèm cuốn cản sáng trắng, khối đỏ, vạch đen, rộng 1 320; hướng Đông Nam có nắng sớm.'],
-      ['Đèn', '4 downlight 7 W 3 000 K; LED mảng trần 2 700 K; cầu sữa đội đĩa đỏ cạnh giường, không treo trên giường; 2 đèn đọc cần ống 3 W; đèn bàn học 8 W 4 000 K. CRI ≥ 90, IP20.'],
+      ['Đèn', '4 downlight 7 W 3 000 K; LED mảng trần 2 700 K; cầu sữa đội đĩa đỏ cạnh giường, không treo trên giường; đèn bàn học 8 W 4 000 K. CRI ≥ 90, IP20.'],
       ['Chi phí, bảo trì', 'Mức chi phí ước tính: trung bình; tủ áo là phần lớn nhất. Giữ 0,5 lít sơn đỏ để dặm.'] ],
     note: 'An toàn: bậu cửa sổ ≈ 870, ngay trên bàn 750; cần kính dán an toàn và chốt giới hạn độ mở 100 mm. Tủ, kệ lưới bắt vít vào tường. Đi giữa chân giường và tủ thấp còn ≈ 1 270.', replaces: [] });
 },
@@ -499,7 +499,7 @@ _b: () => STY.rooms.__h ??= (() => {
       ['Bàn viết, ghế', 'Bàn 1 700 × 500 × 750 mặt linoleum trắng, hộc xám 520. Ghế công xôn tựa vuông, ngồi 455.'],
       ['Góc đọc', 'Ghế hai vòng tròn 700 × 720, ngồi ≈ 410, vòng ống làm tay tì khi đứng dậy. Bàn phụ Ø350 cao 520. Gương Ø660, đồng hồ Ø300. Còn ≈ 780 tới chân giường.'],
       ['Rèm', 'Rèm cuốn vải thô xám cản sáng 1 320, viền đậm, chỉ xanh nhạt.'],
-      ['Đèn', 'Ba đĩa trắng Ø460 9 W 2 700 K giữa giường và tủ, không trên mặt giường; 4 downlight 7 W 3 000 K; đèn trụ đầu giường 6 W; 2 đèn đọc 3 W; đèn viết 7 W 4 000 K; đèn ngủ cảm biến 1 W trên lối ra cửa. IP20, CRI ≥ 90, dimmer.'],
+      ['Đèn', 'Ba đĩa trắng Ø460 9 W 2 700 K giữa giường và tủ, không trên mặt giường; 4 downlight 7 W 3 000 K; đèn trụ đầu giường 6 W; đèn viết 7 W 4 000 K; đèn ngủ cảm biến 1 W trên lối ra cửa. IP20, CRI ≥ 90, dimmer.'],
       ['Chi phí, bảo trì', 'Mức chi phí ước tính: trung bình; tủ áo và vách vải chiếm phần lớn. Vải hút bụi hằng tuần, chọn loại chống mốc vì khí hậu ẩm.'] ],
     note: 'Điều hoà trên tường A, thổi dọc lối đi, không thẳng đầu giường. Đo lại sau khi trát rồi mới đặt đồ. Cửa sổ bậu ≈ 870: chốt giới hạn độ mở 100 mm.', replaces: [] });
 },

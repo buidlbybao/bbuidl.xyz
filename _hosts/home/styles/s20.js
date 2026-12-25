@@ -610,7 +610,7 @@ return { name: 'Boho tự do', rail: 'oak', riser: 'white', map: MAP, names: NAM
           ['Ghế, ván móc', 'Ghế 748 × 370 × 440 nệm kilim, dưới là giỏ. Ván 3 móc ở +1 640. Chậu treo góc tường, đáy +1 720, móc vào dầm.'],
           ['Bàn trang điểm', '780 × 296 × 752, 2 ngăn kéo, bắt tường và 2 chân tiện. Gương Ø570 khung gỗ khảm chấm, viền tua. Đôn mặt đan Ø350.'],
           ['Rèm', 'Voan ngà kéo cả ngày; lớp cản sáng mù tạt ≥ 95 %, kéo từ khoảng 14 giờ vì nắng tây bắc. Rèm hạt gỗ 910 ở lối vào, cao 300 – 560 khỏi sàn, móc gỡ được.'],
-          ['Đèn', 'Đèn chao mận Ø520 ở khoảng trống trước giường 12 W; đèn thả cạnh giường 6 W; 2 đèn đọc 3 W; 4 downlight 7 W 3 000 K, không cái nào trên giường. 2 700 K, CRI ≥ 90.'],
+          ['Đèn', 'Đèn chao mận Ø520 ở khoảng trống trước giường 12 W; đèn thả cạnh giường 6 W; 4 downlight 7 W 3 000 K, không cái nào trên giường. 2 700 K, CRI ≥ 90.'],
           ['Điều hoà', 'Tường B, x 4 520 → 5 285, đáy +2 480; khoá cánh gió không quét về phía gối.'],
           ['Bảo trì · chi phí', 'Hút bụi macramé, tua mỗi 2 tuần, giặt voan 3 tháng/lần. Mức chi phí ước tính: trung bình.'],
         ],

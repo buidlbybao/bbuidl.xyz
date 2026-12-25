@@ -247,9 +247,9 @@
         ['Bàn học', 'Mặt sồi mép lượn 1 800 × 440–520, cao 750. Trụ sóng tròn 3 ngăn kéo 416 × 348, chân trụ Ø160. Ghế xoay da caramel.'],
         ['Kệ, tranh', 'Kệ viên thuốc sồi 740 × 520 × 190 trên tường A; tranh giấy cắt 520 × 720.'],
         ['Rèm', 'Rèm cuốn cản sáng 1 280 trong hộp bo tròn, thêm voan ngắn hai bên; dây kéo có kẹp giữ an toàn trẻ em.'],
-        ['Đèn', '3 downlight 7 W 3 000 K; LED 2 700 K dimmer ở trần và đồi cát; đèn mây trên táp; 2 đèn đọc 3 W; đèn nấm bàn 5 W. Cần thêm đèn bàn 4 000 K khi học lâu. CRI ≥ 90, IP20.'],
+        ['Đèn', '3 downlight 7 W 3 000 K; LED 2 700 K dimmer ở trần và đồi cát; đèn mây trên táp; đèn nấm bàn 5 W. Cần thêm đèn bàn 4 000 K khi học lâu. CRI ≥ 90, IP20.'],
         ['Bảo trì, chi phí', 'Hút bụi rãnh sóng và bouclé 2 tuần/lần. Mức chi phí ước tính: trung bình – cao, phần lớn ở trần và tủ cắt cong.']],
-      note: 'Bậu cửa sổ cao ≈ 880, bàn 750 ngay dưới: cần kính dán an toàn và chốt giới hạn độ mở 100 mm. Đặt gỗ gia cường trong vách tại chỗ treo táp, đèn đọc và kệ.' });
+      note: 'Bậu cửa sổ cao ≈ 880, bàn 750 ngay dưới: cần kính dán an toàn và chốt giới hạn độ mở 100 mm. Đặt gỗ gia cường trong vách tại chỗ treo táp và kệ.' });
   },
   // ================================================================ 09 · PHÒNG LÀM VIỆC TẦNG 3: bức tường lượn sóng tròn ôm bàn làm việc và góc đọc
   '09': () => {

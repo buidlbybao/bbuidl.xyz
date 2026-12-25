@@ -436,7 +436,7 @@
           ['Bàn trang điểm', 'Treo tường trục 3: 780 × 275, mặt +750, hai ngăn kéo mặt mây, tay đỡ uốn. Gương tròn Ø600, hai đèn opal hai bên mặt. Đôn Ø350. Lối đi cạnh giường ≈ 610.'],
           ['Rèm · nắng tây bắc', 'Lớp voan kéo ban ngày; lớp vàng nghệ cản sáng ≥ 95 %, mặt lưng sáng màu, kéo từ 14 giờ. Kính dán phim cách nhiệt trung tính, hỏi nhà cung cấp kính trước khi dán.'],
           ['Tranh', 'Ba tranh lá in giấy dó 400 × 520 trên đầu giường, nhẹ dưới 2 kg, móc âm. Sơn mài trúc 440 × 610 dưới hộp rọi.'],
-          ['Đèn', '4 downlight 7 W 3 000 K, không có đèn trên giường; LED hắt trần 2 700 K dimmer; 2 đèn đọc đồng 3 W; đèn táp opal 5 W; 2 đèn cạnh gương CRI ≥ 95; hộp rọi tranh. IP20.'],
+          ['Đèn', '4 downlight 7 W 3 000 K, không có đèn trên giường; LED hắt trần 2 700 K dimmer; đèn táp opal 5 W; 2 đèn cạnh gương CRI ≥ 95; hộp rọi tranh. IP20.'],
           ['Điều hòa', 'Tường B, x 4 520 → 5 285, đáy +2 440, hở trên 100 để hút gió; cánh gió không quét về gối. Ống nước ngưng dốc ≥ 1 %.'],
           ['Bảo trì · chi phí', 'Hút bụi lá sách, mây mỗi tuần; giặt voan 3 tháng/lần; không lau ướt mây. Mức chi phí ước tính: cao (tủ lá sách và giường khung là phần lớn).'],
         ],

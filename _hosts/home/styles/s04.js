@@ -431,7 +431,6 @@
   L.headboard('y', 3916, -1, 2812, 5290, FF + 70, F + 1180, { pads: [2836, 4484], col: 'mutat', zp: [F + 480, F + 1000] });
   L.bed(3660, 2800, 180, { st: 2, w: 1660, l: 2000, pillows: ['ketNhat', 'kem', 'cam'] });
   L.art('y', 3916, -1, 2990, 4330, F + 1420, F + 2100, 'sun');
-  L.sconce('y', 3880, -1, [2985, 4335], F + 1110, { col: 'cam', s: 0.52, up: false }); for (const x of [2985, 4335]) { K.rec('pn1', 'read', { f: 'y', c: 3880, a: x, h: 1110 }); }
   // ================= TÁP
   L.cabinet(4920, 3690, 180, { st: 2, w: 680, d: 370, h: 545, leg: 185, name: 'Táp teak 680 × 370 × 545', cols: [{ k: 'drawers', n: 2, col: 'kem' }] });
   L.mushroom(5060, 3680, FF + 545, { h: 390, r: 165, col: 'cam' }); K.rec('pn1', 'table', { x: 5060, y: 3680, txt: 'đèn nấm cam, 5 W 2 700 K' });
@@ -469,7 +468,7 @@
       ['Tủ áo', '1 690 × 594, cao 2 862; 4 cánh ≈ 410: 2 kem, 2 teak, khoang trên 520. Tay nắm đĩa tròn Ø330 chẻ đôi. Mở cánh vẫn còn ≈ 690 tới chân giường.'],
       ['Băng ngồi, móc', 'Băng teak 780 × 370 cao ≈ 450, đệm cam. Móc bi màu 8 điểm ở cao 1 640, bi tròn không mắc áo.'],
       ['Bàn trang điểm', 'Bàn teak 800 × 312 × 745, 2 ngăn kéo; gương tròn Ø660 tâm cao 1 360; đôn Ø350 cất dưới bàn.'],
-      ['Đèn', 'Đèn đĩa lồng Ø500 9 W, đáy +2 130, ở lối đi, không nằm trên giường. 4 downlight 7 W 3 000 K. 2 đèn đọc nón cam 3 W. LED quanh trần và hộp rọi tranh: 24 V 2 700 K, dimmer. IP20.'],
+      ['Đèn', 'Đèn đĩa lồng Ø500 9 W, đáy +2 130, ở lối đi, không nằm trên giường. 4 downlight 7 W 3 000 K. LED quanh trần và hộp rọi tranh: 24 V 2 700 K, dimmer. IP20.'],
       ['Điều hoà', 'Tường B, x 4 520 → 5 285, đáy +2 480, thổi ngang lối đi về tường A. Ống nước ngưng dốc ≥ 1 %.'],
       ['Bảo trì · chi phí', 'Parquet lau khăn vắt kiệt, dầu sáp lại 3–4 năm/lần; giặt voan 3 tháng/lần. Mức chi phí ước tính: trung bình – cao (parquet, tủ và đầu giường là phần lớn nhất).'] ],
     note: 'Đầu lanh tô LT-600E nhô 100 vào phòng tại y 2 695 → 2 795, cao ≈ +2 180: bọc thành hộp teak rọi tranh, không đục cắt kết cấu. Điểm cấp điện điều hoà ở tường B.' });

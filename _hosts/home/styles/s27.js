@@ -422,7 +422,7 @@
           ['Táp, bệ ngồi', 'Táp 704 × 372 × 556, 2 ngăn kéo đỏ. Bệ ngồi có hộc 760 × 366 × 480, ván chốt treo 4 chốt gỗ.'],
           ['Bàn trang điểm', 'Treo 780 × 280, mặt +760, chống xiên; gương hình ngôi nhà 520 × 820; đôn khúc gỗ Ø320.'],
           ['Rèm', 'Sào gỗ +2 500. Voan bông và cotton ca-rô xám lót cản sáng; kính dán phim cách nhiệt trung tính.'],
-          ['Đèn', '2 chuông đọc sách 3 W gắn vách trong hộp, công tắc riêng; đèn bão LED 5 W; chuông lớn 8 W ở lối vào, đáy +2 110; 4 downlight 7 W 3 000 K; LED dưới kệ 2 700 K. IP20.'],
+          ['Đèn', 'Đèn bão LED 5 W; chuông lớn 8 W ở lối vào, đáy +2 110; 4 downlight 7 W 3 000 K; LED dưới kệ 2 700 K. IP20.'],
           ['Điều hoà', 'Tường B, x 4 566 → 5 280, đáy +2 478, thổi ngang lối đi, không vào hộp giường.'],
           ['Bảo trì · chi phí', 'Giặt vỏ, khăn 2 tuần/lần; dầu sáp gỗ mỗi năm. Mức chi phí ước tính: trung bình – cao.']],
         note: 'Hộp giường ôm kín ba phía nên cần gió: chừa khe 40 mm sát đỉnh vách phía cửa sổ và để máy lạnh chế độ đảo gió. Khăn và tấm xù chỉ là lớp trang trí mỏng, cất đi vào mùa nóng.' });

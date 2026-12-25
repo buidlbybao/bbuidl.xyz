@@ -244,7 +244,7 @@ K.item('Ốp múi hồng cạnh giường, gờ đá 25', () => { const m = std(
 const SX = 11825, SZ = F + HB + 40;
 K.item('Tranh tường tia nắng 1 880 × 1 510, chỉ đồng', () => { const c = ['#d9a598', '#f6e6d9', '#e7c287', '#f6e6d9', '#c98d80', '#f6e6d9', '#e7c287', '#f3d9cd'].map(h => std(h, 0.75)), mats = [...c, ...c.slice(0, 7).reverse()], bx = [11282, 13160, SZ, F + 2700]; L.wbox('y', 3916, -1, bx[0], bx[1], bx[2], bx[3], 0, 3, B, nc);
   rays('y', 3913, -1, SX, SZ, 236, 0, 0, Math.PI, 15, mats, [12, 7], 7, bx); L.wall('y', [[SX - 226, SZ], ...L.arc(SX, SZ, 226, 0, Math.PI, 36)], 3916, -1, 0, 24, B); L.wall('y', [[SX - 206, SZ], ...L.arc(SX, SZ, 206, 0, Math.PI, 36)], 3916, -1, 24, 30, std('#dfa93f', 0.5)); L.wall('y', [[SX - 120, SZ], ...L.arc(SX, SZ, 120, 0, Math.PI, 28)], 3916, -1, 30, 36, L.ivory); L.frame('y', 3916, -1, bx[0], bx[1], bx[2] - 2, bx[3], { step: 0, w: 12, t: 22 }); });
-K.on('den', () => K.item('LED trên gờ, hai đèn đọc đồng', () => { K.box(11290, 13155, 3860, 3870, F + HB + 25, F + HB + 31, M.led, nc); readLamp(11400, 3904, F + 1360, 1); readLamp(12262, 3904, F + 1360, -1); })); for (const x of [11400, 12262]) K.rec('pn2', 'read', { f: 'y', c: 3920, a: x, h: 1360 });
+K.on('den', () => K.item('LED trên gờ đầu giường', () => { K.box(11290, 13155, 3860, 3870, F + HB + 25, F + HB + 31, M.led, nc); })); for (const x of [11400, 12262]) K.rec('pn2', 'read', { f: 'y', c: 3920, a: x, h: 1360 });
 
 // ---- GIƯỜNG, TÁP TRỤ
 clus('Giường, táp trụ, đèn thả', () => {
@@ -310,9 +310,9 @@ K.spec({ title: 'Hồ sơ · Phòng ngủ 2', style: 'Bình minh kiểu Deco cho
     ['Bàn, ghế', 'Bàn 1 700 × 500 × 750 sơn ngà, chỉ đồng, góc bo R150, hộc 3 ngăn múi, trụ múi Ø156. Ghế xoay nhung múi, tâm lưng ôm. Hai kệ đầu tròn 740 × 200.'],
     ['Cửa, gương', 'Cánh 868 × 38 sơn xanh ngọc xám, khung chỉ đồng, mở 90° sát tường A. Gương vòm 620 × 1 480, đáy +540 (trên ổ cắm).'],
     ['Rèm', 'Rèm cuốn vải ngà lót cản sáng, mép vỏ sò, rộng 1 290; hộp rèm giật bậc. Nắng sớm hướng Đông Nam.'],
-    ['Đèn', 'Ốp trần 12 W, 2 downlight 7 W, hắt trần + hắt tranh 10 W/m, thả hai cầu 6 W trên táp, 2 đèn đọc 3 W, đèn bàn 8 W. 2 700 – 3 000 K, CRI ≥ 90, IP20.'],
+    ['Đèn', 'Ốp trần 12 W, 2 downlight 7 W, hắt trần + hắt tranh 10 W/m, thả hai cầu 6 W trên táp, đèn bàn 8 W. 2 700 – 3 000 K, CRI ≥ 90, IP20.'],
     ['Bảo trì, chi phí', 'Hút bụi nhung mỗi tuần, phủi khe tia tường mỗi tháng. Mức chi phí (ước tính): cao; bớt được nếu vẽ tranh tia nắng bằng sơn phẳng.'] ],
-  note: 'An toàn: bậu cửa sổ ≈ 880 và có bàn 750 ngay dưới nên trẻ có thể trèo; cần kính dán an toàn và chốt giới hạn mở 100. Gờ thạch cao đặt gỗ gia cường tại đèn đọc. Gương cánh tủ phải có phim chống vỡ.' });
+  note: 'An toàn: bậu cửa sổ ≈ 880 và có bàn 750 ngay dưới nên trẻ có thể trèo; cần kính dán an toàn và chốt giới hạn mở 100.  Gương cánh tủ phải có phim chống vỡ.' });
 },
 
 '09': () => {
@@ -556,7 +556,7 @@ K.contact(3, 11120, 12540, 1760, 3790, 0.5, 18); bed(11130, 12520, 1752, 3706, F
 K.item('Gối ngủ, gối nhung', () => { for (const s of [-1, 1]) { L.pillow(11825 + s * 345, 3580, F + 700, 620, 420, 170, L.clothI, { lean: 0.5, yaw: s * 0.03, pipe: null }); L.pillow(11825 + s * 335, 3420, F + 665, 600, 370, 165, mem('cdt', () => { const m = K.fabric('#bccfca', 16).clone(); m.side = THREE.DoubleSide; return m; }), { lean: 0.66, yaw: -s * 0.04, pipe: null }); } L.pillow(11830, 3270, F + 660, 560, 280, 140, L.velI, { lean: 0.52, fan: true }); });
 K.contact(3, 12640, 13080, 3420, 3790, 0.3); K.item('Táp treo hai đầu bo 480 × 380', () => { L.cabinet('y', YB - 18, -1, 12620, 13100, F + 230, F + 540, 380, { mat: L.ivory, top: 'W', r: 160, pitch: 32, name: 'Táp treo' }); L.books(12770, 3600, F + 540, { w: 190, d: 135, mats: [velD, L.ivory], yaw: 0.2 }); K.cyl(12980, 3560, F + 540, F + 616, 32, M.ceramicW, { seg: 22 }); K.cyl(12980, 3560, F + 608, F + 612, 33, B, { seg: 22, open: true }); });
 });
-L.sconce('y', 3900, -1, 12880, F + 1560, { r: 120 }); K.rec('pn3', 'wall', { x: 12880, y: 3900, txt: 'vỏ sò opal trên táp, 5 W 2 700 K, dimmer' }); K.on('den', () => K.item('Hai đèn đọc đồng, LED sau gờ', () => { for (const [x, s] of [[11400, 1], [12262, -1]]) readLamp(x, 3904, F + 1320, s); K.box(11300, 13200, 3880, 3890, F + HT + 30, F + HT + 36, M.led, nc); })); for (const x of [11400, 12262]) K.rec('pn3', 'read', { f: 'y', c: 3920, a: x, h: 1320 });
+L.sconce('y', 3900, -1, 12880, F + 1560, { r: 120 }); K.rec('pn3', 'wall', { x: 12880, y: 3900, txt: 'vỏ sò opal trên táp, 5 W 2 700 K, dimmer' }); K.on('den', () => K.item('LED sau gờ đầu giường', () => { K.box(11300, 13200, 3880, 3890, F + HT + 30, F + HT + 36, M.led, nc); })); for (const x of [11400, 12262]) K.rec('pn3', 'read', { f: 'y', c: 3920, a: x, h: 1320 });
 K.item('Bình trên gờ', () => { L.vase(13080, 3866, F + HT + 30, { h: 88, mat: velD }); });
 rug(11480, 13120, 1220, 3300, FF, 'step', ['#f3eadc', '#a9c1bd', '#e6c6ba', '#c99a4e'], 'Thảm len viền giật bậc');
 
@@ -608,7 +608,7 @@ K.spec({ title: 'Hồ sơ · Phòng ngủ 3', style: 'Vỏ sò lặng: xanh ng�
     ['Tủ áo', '1 995 × 600, cao 2 780, 2 cánh lùa vòm: một cánh gương an toàn, một cánh múi ngà, đỉnh vòm vỏ sò. Lòng treo lọt ≈ 510.'],
     ['Bàn, ghế', 'Bàn kem 1 700 × 500 × 750, 3 ngăn mặt múi, chân thon bọc đồng 60. Ghế vỏ sò nhung, ngồi cao 450.'],
     ['Tranh, cây', 'Tranh "Vòm trăng" 560 × 760. Cọ quạt ≈ 1,5 m trong chậu múi Ø260.'],
-    ['Đèn', 'Chùm hai tầng Ø380 đáy +2 330 ở lối đi, ngoài vùng giường; 3 downlight 7 W; hắt trần ≈ 9,4 m; vỏ sò trên táp 5 W; 2 đèn đọc 3 W; LED sau gờ; đèn bàn 7 W; đèn ngủ cảm biến 1 W. 2 700 – 3 000 K, CRI ≥ 90, IP20.'],
+    ['Đèn', 'Chùm hai tầng Ø380 đáy +2 330 ở lối đi, ngoài vùng giường; 3 downlight 7 W; hắt trần ≈ 9,4 m; vỏ sò trên táp 5 W; LED sau gờ; đèn bàn 7 W; đèn ngủ cảm biến 1 W. 2 700 – 3 000 K, CRI ≥ 90, IP20.'],
     ['Bảo trì, chi phí', 'Hút bụi nhung 2 tuần / lần, lau đèn chùm mỗi tháng. Mức chi phí (ước tính): cao; tủ áo và đầu giường chiếm phần lớn.']],
   note: 'Điều hoà 9 000 BTU trên tường A, thổi dọc lối đi, không thổi thẳng đầu giường. Cánh gương có phim chống vỡ. Đo lại hiện trạng sau khi trát rồi mới đặt đồ gỗ.', replaces: [] });
 },

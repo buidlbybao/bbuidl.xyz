@@ -183,7 +183,7 @@ return {
     // ---- góc đọc: băng đá thấp, nệm lanh, nhìn ra ban công
     L.rug(3, 3500, 4900, 1100, 2640, '#d5d0c5'); K.contact(3, 4600, 5290, 1190, 2550, 0.48, 20);
     K.item('Băng đọc đá vôi 732 × 1 380 × 240', () => L.plinth(4560, 5292, 1180, 2560, FF, 240, m.stone, { g: 50, i: 70, wall: 'x1' })); K.item('Nệm băng đọc, gối', () => { L.soft(4568, 5288, 1186, 2320, FF + 240, FF + 400, m.linen, { r: 34, crown: 10, wr: 2, ny: 14 }); const p = L.soft(-85, 85, -560, 560, -170, 170, m.linen, { r: 46, crown: 0, nx: 5, ny: 14 }); p.rotation.z = -0.15; p.position.copy(V3([5196, 1753, FF + 570])); L.pillow(4980, 1390, FF + 570, 420, 380, 140, 1.05, m.wool, PI - 0.35); });
-    K.item('Sách, chén ở đầu băng', () => { L.book(4800, 5010, 2380, 2530, FF + 240, 26); L.book(4808, 5000, 2388, 2522, FF + 266, 18, m.wool2); L.vase(5160, 2450, FF + 240, { r: 32, h: 66, mat: m.dish }); }); L.slot('x', X1 - 4, -1, 2434, 2446, FF + 330, F + 1900, { k: 0.26, sp: 300, st: 3, code: 'lv3', txt: 'khe đọc sách đứng 1,6 m, 2 700 K' });
+    K.item('Sách, chén ở đầu băng', () => { L.book(4800, 5010, 2380, 2530, FF + 240, 26); L.book(4808, 5000, 2388, 2522, FF + 266, 18, m.wool2); L.vase(5160, 2450, FF + 240, { r: 32, h: 66, mat: m.dish }); }); L.slot('x', X1 - 4, -1, 2434, 2446, FF + 330, F + 1900, { k: 0.26, sp: 300, st: 3, code: 'lv3', txt: 'khe sáng đứng 1,6 m, 2 700 K' });
     // ---- phông họp: mảng sồi trơn liền cây, một cây
     K.on('tuongngan', () => K.item('Mảng sồi liền cây 1 800 × 2 340', () => { K.box(3064, 4856, 104, 110, FF + 14, F + 2340, m.gap, nc); L.blk(3060, 4860, 110, 128, FF + 14, F + 2340, m.oak, 1.5, nc); })).forEach(o => { delete o.userData.item; });
     K.contact(3, 2700, 3000, 150, 440, 0.42); K.item('Bồn đá vuông 340 × 320 × 360', () => { L.plinth(2690, 3030, 130, 450, FF, 360, m.stone, { g: 18, i: 26 }); K.box(2712, 3008, 152, 428, F + 362, F + 364, m.gravel, nc); }); L.tree(2860, 300, F + 360, { h: 1650, r: 170, n: 3, lv: 340 });
@@ -208,7 +208,7 @@ return {
         ['Tiêu âm', 'Hai tấm nỉ PET 14 phẳng 1 338 × 1 270 dưới khe sáng, chọn loại chống cháy lan.'],
         ['Bàn', '<b>1 400 × 600 × 750</b>, tấm sồi 60 gập vát 45° xuống hai đầu, khoảng chân rộng 1 280. Ngăn kéo bút 520 và máng cáp sơn trắng nép dưới.'],
         ['Màn hình, ghế', '27″ cách mắt ≈ 600 – 700, vuông góc cửa kính. Ghế lưng phẳng vải lanh: chọn mã công thái học có đỡ thắt lưng, chỉnh cao, bánh mềm; hình vẽ chỉ là dáng.'],
-        ['Góc đọc', 'Băng đá 732 × 1 380 × 240 chân lùi 70, nệm 720 × 1 134 ngồi cao 405; 240 cuối băng để sách. Khe đọc sách đứng cạnh nệm.'],
+        ['Góc đọc', 'Băng đá 732 × 1 380 × 240 chân lùi 70, nệm 720 × 1 134 ngồi cao 405; 240 cuối băng để sách. Khe sáng đứng cạnh nệm.'],
         ['Phông họp', 'Mảng veneer sồi liền cây 1 800 × 2 340 trên tường A, cách tường 6; một cây trong bồn đá 340.'],
         ['Trần, rèm', 'Trần phẳng +2 870. Khe rèm âm 150: voan lanh hai bên, màn cuốn lọc nắng 3 – 5 % hạ từ 14 giờ. Máy lạnh trong hộp liền trục A.'],
         ['Sàn', 'Sồi bản 273 chạy liền vào hốc, nẹp niken 6 ở ngưỡng x 6 300. Thảm len 1 400 × 1 540.'],
@@ -307,7 +307,7 @@ return {
     L.jamb('x', 11026, 11074, 226, 1125, 3, 2180, { faces: [0, 1] }); L.leaf(11096, 252, 0, 3, 868, 2160); cur = G[3]; LAYER = 'tang3';
     // ---- TƯỜNG LANH: năm tấm bọc đệm cao suốt, khe 6; một khe sáng ngang ngắn trên táp
     K.item('Tường bọc lanh 5 tấm 2 146 × 2 840', () => { K.box(X0, XE, YB, 3916, FF, CL - 2, m.soft, nc); const w = (XE - X0) / 5; for (let i = 0; i < 5; i++) L.blk(X0 + i * w + 3, X0 + (i + 1) * w - 3, YB - 40, YB + 6, FF + 14, CL - 16, pad, 12, nc); });
-    { const x0 = X0 + 4 * (XE - X0) / 5; L.slot('y', YB - 40, -1, 12362 + 8, XE - 8, F + 1294, F + 1306, { k: 0.3, sp: 460, st: 3, code: 'pn3', txt: 'khe đọc sách ngang 0,84 m bên táp, 2 700 K, dimmer' }); }
+    { const x0 = X0 + 4 * (XE - X0) / 5; L.slot('y', YB - 40, -1, 12362 + 8, XE - 8, F + 1294, F + 1306, { k: 0.3, sp: 460, st: 3, code: 'pn3', txt: 'khe sáng ngang 0,84 m bên táp, 2 700 K, dimmer' }); }
     // ---- giường 1 400: khung bọc len, mặt cao dễ đứng lên
     K.contact(3, 11140, 12510, 1770, 3760, 0.52); K.item('Khung giường bọc len 1 440 × 2 050', () => { K.box(11200, 12430, 1860, 3700, FF, FF + 90, m.gap, nc); L.blk(11096, 12536, 1722, 3772, FF + 90, FF + 290, m.wool, 14); });
     L.bedding(3, 11116, 12516, 1744, 3768, 500, { base: 290, throwM: m.wool, p2: m.wool2 }); K.item('Gối ôm dài', () => { const o = K.cyl(0, 0, -380, 380, 92, m.wool2, { seg: 26 }); o.rotation.z = PI / 2; o.position.copy(V3([11816, 3250, F + 620])); });
@@ -335,7 +335,7 @@ return {
       palette: [['Trắng khoáng', '#f2f1ed', 'Ba mặt tường'], ['Lanh sẫm', '#dcd7cc', 'Tường bọc'], ['Len xám cát', '#c8c2b6', 'Khung giường, ghế, chăn vắt'], ['Sồi rift tự nhiên', '#9c8265', 'Tủ áo, táp, băng; sàn #ad957a'], ['Đá vôi nhạt', '#cfc8bb', 'Bàn, bậu cửa sổ'], ['Lanh', '#e9e6de', 'Ga']],
       rows: [
         ['Tường bọc lanh', '5 tấm 423 × 2 840 dày 40, mút 20 trên ván, vải lanh pha chống bám, cài tháo được từng tấm để giặt; khe 6. Phía trong có gỗ gia cường.'],
-        ['Khe đọc sách', '12 × 842 nằm ngang ở +1 300 bên phải giường, cạnh táp, dimmer; không chiếu vào mặt người nằm.'],
+        ['Khe sáng cạnh táp', '12 × 842 nằm ngang ở +1 300 bên phải giường, cạnh táp, dimmer; không chiếu vào mặt người nằm.'],
         ['Giường', 'Nệm 1 400 × 2 000, mặt ≈ <b>+530</b> cho người lớn tuổi dễ đứng lên. Khung bọc len cạnh mềm, không góc cứng ngang ống chân.'],
         ['Táp', 'Khối sồi 460 × 400 × 500, một ngăn kéo; đèn khối opal 5 W. Công tắc, ổ đôi +720 với tay từ giường.'],
         ['Tủ áo', '1 995 × 598 kịch trần, hai cánh lùa veneer sồi vân đứng ghép liền cây, khe nắm suốt chiều cao.'],
@@ -344,7 +344,7 @@ return {
         ['Máy lạnh', 'Trong hộp liền sâu 240, nan tháo được, thổi dọc lối đi, không thổi thẳng đầu giường; khe thoáng ≥ 70 %.'],
         ['Sàn, trần', 'Sồi bản 273 dầu xà phòng, không gờ bậc. Trần phẳng +2 870. Thảm len 1 380 × 1 580 có đế chống trượt.'],
         ['Cửa, rèm', 'Cánh phẳng 868 khuôn ẩn. Màn cuốn cản sáng và voan lanh hai bên trong hộp phẳng 100.'],
-        ['Đèn', '3 downlight vuông 7 W 3 000 K; khe đọc sách, đèn khối 2 700 K; đèn ngủ cảm biến 1 W ở lối ra cửa. CRI ≥ 90, IP20.'],
+        ['Đèn', '3 downlight vuông 7 W 3 000 K; khe sáng cạnh táp, đèn khối 2 700 K; đèn ngủ cảm biến 1 W ở lối ra cửa. CRI ≥ 90, IP20.'],
         ['Bảo trì, chi phí', 'Hút bụi tường lanh 2 tuần/lần, dầu gỗ mỗi năm. Mức chi phí ước tính: trung bình – cao, phần lớn ở mặt tủ và tường bọc.']],
       note: 'Bậu cửa sổ thấp hơn 900 và có bàn bên dưới: dùng kính dán an toàn, chốt giới hạn mở 100 mm. Phòng ẩm nên chọn mút chống mốc sau vải và chừa khe thở 5 sau tấm.', replaces: [] });
   },

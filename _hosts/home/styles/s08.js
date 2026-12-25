@@ -383,7 +383,7 @@
           ['Táp · băng ngồi', 'Táp 710 × 390 cao 550, hai cánh chớp. Phía trên là hốc vòm 440 × 690 ốp gạch men 55. Băng gỗ mặt cói 760 × 370 cao 500, thanh 4 móc sắt.'],
           ['Bàn trang điểm', 'Treo 780 × 296, mặt +756, bát sắt uốn, 2 ngăn kéo; gương vòm 460 × 780 viền gạch vẽ; đôn dây cói Ø330. Lối đi cạnh giường còn 610.'],
           ['Rèm · nắng tây bắc', 'Thanh sắt rèn +2 500. Lớp 1 voan bông; lớp 2 bông sọc may lót cản sáng ≥ 95 %. Kính dán phim cách nhiệt trung tính, hỏi nhà cung cấp kính trước khi dán.'],
-          ['Đèn', 'Chụp mây Ø400 9 W ở lối vào, đáy +2 120, không nằm trên giường. 4 downlight 7 W 3 000 K. 2 đèn đọc tay sắt 4 W, đèn bàn gốm 7 W, LED 2 700 K sau đầu giường và trong hốc. IP20.'],
+          ['Đèn', 'Chụp mây Ø400 9 W ở lối vào, đáy +2 120, không nằm trên giường. 4 downlight 7 W 3 000 K. Đèn bàn gốm 7 W, LED 2 700 K sau đầu giường và trong hốc. IP20.'],
           ['Điều hoà', 'Tường B, x 4 515 → 5 280, đáy +2 478, thổi ngang lối đi về tường A. Ống nước ngưng dốc ≥ 1 %.'],
           ['Bảo trì · chi phí', 'Hút bụi nan chớp 2 tuần/lần; sàn phủ lại chống thấm 2–3 năm/lần. Mức chi phí ước tính: trung bình – cao.']],
         note: 'Nan chớp bám bụi nhanh hơn cánh phẳng: nên làm nan cố định, sơn nước bóng mờ dễ lau. Sàn đất nung cần chống thấm mặt dưới và mẫu thử màu trước khi đặt cả lô.' });

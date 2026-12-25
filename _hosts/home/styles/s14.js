@@ -484,7 +484,7 @@
           ['Bàn cạnh giường · băng', 'Bàn tròn Ø470 cao 590 trùm khăn hoa; băng chân quỳ 750 × 370 cao 480; kệ 730 × 180 có 4 núm treo.'],
           ['Bàn trang điểm', '820 × 310 mặt +752 chân quỳ, gương đỉnh lượn 440 × 640, đôn Ø360. Lối đi cạnh giường còn ≈ 600.'],
           ['Rèm · nắng tây bắc', 'Diềm hoa lượn, hai rèm hoa vén may lót cản sáng ≥ 95 %, voan lanh bên trong. Kính dán phim cách nhiệt trung tính.'],
-          ['Đèn', 'Chụp vải xếp ly Ø440 9 W ở lối vào, đáy +2 080. 2 đèn vách đọc sách ngoài mép giường, đèn vách bàn trang điểm 3 W, đèn bàn 7 W, 4 downlight 7 W. 2 700 K, IP20.'],
+          ['Đèn', 'Chụp vải xếp ly Ø440 9 W ở lối vào, đáy +2 080. Đèn vách bàn trang điểm 3 W, đèn bàn 7 W, 4 downlight 7 W. 2 700 K, IP20.'],
           ['Điều hoà', 'Tường B, x 4 515 → 5 270, đáy +2 478, thổi ngang lối đi. Ống nước ngưng dốc ≥ 1 %.'],
           ['Bảo trì · chi phí', 'Giặt màn vòm 2 tháng/lần, hút bụi nếp vải. Mức chi phí ước tính: trung bình – cao.']],
         note: 'Vải nhiều nên cần hút ẩm mùa mưa. Người dị ứng bụi nên bỏ màn vòm, giữ vòm sắt trang trí.' });

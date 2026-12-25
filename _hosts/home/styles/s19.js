@@ -389,7 +389,6 @@
       K.item('Chăn cưới handira, kilim cuối giường', () => { L.cover(2862, 4458, Y0 + 6, 3140, F + 556, 215, L.handira, { amp: 9 }); L.cover(2860, 4460, 3020, 3330, F + 566, 210, L.sabra('#efe0c6', '#d9bf93', 46), { foot: false, amp: 9, ny: 10, side: 32 }); L.cover(2860, 4460, 2000, 2480, F + 566, 240, L.kilimT('red', 0, 480, 0.9), { foot: false, amp: 9, ny: 18, side: 33 }); });
       K.item('Tua kilim', () => { for (let i = 0; i < 58; i++) for (const y of [2000, 2480]) { const x = 2880 + i * 27.2; K.box(x, x + 7, y === 2000 ? y - 46 : y, y === 2000 ? y : y + 46, F + 566, F + 571, L.wool, nc); } });
       K.item('Gối ngủ, gối tựa', () => { for (const s of [-1, 1]) { L.pillow(3660 + s * 395, 3745, F + 770, 640, 520, 170, L.tealF, { tilt: 0.3, face: 270, pipe: L.saffF }); L.pillow(3660 + s * 390, 3600, F + 705, 700, 440, 170, L.wool, { tilt: 0.62, face: 270 - s * 2 }); } L.pillow(3500, 3440, F + 700, 440, 410, 140, L.kilimT('red', 2, 420, 0.8), { tilt: 0.6, face: 273, tas: L.saffF }); L.pillow(3850, 3410, F + 665, 540, 290, 130, L.saffF, { tilt: 0.66, face: 266, tas: L.redF }); });
-      L.sconces(2, [2930, 4390].map(a => ['y', WB, -1, a, 1880]), { code: 'pn1', type: 'read', r: 74, H: 270, lace: 0.7 });
       // ---- táp
       K.contact(2, 4600, 5250, 3470, 3860, 0.4);
       K.item('Táp chạm hai cánh 670 × 400', () => { const a = 4590, b = 5260; K.box(a + 20, b - 20, 3480, 3860, FF, F + 60, L.dark); K.box(a, b, 3466, 3866, F + 58, F + 508, L.cedarH); for (const [p, q, s] of [[a + 3, 4923, 1], [4927, b - 3, -1]]) { L.front('y', 3466, -1, p, q, F + 64, F + 504, { kind: 'arch', fr: 44 }); L.pull('y', 3444, -1, s > 0 ? q - 22 : p + 22, F + 290, 17); } L.rb(a - 12, b + 12, 3434, 3866, F + 508, F + 540, 6, L.cedarH); K.box(a - 12, b + 12, 3431, 3434, F + 516, F + 532, L.brass, nc); });
@@ -433,7 +432,7 @@
           ['Táp · băng ngồi', 'Táp 670 × 400 cao 540, hai cánh vòm lưới. Băng 760 × 370 cao 500 khoét ba vòm để giày, nệm kilim, thanh 4 móc đồng.'],
           ['Bàn trang điểm', 'Treo 780 × 296, mặt +756, 2 ngăn kéo chạm; gương móng ngựa 440 × 730 khung khảm 64; đôn da Ø410. Lối cạnh giường còn 610.'],
           ['Rèm · nắng tây bắc', 'Thanh đồng +2 500. Lớp 1 voan lanh; lớp 2 dạ đỏ gạch có lót cản sáng ≥ 95 %. Kính dán phim cách nhiệt trung tính, hỏi nhà cung cấp kính trước khi dán.'],
-          ['Đèn', 'Cầu đồng đục Ø370 9 W, đáy +2 090, ở lối đi trước tủ, không nằm trên giường. 2 đèn đọc đồng đục 4 W, đèn bàn 6 W, 3 downlight 7 W 3 000 K, LED vách vòm và hốc. IP20.'],
+          ['Đèn', 'Cầu đồng đục Ø370 9 W, đáy +2 090, ở lối đi trước tủ, không nằm trên giường. Đèn bàn 6 W, 3 downlight 7 W 3 000 K, LED vách vòm và hốc. IP20.'],
           ['Điều hoà', 'Tường B, x 4 515 → 5 280, đáy +2 430, thổi ngang lối đi về tường A. Ống nước ngưng dốc ≥ 1 %.'],
           ['Bảo trì · chi phí', 'Hút bụi lưới gỗ 2 tuần/lần bằng đầu chổi mềm; kim sa giặt khô. Mức chi phí ước tính: cao, vách vòm và tủ chiếm nhiều nhất.']],
         note: 'Mashrabiya thật rất đắt: có thể dùng tấm lưới gỗ tiện nhập sẵn hoặc CNC hai lớp. Lục lam đậm dễ lộ vết tay, nên phủ sáp hai lớp và làm mẫu 1 m² trước.' });

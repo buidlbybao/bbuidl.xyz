@@ -495,7 +495,7 @@ return {
           ['Tủ áo', '1 690 × 600, kịch trần. 4 cánh dưới: 2 cánh sơn trắng, 2 cánh bạch dương đục lỗ cho thoáng, đỡ mốc; ngăn trên +2 290. Núm gỗ tròn.'],
           ['Tủ cạnh giường · băng ghế', 'Tủ 660 × 390 × 560, 2 ngăn kéo, chân tiện. Băng ghế 748 × 370 × 460, phía trên thanh 5 núm để áo mặc dở, dưới là giỏ đan.'],
           ['Bàn trang điểm', '780 × 296, mặt +752, 2 ngăn kéo, bắt tường và 2 chân tiện trước. Gương tròn Ø580 treo dây, tâm +1 360. Đôn len Ø340 đẩy gọn vào bàn.'],
-          ['Đèn', 'Đèn giấy Ø480 ở khoảng trống trước tủ, đáy ≈ +2 080, 12 W 2 700 K. Đèn tay gỗ cầu sữa 6 W. 2 đèn đọc 3 W hai bên giường. 4 downlight 7 W 3 000 K, không cái nào trên giường. Hộp gỗ rọi tranh. CRI ≥ 90, IP20.'],
+          ['Đèn', 'Đèn giấy Ø480 ở khoảng trống trước tủ, đáy ≈ +2 080, 12 W 2 700 K. Đèn tay gỗ cầu sữa 6 W. 4 downlight 7 W 3 000 K, không cái nào trên giường. Hộp gỗ rọi tranh. CRI ≥ 90, IP20.'],
           ['Điều hoà', 'Tường B, x 4 520 → 5 285, đáy +2 480, cạnh giường; khoá cánh gió không quét về phía gối. Ống nước ngưng dốc ≥ 1 %.'],
           ['Bảo trì · chi phí', 'Giặt voan 3 tháng/lần, hút bụi gầm giường mỗi tuần, phủ dầu sáp gỗ 1 năm/lần. Mức chi phí ước tính: trung bình.'],
         ],

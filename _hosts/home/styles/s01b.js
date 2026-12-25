@@ -221,7 +221,7 @@ return {
   for (const [x, y] of [[11850, 1150], [12700, 2700], [13480, 950]]) K.E.dl('pn2', st, x, y); cur = G[2]; LAYER = 'tang2';
   K.glow('y', YB, -1, 11080, 13170, 1350, 2800, { color: WARM, k: 0.5, st }); K.glow('y', 3904, -1, 11690, 12570, 1280, 2100, { from: 'bottom', color: WARM, k: 0.55, st }); K.glow('y', YB, -1, 12700, 13170, 850, 2050, { type: 'pool', color: WARM, k: 0.35, st }); K.glow('z', F + 752, 1, 13330, 13800, 1200, 1760, { type: 'pool', k: 0.4, st }); K.glow('y', 104, 1, 11950, 12900, 900, 2700, { type: 'cone', color: WARM, k: 0.3, st });
   K.light(12300, 1900, CL - 350, { i: 1.2, d: 5 }); K.light(13010, 3480, F + 1450, { i: 0.7, d: 2.8 }); K.light(13500, 1450, F + 1150, { i: 0.55, d: 2.4, color: '#ffe6c4' }); K.light(12130, 3650, F + 1700, { i: 0.5, d: 2.6 });
-  tidy(2, OLD, [['Cửa ván mộc, khuôn cửa', /Khuôn/], ['Đồ trên kệ, trên bàn', /Sách|Máy tính|Kệ tấm gỗ/], ['Đà gỗ mộc', /Đà gỗ/], ['Đèn đọc sắt mộc', /Đèn đọc/], ['Vò gốm và cành khô', /Vò gốm|Cành khô/]]);
+  tidy(2, OLD, [['Cửa ván mộc, khuôn cửa', /Khuôn/], ['Đồ trên kệ, trên bàn', /Sách|Máy tính|Kệ tấm gỗ/], ['Đà gỗ mộc', /Đà gỗ/], ['Vò gốm và cành khô', /Vò gốm|Cành khô/]]);
   K.view(st, 'Từ cửa vào', 11500, 640, [12560, 3500, 1130]);
   K.view(st, 'Góc bàn, tường đàn', 11950, 1640, [13600, 560, 1080]);
   K.view(st, 'Từ bàn về giường', 13080, 700, [11900, 3500, 960]);
@@ -237,7 +237,7 @@ return {
       ['Bàn, ghế', 'Tấm gỗ liền 1 693 × 494 × 64, mặt +750, kê trên khối đá và một bản sắt 16. 1 ngăn kéo 430. Ghế gỗ lưng cong bọc lanh tro.'],
       ['Tường A', 'Móc treo đàn, kệ tấm gỗ 690 × 220 ở +1 390, vò gốm sẫm cao 520 cắm cành khô.'],
       ['Thảm, đệm', 'Thảm len màu tro 1 390 × 2 280 có lót chống trượt. Đệm ngồi bệt Ø560 hai lớp.'],
-      ['Đèn', '3 downlight 7 W 2 700 K, không đặt trên giường. LED khe trần 2,1 m và đáy hốc trăng, dimmer. Lồng giấy dó Ø230 × 520 5 W; 2 đèn đọc 3 W ở +1 190; đèn bàn 6 W 4 000 K. IP20.'],
+      ['Đèn', '3 downlight 7 W 2 700 K, không đặt trên giường. LED khe trần 2,1 m và đáy hốc trăng, dimmer. Lồng giấy dó Ø230 × 520 5 W; đèn bàn 6 W 4 000 K. IP20.'],
       ['Bảo trì, chi phí', 'Vữa đất quét khô, không lau ướt. Lanh giặt 30 °C. Chi phí ước tính: trung bình; công trát và tủ áo chiếm phần lớn.']],
     note: 'An toàn: bậu cửa sổ cao ≈ 880 và có bàn ngay dưới, trẻ có thể trèo; cần kính dán an toàn và chốt giới hạn độ mở 100 mm. Cánh tủ ván nặng: ray treo chịu tải ≥ 80 kg mỗi cánh. Vò cành khô đặt sau cánh cửa mở, nhét cát 1/3 vò.', replaces: [] });
 },
@@ -497,7 +497,7 @@ return {
   K.on('den', () => K.box(11420, 13000, 3896, 3904, F + 1096, F + 1102, M.led, nc)); K.rec('pn3', 'strip', { x: 12210, y: 3900, txt: 'sau thanh gỗ đầu giường 1,6 m, hắt lên lòng vòm' });
   K.glow('y', 3908, -1, 11310, 13110, 1100, 2250, { from: 'bottom', color: WARM, k: 0.55, st }); K.glow('y', 3908, -1, 12560, 13110, 480, 1500, { type: 'pool', color: WARM, k: 0.45, st }); K.glow('y', 104, 1, 11950, 12830, 900, 2300, { type: 'cone', color: WARM, k: 0.35, st }); K.glow('z', F + 752, 1, 13330, 13800, 430, 960, { type: 'pool', k: 0.35, st }); K.glow('x', 11074, 1, 1190, 1710, 20, 420, { type: 'pool', k: 0.3, st });
   K.light(12250, 1850, CL - 380, { i: 1.25, d: 5.2 }); K.light(12880, 3500, F + 1050, { i: 0.75, d: 2.8 }); K.light(12000, 3600, F + 1500, { i: 0.5, d: 2.6 }); K.light(13480, 760, F + 1150, { i: 0.5, d: 2.2, color: '#ffeacb' });
-  tidy(3, OLD, [['Cửa ván mộc, khuôn cửa', /Khuôn/], ['Đèn đọc sắt mộc', /Đèn đọc/], ['Rèm lanh giặt', /Rèm|rèm/]]);
+  tidy(3, OLD, [['Cửa ván mộc, khuôn cửa', /Khuôn/], ['Rèm lanh giặt', /Rèm|rèm/]]);
   K.view(3, 'Hốc vòm đầu giường', 12560, 760, [12130, 3700, 1080]);
   K.view(3, 'Bàn đá bên cửa sổ', 11750, 1600, [13700, 960, 1060]);
   K.view(3, 'Tường A, chỗ hành lý', 12950, 3060, [12240, 100, 1060]);
@@ -513,7 +513,7 @@ return {
       ['Tủ áo', '1 890 × 640, cao 2 786, 2 cánh lùa khung gỗ 52, ô giấy bồi trên lót lanh chống bụi, thanh gỗ cháy ngang tay, tay nắm gốm.'],
       ['Bàn, ghế', 'Mặt travertine 1 693 × 494 × 56, dán lưới sợi mặt dưới, hai chân gỗ khối. Ghế gỗ lưng cong bọc lanh.'],
       ['Tường A', 'Ghế băng gỗ 1 050 × 350 cao 440 để va li và ngồi mang giày. Tranh giấy địa tầng 620 × 780. Điều hoà 9 000 BTU đáy +2 360, thổi dọc lối đi.'],
-      ['Đèn', '3 downlight 7 W 2 700 K; khe hắt trần 6,6 m; LED sau thanh gỗ 1,6 m; đèn gốm chao giấy 5 W; 2 đèn đọc 3 W; đèn bàn 6 W 4 000 K; đèn ngủ cảm biến 1 W. Dimmer, CRI ≥ 90, IP20.'],
+      ['Đèn', '3 downlight 7 W 2 700 K; khe hắt trần 6,6 m; LED sau thanh gỗ 1,6 m; đèn gốm chao giấy 5 W; đèn bàn 6 W 4 000 K; đèn ngủ cảm biến 1 W. Dimmer, CRI ≥ 90, IP20.'],
       ['Bảo trì, chi phí', 'Vữa quét khô. Đá phủ chống thấm mỗi năm, kê lót cốc. Vỏ lanh giặt 30 °C. Chi phí ước tính: trung bình.']],
     note: 'Bậu cửa sổ cao ≈ 870 và có bàn ngay dưới: kính dán an toàn, chốt giới hạn độ mở 100 mm. Mặt bàn đá nặng ≈ 130 kg: kê đúng hai chân, không gác một đầu lên tường. Đo lại sau khi trát rồi mới đặt đồ gỗ.', replaces: [] });
 },

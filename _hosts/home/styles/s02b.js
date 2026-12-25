@@ -282,9 +282,9 @@
           ['Cửa sổ', 'Chớp lửng bốn cánh lá sách cao 640 che ngang tầm mắt, vẫn lấy sáng ở trên; mành cuộn cản sáng trong hộp gỗ, kéo buổi sáng (hướng Đông Nam).'],
           ['Táp, kệ', 'Táp tròn sơn mài Ø430 × 560. Hai kệ 740 × 200 tay đỡ đồng ở +1 540 và +1 860, tải ≤ 15 kg mỗi kệ.'],
           ['Trang trí', 'Hai áp phích du lịch vẽ mới 520 × 720, đàn ghi ta trên giá gỗ.'],
-          ['Đèn', 'Đèn thả opal Ø250 trên lối gạch, 3 downlight 7 W 3 000 K, 2 đèn đọc đồng 3 W, đèn táp 5 W, đèn bàn 8 W 4 000 K, LED sau gờ 2 700 K. CRI ≥ 90. Không có đèn trên giường.'],
+          ['Đèn', 'Đèn thả opal Ø250 trên lối gạch, 3 downlight 7 W 3 000 K, đèn táp 5 W, đèn bàn 8 W 4 000 K, LED sau gờ 2 700 K. CRI ≥ 90. Không có đèn trên giường.'],
           ['Bảo trì, chi phí', 'Hút bụi mây, lá sách mỗi tuần; phủ chống thấm gạch bông 12–18 tháng. Mức chi phí ước tính: trung bình đến cao.']],
-        note: 'Bậu cửa sổ ≈ 880 và có bàn ngay dưới: dùng kính dán an toàn, chốt giới hạn mở 100 mm; cửa chớp lửng không thay cho chốt. Đóng gỗ gia cường trong gờ thạch cao tại vị trí đèn đọc.', replaces: [] });
+        note: 'Bậu cửa sổ ≈ 880 và có bàn ngay dưới: dùng kính dán an toàn, chốt giới hạn mở 100 mm; cửa chớp lửng không thay cho chốt.', replaces: [] });
     },
     // ================= 09 · THƯ PHÒNG TẦNG 3, x 2 600 → 5 298, y 100 → 3 920 + hốc cửa x 5 298 → 6 250, y 100 → 1 120 =================
     // bàn x 3 250 → 4 650, y 3 306 → 3 906 · ghế tâm (3 930, 2 960) · ghế bành tâm (4 830, 1 720) · thảm x 3 300 → 5 200, y 1 130 → 2 400 · ô gạch hốc cửa x 5 430 → 6 230 · dải dọc tường A trống
@@ -565,7 +565,7 @@
           ['Bàn viết, ghế', 'Bàn 1 670 × 474 × 750, ba ngăn kéo mặt mây, chân uốn bịt đồng, mặt lót da. Ghế lưng mây.'],
           ['Góc ngồi', 'Ghế bành mây 680 × 660, đôn men Ø244. Lối đi còn ≈ 750 giữa ghế và chân giường.'],
           ['Cửa sổ', 'Mành trúc cuộn 1 280 có lót cản sáng, voan lửng cao 690 che ngang tầm mắt.'],
-          ['Đèn', 'LED hắt trần dimmer, 3 downlight 7 W 3 000 K, 2 đèn đọc 3 W, đèn thả 5 W, đèn bàn 7 W, đèn ngủ cảm biến 1 W. CRI ≥ 90. Không có đèn trên giường.'],
+          ['Đèn', 'LED hắt trần dimmer, 3 downlight 7 W 3 000 K, đèn thả 5 W, đèn bàn 7 W, đèn ngủ cảm biến 1 W. CRI ≥ 90. Không có đèn trên giường.'],
           ['Bảo trì, chi phí', 'Tranh lụa chỉ phủi bụi khô; hút bụi mây, lá sách mỗi tuần. Mức chi phí ước tính: cao (tranh lụa và tủ lùa).']],
         note: 'Phòng cho người lớn tuổi: thảm có đế chống trượt, công tắc hai chiều cạnh giường, đèn ngủ dưới thấp. Điều hòa thổi dọc lối đi, không thổi vào gối.', replaces: [] });
     },

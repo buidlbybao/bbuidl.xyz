@@ -463,7 +463,7 @@
           ['Bàn trang điểm', 'Treo tường trục 3: 780 × 275, mặt da, hai ngăn kéo. Gương vòm 560 × 780, hai đèn chao vải hai bên mặt. Lối đi cạnh giường ≈ 600.'],
           ['Rèm · nắng tây bắc', 'Voan kéo ban ngày; lớp nhung kẻ huyết dụ lót cản sáng ≥ 95 %, kéo từ 14 giờ.'],
           ['Tranh', 'Ba tranh thực vật 360 × 480 trên đầu giường (nhẹ dưới 2 kg, móc âm); tranh thức cột Ionic 480 × 670 dưới hộp rọi.'],
-          ['Đèn', '4 downlight 7 W 3 000 K, không có đèn trên giường; đèn sứ 6 W; đèn đọc tay xoay; 2 đèn cạnh gương CRI ≥ 95; hộp rọi tranh. IP20.'],
+          ['Đèn', '4 downlight 7 W 3 000 K, không có đèn trên giường; đèn sứ 6 W; 2 đèn cạnh gương CRI ≥ 95; hộp rọi tranh. IP20.'],
           ['Bảo trì · chi phí', 'Hút bụi tweed, giặt khô rèm mỗi năm, không lau ướt giấy. Mức chi phí ước tính: cao.'],
         ],
         note: 'Đầu lanh tô LT-600E nhô 100 vào phòng tại y 2 695 → 2 795, cao ≈ +2 180: bọc thành hộp sồi rọi tranh, không đục cắt kết cấu. Điều hòa AC3 ở tường B, cánh gió không quét về gối.' });

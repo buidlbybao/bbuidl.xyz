@@ -231,7 +231,7 @@ return {
       ['Bàn, ghế', 'Mặt ván 1 700 × 500 × 750 trên hai mễ, bù mặt vào tường A. Thùng gỗ có bánh dưới bàn. Kệ dây 2 tầng 700 × 180. Ghế gỗ hợp ngồi ngắn; ngồi học lâu nên đổi ghế xoay.'],
       ['Góc nhạc', 'Tủ đĩa than 760 × 380 × 520, máy quay đĩa, loa. Đàn treo giá gỗ, tránh gió lạnh thổi thẳng từ điều hoà.'],
       ['Thảm, đệm', 'Thảm len dài 1 500 × 1 040, đệm bệt 520 hai lớp, nằm ngoài tầm quét của cửa.'],
-      ['Đèn', 'Đèn thả chao lụa Ø450 12 W 2 700 K, đáy tua ≈ +2 000; đèn đọc 3 W; đèn gốm 6 W; đèn bàn 7 W 4 000 K; 3 downlight 7 W 3 000 K. CRI ≥ 90, IP20.'],
+      ['Đèn', 'Đèn thả chao lụa Ø450 12 W 2 700 K, đáy tua ≈ +2 000; đèn gốm 6 W; đèn bàn 7 W 4 000 K; 3 downlight 7 W 3 000 K. CRI ≥ 90, IP20.'],
       ['Bảo trì, chi phí', 'Hút bụi suzani, tua mỗi 2 tuần; giặt chăn móc bằng túi lưới. Mức chi phí ước tính: trung bình, vẽ tủ tự làm được thì thấp hơn.'] ],
     note: 'An toàn: bậu cửa sổ cao ≈ 880 và có bàn 750 ngay dưới; cần kính dán an toàn và chốt giới hạn độ mở 100 mm. Gờ trên đầu giường không để vật nặng.' });
 },
@@ -530,7 +530,7 @@ return {
       ['Bàn, ghế', 'Bàn viết 1 700 × 490 × 750 chân tiện. Ghế gỗ nệm rời.'],
       ['Ghế băng, móc', 'Ghế 800 × 390 × 450 để vali, giỏ thừng bên dưới. Ván 5 móc ở +1 700.'],
       ['Rèm', 'Vải hồng đất lót cản sáng ≥ 90 %, vén tua hai bên trên thanh gỗ Ø26; voan lửng cao 616 che nửa dưới kính.'],
-      ['Đèn', 'Đèn chao trống Ø540 12 W 2 700 K, đáy tua ≈ +2 060; 2 đèn đọc 3 W; đèn đầu giường 6 W; đèn bàn 7 W; 3 downlight 7 W 3 000 K; đèn ngủ cảm biến. CRI ≥ 90, IP20.'],
+      ['Đèn', 'Đèn chao trống Ø540 12 W 2 700 K, đáy tua ≈ +2 060; đèn đầu giường 6 W; đèn bàn 7 W; 3 downlight 7 W 3 000 K; đèn ngủ cảm biến. CRI ≥ 90, IP20.'],
       ['Bảo trì, chi phí', 'Hút bụi vòng lông mỗi 2 tuần bằng máy sấy mát hoặc đầu chổi mềm. Mức chi phí ước tính: trung bình.'] ],
     note: 'Người hay dị ứng bụi: bỏ vòng lông vải và lau khô (pampas), thay bằng tranh vải phẳng. Cửa sổ bậu ≈ 870: kính dán an toàn và chốt giới hạn độ mở 100 mm.' });
 },

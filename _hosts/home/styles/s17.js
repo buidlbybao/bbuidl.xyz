@@ -417,7 +417,7 @@
       ['Tủ áo', '1 690 × 594, cao 2 862, 4 cánh ≈ 410; bố cục mảng xám, vàng, đen, xanh trên nền trắng, tay nắm ống mạ 300. Mở cánh vẫn còn ≈ 690 tới chân giường.'],
       ['Băng ngồi, móc', 'Băng 780 × 370 cao 450, 3 khối đệm. Thanh 5 móc tròn – vuông – tam giác ở cao 1 640, cạnh bo.'],
       ['Bàn trang điểm', '800 × 312 × 745, mặt linoleum đen; gương tròn Ø600 có vòng LED, tâm cao 1 400; đôn Ø340 cất dưới bàn.'],
-      ['Đèn', 'Đèn trụ sữa kẹp đĩa xanh Ø420, đáy +2 100, ở lối đi, không nằm trên giường. 4 downlight 7 W 3 000 K. 2 đèn đọc cần ống 3 W. LED 24 V 2 700 K, dimmer. IP20.'],
+      ['Đèn', 'Đèn trụ sữa kẹp đĩa xanh Ø420, đáy +2 100, ở lối đi, không nằm trên giường. 4 downlight 7 W 3 000 K. LED 24 V 2 700 K, dimmer. IP20.'],
       ['Điều hoà', 'Tường B, x 4 520 → 5 285, đáy +2 480, thổi ngang lối đi về tường A. Ống nước ngưng dốc ≥ 1 %.'],
       ['Bảo trì · chi phí', 'Linoleum lau khăn vắt kiệt, không ngâm nước; hút bụi tấm dệt mỗi tháng. Mức chi phí ước tính: trung bình (tủ sơn và khung ống là phần lớn nhất).'] ],
     note: 'Đầu lanh tô LT-600E nhô 100 vào phòng tại y 2 695 → 2 795, cao ≈ +2 180: bọc thành hộp đen rọi tranh, không đục cắt kết cấu. Điểm cấp điện điều hoà ở tường B.' });

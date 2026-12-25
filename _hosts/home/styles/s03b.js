@@ -304,7 +304,7 @@ return {
       ['Bàn, ghế', 'Mặt tần bì 1 700 × 500 × 750 trên hai mễ gỗ, bù mặt vào tường A. Hộc ba ngăn kéo có bánh 370 × 420 × 640. Ghế xoay vỏ cong, ngồi ≈ 480, bánh mềm cho sàn gỗ.'],
       ['Bảng đục lỗ, đàn', 'Tấm 750 × 900 trên tường A, 2 kệ sâu 130, 4 chốt. Đàn treo giá gỗ, tránh gió lạnh thổi thẳng từ điều hoà.'],
       ['Thảm', 'Thảm tết tròn Ø940, dày 8, lót chống trượt, nằm ngoài tầm quét của cửa.'],
-      ['Đèn', 'Đèn thả chụp côn Ø430 12 W 2 700 K, đáy +2 110; 2 đèn đọc 3 W; đèn bàn 7 W 4 000 K; 3 downlight 7 W 3 000 K. CRI ≥ 90, IP20.'],
+      ['Đèn', 'Đèn thả chụp côn Ø430 12 W 2 700 K, đáy +2 110; đèn bàn 7 W 4 000 K; 3 downlight 7 W 3 000 K. CRI ≥ 90, IP20.'],
       ['Bảo trì, chi phí', 'Dầu sáp ván và mặt bàn mỗi năm, giặt vỏ nệm tựa 3 tháng/lần. Mức chi phí ước tính: trung bình; tủ áo và giường chiếm phần lớn.'] ],
     note: 'An toàn: bậu cửa sổ cao ≈ 880 và có bàn 750 ngay dưới; cần kính dán an toàn và chốt giới hạn độ mở 100 mm. Gờ trên đầu giường không để vật nặng. Thanh treo nệm tựa bắt vào ba điểm có gỗ gia cường.' });
 },
@@ -629,7 +629,7 @@ return {
       ['Băng ghế', '800 × 380 × 450, vừa một vali cabin; thanh 5 núm phía trên treo áo, mũ. Từ mép ghế tới chân giường ≈ 1 260.'],
       ['Cửa, cửa sổ', 'Cánh tần bì hai ô lõm, tay gạt gỗ dễ bấm. Cửa sổ 1 200 × 1 300: rèm vải mộc cản sáng ≥ 95 % trên thanh gỗ, voan lửng +884 → +1 520 giữ kín đáo.'],
       ['Thảm', 'Len dệt phẳng 1 360 × 860 viền xanh, dán lót chống trượt vì phòng có người lớn tuổi.'],
-      ['Đèn', 'Đèn giấy dáng đĩa Ø570 12 W 2 700 K; đèn đầu giường 6 W; 2 đèn đọc 3 W; đèn bàn 7 W; 3 downlight 7 W 3 000 K; đèn ngủ cảm biến 1 W. CRI ≥ 90, IP20.'],
+      ['Đèn', 'Đèn giấy dáng đĩa Ø570 12 W 2 700 K; đèn đầu giường 6 W; đèn bàn 7 W; 3 downlight 7 W 3 000 K; đèn ngủ cảm biến 1 W. CRI ≥ 90, IP20.'],
       ['Bảo trì, chi phí', 'Hút bụi ô đan mỗi tháng, tránh ướt; giặt chăn chần 3 tháng/lần. Mức chi phí ước tính: trung bình.'] ],
     note: 'Điều hoà trên tường A thổi dọc lối đi, không thổi thẳng đầu giường. Bậu cửa sổ ≈ 870 có bàn phía dưới: dùng kính dán an toàn, chốt giới hạn độ mở 100 mm. Đo lại sau khi trát rồi mới đặt đồ gỗ.', replaces: [] });
 },

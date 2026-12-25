@@ -408,7 +408,7 @@ K.spec({
     ['Táp, băng ngồi', 'Táp treo 670 × 400 bo hai đầu, mặt đá trắng +540. Băng nhung 780 × 390, mặt +480, lưng vỏ sò, 4 móc áo cao 1 585. Neo tường gạch, thử tải băng ≥ 200 kg.'],
     ['Bàn trang điểm', 'Treo trục 3: 780 × 296, mặt +752, mặt múi bo góc; gương vòm 460 × 980; đôn Ø350 đẩy dưới bàn. Lối cạnh giường còn ≈ 600.'],
     ['Rèm · nắng tây bắc', 'Voan ngà + rèm cản sáng xanh ngọc ≥ 95 %, kéo từ 14 giờ khi nắng. Kính dán phim cách nhiệt trung tính; hỏi nhà cung cấp kính trước khi dán để tránh nứt nhiệt.'],
-    ['Đèn', '4 downlight 7 W 3 000 K, IP20, không có đèn trên giường. Khe hắt LED 24 V 2 700 K, dimmer. 2 đèn đọc 3 W, 2 đèn vỏ sò cạnh gương 4 W CRI ≥ 95, đèn thả ba cầu 6 W trên táp, hộp rọi tranh.'],
+    ['Đèn', '4 downlight 7 W 3 000 K, IP20, không có đèn trên giường. Khe hắt LED 24 V 2 700 K, dimmer. 2 đèn vỏ sò cạnh gương 4 W CRI ≥ 95, đèn thả ba cầu 6 W trên táp, hộp rọi tranh.'],
     ['Điều hoà', 'Tường B, x 4 520 → 5 285, đáy +2 480, thổi ngang lối đi về tường A; khoá cánh gió không quét về gối. Ống nước ngưng dốc ≥ 1 %.'],
     ['Bảo trì · chi phí', 'Hút bụi nhung, múi tủ 1–2 tuần/lần; giặt voan 3 tháng/lần. Mức chi phí ước tính: cao (vách, tủ, giường đặt đóng).'],
   ],

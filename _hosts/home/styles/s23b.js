@@ -163,9 +163,9 @@
         ['Bàn học', 'Mặt đúc 1 800 × 410 – 500 lõm giữa, cao 750, chỉ xanh ở cạnh. Trụ 3 ngăn kéo 420 × 348, chân kèn. Ghế xoay vỏ đúc.'],
         ['Kệ, tranh', 'Ba vòng kệ sâu 180: Ø480, Ø300, Ø220; tranh hành tinh 520 × 690.'],
         ['Rèm', 'Rèm cuốn cản sáng xanh 1 280 trong hộp viên thuốc; dây kéo có kẹp giữ an toàn trẻ em.'],
-        ['Đèn', '3 downlight 7 W 3 000 K; LED dimmer ở trần và khung; 2 đèn đọc 3 W; 2 đèn bàn vòng sáng 7 W. Cần thêm đèn bàn 4 000 K khi học lâu. CRI ≥ 90, IP20.'],
+        ['Đèn', '3 downlight 7 W 3 000 K; LED dimmer ở trần và khung; 2 đèn bàn vòng sáng 7 W. Cần thêm đèn bàn 4 000 K khi học lâu. CRI ≥ 90, IP20.'],
         ['Bảo trì, chi phí', 'Bản đồ sao và ô tròn thay được khi chán màu. Mức chi phí ước tính: trung bình – cao.']],
-      note: 'Bậu cửa sổ cao ≈ 880, bàn 750 ngay dưới: cần kính dán an toàn và chốt giới hạn độ mở 100 mm. Đặt gỗ gia cường trong vách tại chỗ treo táp, đèn đọc và khung.' });
+      note: 'Bậu cửa sổ cao ≈ 880, bàn 750 ngay dưới: cần kính dán an toàn và chốt giới hạn độ mở 100 mm. Đặt gỗ gia cường trong vách tại chỗ treo táp và khung.' });
   },
   // ================================================================ 09 · PHÒNG LÀM VIỆC TẦNG 3: phòng điều khiển, phông họp mặt trăng
   '09': () => {

@@ -195,7 +195,7 @@
           ['Bàn, ghế', 'Bàn ván cạnh sống 1 799 × 494 × 750, chân mễ khúc gỗ, 2 ngăn kéo đỏ. Ghế Stabelle có nệm; học lâu nên thay ghế xoay.'],
           ['Táp', 'Hai thùng táo chồng 472 × 360 × 590.'],
           ['Tường A', '2 kệ ván 730 × 200, ván trượt tuyết trang trí 250 × 1 480 bắt vít, ván 2 chốt treo.'],
-          ['Đèn', 'Khúc gỗ 760 treo 2 chuông đồng 5 W ở lối đi, không trên giường. 3 downlight 7 W, 2 đèn đọc 3 W gắn tường, LED dưới gác, đèn bão, đèn bàn. IP20.'],
+          ['Đèn', 'Khúc gỗ 760 treo 2 chuông đồng 5 W ở lối đi, không trên giường. 3 downlight 7 W, LED dưới gác, đèn bão, đèn bàn. IP20.'],
           ['Điều hoà · chi phí', 'Tường A, đáy +2 250, thổi dọc lối đi; gác nằm ngoài luồng gió trực tiếp. Mức chi phí ước tính: trung bình – cao.']],
         note: 'Muốn đơn giản hơn: bỏ gác trên, giữ khung giường dưới, tiết kiệm khoảng một phần ba tiền giường. Quạt trần không được lắp trong phòng này vì có gác.', replaces: [] });
     },
@@ -428,7 +428,7 @@
           ['Táp, rương ngồi', 'Táp 480 × 376 × 550. Rương 1 080 × 358, cao ngồi 474 có nệm: vừa tầm mang giày.'],
           ['Bàn viết', '1 693 × 493 × 750, diềm lượn khoét tim; ghế Stabelle sơn kem có nệm.'],
           ['Cửa sổ', 'Hai cánh ván kem khoét tim 306 × 1 288 mở vuông góc, voan bông trên sào gỗ; bậu kê đồ nhẹ.'],
-          ['Đèn', 'Chuông đồng cao 270, 8 W ở lối đi; 3 downlight 7 W 3 000 K; 2 đèn đọc 3 W; 2 đèn bàn cuội 7 W; LED trên diềm; đèn ngủ cảm biến. IP20, chỉnh sáng.'],
+          ['Đèn', 'Chuông đồng cao 270, 8 W ở lối đi; 3 downlight 7 W 3 000 K; 2 đèn bàn cuội 7 W; LED trên diềm; đèn ngủ cảm biến. IP20, chỉnh sáng.'],
           ['Điều hoà · chi phí', 'Tường A, x 12 360 → 13 160, đáy +2 290, thổi dọc lối đi. Mức chi phí ước tính: trung bình (cao hơn nếu pa nô vẽ tay).']],
         note: 'Bậu cửa sổ ≈ 870: cần kính dán an toàn và chốt giới hạn mở 100 mm. Sơn kem trên gỗ dễ thấy vết tay: chọn sơn mờ lau được.', replaces: [] });
     },

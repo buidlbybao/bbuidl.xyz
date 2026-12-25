@@ -531,7 +531,7 @@ const paint = (h, r = 0.3) => K.phy({ color: h, roughness: r, clearcoat: 0.6, cl
           ['Bàn trang điểm', 'Treo tường 800 × 292, mặt +752, hai ngăn kéo; gương bát giác 660, đôi đèn tay kẻ hai bên mặt; đôn men lam Ø330.'],
           ['Rèm · nắng tây bắc', 'Voan kéo ban ngày; rèm chàm lót cản sáng ≥ 95 %, viền sáp ong, kéo từ 14 giờ. Kính dán phim cách nhiệt trung tính.'],
           ['Tranh', 'Tranh làng 1 400 × 500 nhẹ dưới 3 kg, treo thanh cài hai điểm; tranh sen 430 × 740 dưới hộp rọi.'],
-          ['Đèn', 'Đèn lồng 9 W ở lối đi, không trên giường; LED sau lụa; hai đèn đọc 3 W; đèn dầu sứ 5 W; 4 đèn âm 7 W 3 000 K.'],
+          ['Đèn', 'Đèn lồng 9 W ở lối đi, không trên giường; LED sau lụa; đèn dầu sứ 5 W; 4 đèn âm 7 W 3 000 K.'],
           ['Điều hòa', 'Tường B, x 4 540 → 5 290, đáy +2 460; cánh gió không quét về gối.'],
           ['Bảo trì, chi phí', 'Phủi song tiện mỗi tuần; vải chàm giặt riêng nước lạnh ba lần đầu vì thôi màu. Mức chi phí ước tính: cao.'],
         ],

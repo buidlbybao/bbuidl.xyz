@@ -239,7 +239,6 @@
         K.item('Điều hoà treo tường AC4 vỏ than', () => { const g = K.std({ color: '#3d3b39', roughness: 0.6 }); L.rb(12890, 13700, 106, 300, F + 2245, F + 2530, 30, g); K.box(12930, 13660, 222, 262, F + 2242, F + 2249, m.dark, nc); });
         // ---- đèn
         L.track('pn2', st, 'x', 1290, 11350, 13050, [{ a: 11500, to: [12200, 160, 1500] }, { a: 12450, to: [13250, 130, 1650] }, { a: 12980, to: [13170, 2900, 1200] }]);
-        L.wallDome('y', 3914, -1, [11400, 12290], F + 1420, { r: 66, out: 190 }); for (const x of [11400, 12290]) K.rec('pn2', 'read', { f: 'y', c: 3914, a: x, h: 1420 });
         K.on('den', () => K.item('Đèn ống nước lắp gờ, bóng sợi đốt', () => { const x = 12930, y = 3850, z = F + HB + 36; L.pipes([[x, y, z], [x, y, z + 330], [x, y - 210, z + 330], [x, y - 210, z + 270]], 12, m.steel, { flange: [[0, 'z', 1]] }); wheelAt(x, y); L.cageRaw(x, y - 210, z + 45, 1); function wheelAt(a, b) { L.rod([a, b, z + 150], [a, b - 40, z + 150], 7, m.brassA); kit().wheel(a, b - 42, z + 150, 'y', 30, m.brassA); } })); K.rec('pn2', 'wall', { f: 'y', c: 3850, a: 12930, h: 1516, txt: 'đèn ống nước trên gờ, bóng sợi LED 4 W, 2 200 K' });
         L.conduit([{ pts: [[13050, 1290, CL - 16], [13780, 1290, CL - 16], [13780, 230, CL - 16], [13690, 230, CL - 16], [13690, 116, CL - 16], [13690, 116, F + 2540]], boxes: [1] }, { pts: [[11350, 1290, CL - 16], [11100, 1290, CL - 16], [11100, 3800, CL - 16]], boxes: [1] }]);
         for (const x of [11400, 12290]) K.glow('y', 3912, -1, x - 330, x + 330, 1190, 1440, { type: 'cone', k: 0.4, st }); K.glow('y', 3912, -1, 12480, 13160, 1190, 2050, { type: 'pool', k: 0.42, st, color: '#ffb870' }); K.glow('y', 122, 1, 12800, 13780, 1000, 2250, { type: 'pool', k: 0.35, st }); K.glow('y', 106, 1, 11800, 12600, 900, 2300, { type: 'pool', k: 0.35, st }); K.glow('z', F + 752, 1, 13330, 13800, 1160, 1760, { type: 'pool', k: 0.4, st, color: '#ffe2b8' });
@@ -254,7 +253,7 @@
             ['Trần', 'Giữ đáy +2 870, trát mỏng #c2beb7; ray đèn và ống điện mạ kẽm lắp nổi. Bỏ trần giật cấp.'],
             ['Cửa, len chân', 'Cánh ván gỗ cũ 868 × 2 152 khung thép, 2 nẹp tán đinh, tay gạt đen. Len thép 80 × 6.'],
             ['Giường', 'Nệm 1 400 × 2 000, bệ ván phủ bì 1 450 × 2 084, 4 bánh gang Ø136 có chốt khoá, mặt nệm ≈ +540. Đầu giường 3 đệm bạt than treo ống, cao 1 100.'],
-            ['Táp, đèn', 'Phuy tôn Ø380 cao 520 mặt gỗ. Đèn ống nước gắn gờ, bóng sợi LED 4 W 2 200 K; 2 đèn đọc chao men 4 W.'],
+            ['Táp, đèn', 'Phuy tôn Ø380 cao 520 mặt gỗ. Đèn ống nước gắn gờ, bóng sợi LED 4 W 2 200 K.'],
             ['Tủ áo', '1 991 × 600, kịch trần. 2 cánh lùa ≈ 1 010 × 2 520 ván gỗ khung thép treo ray phẳng lộ bánh xe, có chốt chống nhấc và dẫn hướng dưới. Khoang trên cánh thép.'],
             ['Bàn, ghế', 'Mặt ván dày 44, 1 800 × 494, cao 750, bù mặt sát tường A; chân ống Ø32; hộc tôn 3 ngăn. Ghế xoay đệm bạt chần múi.'],
             ['Tường A', 'Tấm thép lỗ 780 × 900 bước 25, đáy +1 180, kệ móc đổi chỗ được, tải ≤ 25 kg. Móc đàn bắt vào tường gạch. Ampli 350 × 230 × 400. Cạnh giường: gờ thép 1 160 × 56 cao 1 480 đỡ bìa đĩa than.'],
@@ -491,7 +490,6 @@
         // ---- đèn
         K.on('den', () => K.item('LED hốc kệ đầu giường', () => K.box(11340, 13150, 3896, 3904, F + 1458, F + 1464, M.led, nc))); K.rec('pn3', 'strip', { x: 12250, y: 3900, txt: 'trong hốc kệ gỗ 1,8 m, 5 W/m, 2 700 K' });
         L.track('pn3', 3, 'x', 1270, 11400, 13040, [{ a: 11900, to: [12240, 130, 1500] }, { a: 12500, to: [12740, 130, 1500] }, { a: 12960, to: [13200, 2900, 1100] }]);
-        L.wallDome('y', YB - 4, -1, [11330, 12470], F + 1610, { r: 62, out: 170, mt: m.iron }); for (const x of [11330, 12470]) K.rec('pn3', 'read', { f: 'y', c: YB, a: x, h: 1610 });
         K.E.foot(3, 'x', 11074, 1, 1450, F + 250); K.rec('pn3', 'strip', { x: 11074, y: 1450, txt: 'Đèn ngủ cảm biến 1 W' });
         L.conduit([{ pts: [[13040, 1270, CL - 16], [13780, 1270, CL - 16], [13780, 230, CL - 16]], boxes: [1] }, { pts: [[12840, 1270, CL - 16], [12860, 1500, CL - 16], [12860, 3540, CL - 16]], boxes: [0] }]);
         cur = G[3]; LAYER = 'tang3'; K.E.el('pn3', 3, 'y', YB - 6, -1, 12680, 850, 'sw2', 2); K.E.el('pn3', 3, 'y', YB - 6, -1, 12960, 700, 'so', 2, 146); cur = G[3]; LAYER = 'tang3';
@@ -511,7 +509,7 @@
             ['Bàn, ghế', 'Mặt ván dày 38, 1 800 × 494, cao 750 trên hai chân mễ thép, 1 ngăn kéo. Ghế ống thép chân quỳ da căng, ngồi ≈ 465.'],
             ['Băng vali, tranh', 'Băng nan gỗ khung thép 800 × 334 × 336 dưới hai tranh lá ép 440 × 612. Bàng Singapore trong chậu xi măng Ø290. Thanh móc áo 1 100 cao 1 660 cạnh cửa.'],
             ['Rèm', 'Rèm lanh ngắn lót cản sáng, từ +2 306 tới +800, trên suốt ống Ø28; voan sát kính.'],
-            ['Đèn', 'Ray 3 đầu 9 W 2 700 K rọi tranh và tủ; 2 đèn đọc 4 W; LED hốc 5 W/m; đèn kẹp bàn 7 W 4 000 K; đèn ngủ cảm biến 1 W ở lối đi. CRI ≥ 90, IP20, dimmer cạnh giường.'],
+            ['Đèn', 'Ray 3 đầu 9 W 2 700 K rọi tranh và tủ; LED hốc 5 W/m; đèn kẹp bàn 7 W 4 000 K; đèn ngủ cảm biến 1 W ở lối đi. CRI ≥ 90, IP20, dimmer cạnh giường.'],
             ['Bảo trì, chi phí', 'Hút bụi cánh lanh, đầu giường mỗi tháng; giặt rèm 6 tháng/lần; dầu gỗ 2 năm/lần. Mức chi phí ước tính: trung bình – cao; tường ván và cánh tủ chiếm phần lớn.']],
           note: 'Bậu cửa sổ thấp hơn 900 và có bàn ngay dưới: kính dán an toàn, chốt giới hạn độ mở 100 mm. Thảm có đế chống trượt, mép ghim phẳng cho người lớn tuổi. Điều hoà thổi dọc lối đi, không thổi thẳng đầu giường.', replaces: [] });
       }),

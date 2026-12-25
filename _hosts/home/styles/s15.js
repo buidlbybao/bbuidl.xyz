@@ -315,7 +315,6 @@ K.item('Giường 1 600 × 2 000, đầu giường bình phong 3 tấm', () => {
 // ---- TÁP: đoạn cột khía thạch cao
 K.contact(2, 4640, 5200, 3520, 3870, 0.35); K.item('Táp hai tầng đá xám lam 640 × 400', () => { K.cyl(4760, 3690, FF, F + 500, 118, L.plaster, { seg: 36 }); K.cyl(5090, 3650, FF, F + 330, 92, L.marbleK, { seg: 36 }); L.pad(L.blob(4890, 3670, 290, 190, { k: 0.05, ph: 1.4, n: 44 }), F + 500, F + 536, L.marbleG, { r: 12, n: 3, hard: true }); L.pad(L.blob(5100, 3640, 150, 140, { k: 0.05, n: 32, e: 2 }), F + 330, F + 358, L.marbleG, { r: 9, n: 2, hard: true }); L.books(4750, 3660, F + 536, { yaw: 0.25, w: 220, d: 160 }); L.vase(5110, 3640, F + 358, { kind: 'lune', h: 130, mat: L.ink }); });
 L.tableLamp(4980, 3700, F + 536, { h: 430 }); K.rec('pn1', 'table', { x: 4980, y: 3700, txt: 'đèn bàn đế sỏi, chao đen lòng trắng, 6 W 2 700 K' });
-for (const [x, s] of [[2945, 1], [4400, -1]]) { L.arm('y', 3880, -1, x, F + 1500, { len: 210, da: s * 70, dz: 40, s: 0.72, dir: [s * 0.25, -0.3, -1] }); K.rec('pn1', 'read', { f: 'y', c: 3880, a: x, h: 1500 }); }
 K.glow('y', 3878, -1, 4500, 5290, 640, 1900, { type: 'pool', k: 0.3, st: 2 }); K.glow('y', 3868, -1, 2830, 4500, 1200, 2500, { type: 'pool', k: 0.14, st: 2 });
 K.item('Điều hoà treo tường AC3', () => { K.round(4520, 5285, 3700, 3880, F + 2440, F + 2720, 30, acW); K.box(4560, 5245, 3704, 3770, F + 2436, F + 2444, L.dark, nc); });
 // ---- TỦ ÁO, GHẾ DÀI
@@ -348,7 +347,7 @@ K.spec({
     ['Táp, ghế dài', 'Táp hai tầng đá xám lam trên trụ thạch cao, mặt +536. Ghế dài 768 × 380 nhung xám, mặt +470; 4 móc áo cao 1 566.'],
     ['Bàn trang điểm', 'Treo trục 3: 772 × 300, mặt +750, hai ngăn ô phào xanh mực, mặt đá trắng. Gương vàng cổ 520 × 1 260. Đôn sỏi Ø360. Lối cạnh giường còn ≈ 600.'],
     ['Rèm · nắng tây bắc', 'Voan trắng + rèm cản sáng xanh mực ≥ 95 %, kéo từ 14 giờ khi nắng. Kính dán phim cách nhiệt trung tính; hỏi nhà cung cấp kính trước khi dán.'],
-    ['Đèn', 'Đèn trần ba đĩa 18 W ở lối đi, 2 downlight 7 W, 2 tay đọc sách 3 W, 2 chao nón cạnh gương 4 W CRI ≥ 95, đèn bàn 6 W, hộp rọi tranh. 2 700 – 3 000 K, IP20, dimmer.'],
+    ['Đèn', 'Đèn trần ba đĩa 18 W ở lối đi, 2 downlight 7 W, 2 chao nón cạnh gương 4 W CRI ≥ 95, đèn bàn 6 W, hộp rọi tranh. 2 700 – 3 000 K, IP20, dimmer.'],
     ['Điều hoà', 'Tường B, x 4 520 → 5 285, đáy +2 440, thổi ngang lối đi về tường A; khoá cánh gió không quét về gối. Ống nước ngưng dốc ≥ 1 %.'],
     ['Bảo trì · chi phí', 'Hút bụi phào, nhung 1–2 tuần/lần; tra dầu then cremone mỗi năm. Mức chi phí ước tính: cao (phào, tủ, giường đặt đóng).'],
   ],
