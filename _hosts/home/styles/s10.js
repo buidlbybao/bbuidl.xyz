@@ -197,7 +197,7 @@ rooms: {
   K.item('Len chân teak 90 × 14', () => { L.skirting(1, 'y', 3816, -1, 5418, 5600); L.skirting(1, 'x', 5404, 1, 3420, 3816); L.skirting(1, 'y', 3816, -1, 7820, 8020); L.skirting(1, 'y', 204, 1, 7820, 8120); });
   K.item('Dải sỏi dán phẳng', () => { K.box(5942, 8106, 204, 470, FF, FF + 7, L.pebble, nc); K.box(5942, 8106, 470, 486, FF, FF + 9, L.teakH, nc); });
   // ---- tường B: tranh lá kín mảng, viền tre
-  K.item('Tranh tường lá chuối 2 220 × 3 270', () => { K.box(5600, 7820, 3850, 3916, F, CL, L.cream); L.mural('y', 3846, -1, 5600, 7820, FF, CL - 2, { flowers: 5 }); K.box(5600, 7820, 3828, 3850, FF, FF + 90, L.teakH); for (const x of [5616, 7804]) L.pole([x, 3834, FF + 90], [x, 3834, CL], 17); });
+  K.item('Tranh tường lá chuối 2 220 × 2 970', () => { K.box(5600, 7820, 3850, 3916, F, CL, L.cream); L.mural('y', 3846, -1, 5600, 7820, FF, CL - 2, { flowers: 5 }); K.box(5600, 7820, 3828, 3850, FF, FF + 90, L.teakH); for (const x of [5616, 7804]) L.pole([x, 3834, FF + 90], [x, 3834, CL], 17); });
   // ---- tường A: đá xanh sau TV, bình phong chạm sau am thờ
   K.item('Vách đá xanh Bali 200 × 100', () => { K.box(5942, 7820, 100, 200, F, CL, L.stoneG); });
   K.item('Bình phong chạm thủng', () => { K.box(5600, 5930, 100, 200, F, CL, L.cream); K.box(5404, 5930, 200, 203, F, CL, L.cream); L.screen('y', 203, 1, 5406, 5930, FF + 90, CL - 90, { cell: 155, t: 15, rim: 30 }); L.skirting(1, 'y', 203, 1, 5406, 5930); });

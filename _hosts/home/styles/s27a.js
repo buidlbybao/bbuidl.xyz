@@ -266,7 +266,7 @@ K.item('Thùng tủ dưới trục B', () => { const m = MAT.greigeIn, b = CT - 
           ['Bồn, vòi', 'Bồn hai hố 1 000 × 450, mặt trước lộ cao 240, đồng gò hoặc inox mạ màu đồng; vòi cổ ngỗng cao 380. Có đỡ bồn riêng.'],
           ['Quầy ăn sáng', 'Mặt gỗ 1 500 × 184 cao 1 088, giá đĩa chốt gỗ 1 880 × 650 trong phần lõm sâu 100 giữa hai cột. Hai ghế khúc gỗ cao 720. Lối cạnh tủ thấp còn 1 010.'],
           ['Ông Táo', 'Hộc 560 × 420 từ 1 800, mặt khoét hình nhà, lưng đỏ, LED 2 700 K.'],
-          ['Trần, quạt', '3 đà 125 × 130 nối nhịp phòng khách, thông thuỷ 3 140. Quạt 4 cánh gỗ Ø1 100, cánh cao 2 920.'],
+          ['Trần, quạt', '3 đà 125 × 130 nối nhịp phòng khách, thông thuỷ 3 140. Quạt 4 cánh gỗ Ø1 100, cánh cao 2 690 so với sàn.'],
           ['Đèn', '3 downlight 9 W, 3 spot 7 W, đèn quạt 18 W, LED dưới tủ 10 W/m 3 000 K; chuông đồng 7 W trên tủ thấp, LED giá đĩa 2 700 K. CRI ≥ 90.'],
           ['Rèm', 'Diềm ca-rô ngắn 360 / 210 trên sào gỗ, vải chống cháy, cách mép bếp ≈ 160.'],
           ['Bảo trì · chi phí', 'Đồng sẽ sẫm dần, đánh bóng bằng chanh muối nếu thích sáng; lau dầu gỗ 6 tháng/lần. Mức chi phí ước tính: cao.']],

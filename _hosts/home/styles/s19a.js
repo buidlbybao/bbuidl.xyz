@@ -250,7 +250,7 @@ K.item('Thùng tủ dưới trục B', () => { const m = MAT.greigeIn, b = CT - 
           ['Bồn, vòi', 'Bồn đồng thau gò hai hố 1 000 × 450, mặt trước lộ cao 240; vòi cầu hai tay. Đồng đổi màu dần khi gặp axit: nên lót lòng inox 304 mạ màu đồng.'],
           ['Góc trà', 'Tường A đắp 106. Ba hốc vòm 440 × 860 từ +1 090, lòng zellige; mặt đứng 1 476 × 196 cao 1 084, nhô khỏi tường 96. Hai ghế khoét vòm cao 750. Lối cạnh tủ thấp còn 1 010, như cũ.'],
           ['Ông Táo', 'Hộc 560 × 420 từ 1 800, mặt vòm móng ngựa 360, lòng zellige lục lam, LED 2 700 K.'],
-          ['Trần, quạt', 'Trần phẳng +3 270, diềm thạch cao chạm 150, nẹp gỗ vẽ 60. Quạt 4 cánh tuyết tùng Ø1 120 bầu đồng, cánh cao 2 920.'],
+          ['Trần, quạt', 'Trần phẳng cao 2 970, diềm thạch cao chạm 150, nẹp gỗ vẽ 60. Quạt 4 cánh tuyết tùng Ø1 120 bầu đồng, cánh cao 2 690 so với sàn.'],
           ['Đèn', '3 downlight 9 W, 3 spot 7 W, đèn quạt 18 W, LED dưới tủ 10 W/m 3 000 K; chùm 3 đèn đồng đục 4 W trên tủ thấp, LED hốc trà 2 700 K. CRI ≥ 90.'],
           ['Màn', 'Màn xếp lụa đỏ gạch may cố định 330 / 190, tua nghệ, vải chống cháy vì cách mép bếp ≈ 160.'],
           ['Bảo trì · chi phí', 'Lưới gỗ và chạm bám dầu: phủ PU mờ 2 lớp, lau hằng tuần. Đồng lau chanh – muối. Mức chi phí ước tính: cao.']],

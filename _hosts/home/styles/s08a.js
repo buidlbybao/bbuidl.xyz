@@ -297,7 +297,7 @@ K.item('Thùng tủ dưới trục B', () => { const m = MAT.greigeIn, b = CT - 
           ['Bồn, vòi', 'Bồn sứ hai hố 1 000 × 450, mặt trước lộ cao 240; vòi cầu hai tay đồng cổ. Cần đỡ bồn riêng (≈ 60 kg khi đầy nước).'],
           ['Hốc ăn sáng', 'Tường A đắp 106. Vòm 1 500 rộng, đỉnh 1 960, viền gạch vẽ; mặt đứng 1 476 × 196 cao 1 084, nhô khỏi tường 96. Hai ghế cao 720. Lối cạnh tủ thấp còn 1 010, như cũ.'],
           ['Ông Táo', 'Hộc 560 × 420 từ 1 800, khung vòm kem, lòng gạch men xanh 55, LED 2 700 K.'],
-          ['Trần, quạt', '3 dầm mộc 115 × 125 nối nhịp phòng khách, thông thủy 3 145. Quạt 4 cánh gỗ Ø1 100, cánh cao 2 920, cách đáy dầm ≈ 200.'],
+          ['Trần, quạt', '3 dầm mộc 115 × 125 nối nhịp phòng khách, thông thủy 3 145. Quạt 4 cánh gỗ Ø1 100, cánh cao 2 690 so với sàn.'],
           ['Đèn', '3 downlight 9 W, 3 spot 7 W, đèn quạt 18 W, LED dưới tủ 10 W/m 3 000 K; đèn mây Ø430 7 W trên tủ thấp, LED hốc vòm 2 700 K. CRI ≥ 90.'],
           ['Rèm', 'Màn xếp vải sọc may cố định 330 / 190 trên thanh sắt, vải chống cháy vì cách mép bếp ≈ 160.'],
           ['Bảo trì · chi phí', 'Dầu gỗ 6 tháng/lần; lau men bằng nước trung tính; quét lại vôi chụp hút 2 năm/lần. Mức chi phí ước tính: trung bình – cao.']],

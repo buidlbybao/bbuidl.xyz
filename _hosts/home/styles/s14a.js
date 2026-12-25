@@ -214,7 +214,7 @@ const vespa = (c, seat) => {
           ['Bồn, vòi', 'Bồn sứ kem hai hố 1 000 × 450, mặt trước lộ 250; vòi cầu tay sứ. Cần đỡ bồn riêng (≈ 60 kg khi đầy nước).'],
           ['Giá đĩa tường A', '1 560 × 180, từ +1 084 đến +2 320, 2 đợt có thanh chặn đĩa, 8 móc tách. Dưới là mặt đứng ăn sáng 1 540 × 190, cao 1 084; hai ghế cao 740. Tường đắp 106 phẳng mặt cột.'],
           ['Ông Táo', 'Hộc 560 × 420 từ 1 800, khung kem đỉnh lượn, lòng hồng khô, LED 2 700 K.'],
-          ['Trần, quạt', 'Ván xi măng sợi soi rãnh 120 sơn kem. Quạt 5 cánh gỗ sơn Ø1 100, cánh cao 2 920. Giàn sắt 700 × 460 treo hoa khô trên tủ thấp, đáy +2 020, cách bếp > 700 ngang.'],
+          ['Trần, quạt', 'Ván xi măng sợi soi rãnh 120 sơn kem. Quạt 5 cánh gỗ sơn Ø1 100, cánh cao 2 690 so với sàn. Giàn sắt 700 × 460 treo hoa khô trên tủ thấp, đáy +2 020, cách bếp > 700 ngang.'],
           ['Đèn', '3 downlight 9 W, 3 spot 7 W, đèn quạt 18 W, LED dưới tủ 10 W/m 3 000 K; đèn men Ø420 9 W trên tủ thấp; 2 đèn vách chụp vải 3 W. CRI ≥ 90.'],
           ['Bảo trì · chi phí', 'Giặt rèm bồn mỗi tháng, thay hoa khô mỗi năm, lau men bằng nước trung tính. Mức chi phí ước tính: trung bình – cao.']],
         note: 'Không đổi vị trí nước, điện, ga, thiết bị. Vải và hoa khô phải để xa bếp; nhà hay chiên xào nên đổi lót cánh tủ sang giấy phủ nhựa. Tủ lạnh màu kem là đề xuất: mua màu khác vẫn vừa hốc 950.', replaces: ['Bếp · vật liệu, thiết bị, đèn'] });
