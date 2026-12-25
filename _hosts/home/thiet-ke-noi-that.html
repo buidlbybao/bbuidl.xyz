@@ -1893,7 +1893,7 @@ const PICK = (() => { const q = new URLSearchParams(location.search), ok = v => 
   const m = ok(main) ? main : '00'; return { main: m, mix: Object.fromEntries(Object.entries(mix).filter(([z, v]) => ZN.includes(z) && ok(v) && v !== m)) }; })();
 const styOf = z => PICK.mix[z] || PICK.main;
 { const MAT0 = { ...MAT }, fresh = K.ctxSave(), CT = {}; let live = null;
-  const get = async (u, need) => { for (let t = 0; ; t++) { try { const r = await fetch(u + '?v=2612251708' + (t ? '&t=' + t : '')); if (r.ok) return await r.text(); if (r.status === 404 && !need) return null; throw new Error(u + ' HTTP ' + r.status); } catch (e) { if (t >= 3) throw e; await new Promise(q => setTimeout(q, 500 * (t + 1))); } } };
+  const get = async (u, need) => { for (let t = 0; ; t++) { try { const r = await fetch(u + '?v=2612252326' + (t ? '&t=' + t : '')); if (r.ok) return await r.text(); if (r.status === 404 && !need) return null; throw new Error(u + ' HTTP ' + r.status); } catch (e) { if (t >= 3) throw e; await new Promise(q => setTimeout(q, 500 * (t + 1))); } } };
   const ids = [...new Set([PICK.main, ...ZN.map(styOf)])], src = {};
   await Promise.all(ids.filter(i => i !== '00').map(async i => { try { src[i] = await Promise.all([get('styles/s' + i + '.js', true), get('styles/s' + i + 'a.js', true), get('styles/s' + i + 'b.js', true)]); } catch (e) { console.error('STYLE ' + i, e); } }));
   const enter = id => { if (live === id) return; if (live) Object.assign(CT[live].k, K.ctxSave()); live = id; const c = CT[id]; K.ctxLoad(c.k); STY = c.sty; if (c.mat) Object.assign(MAT, c.mat); else Object.assign(MAT, MAT0); };
@@ -1906,9 +1906,28 @@ const styOf = z => PICK.mix[z] || PICK.main;
       const low = o => Object.fromEntries(Object.entries(o || {}).map(([a, b]) => [a.toLowerCase(), b])); K.map = low(STY.map); K.names = low(STY.names); STY.theme?.(); if (mat) for (const k of Object.keys(MAT)) if (mat[k] !== MAT[k]) mat[k] = MAT[k];
     } catch (e) { console.error('STYLE ' + id, e.stack || e); STY = CT[id].sty = null; K.map = {}; K.names = {}; K.sty = null; } }
   K.useStyle = enter; K.styleCtx = CT; K.MAT0 = MAT0; }
+// Khu xe hạ 300 (25/12/2026): mảng tường, biển, hộp… phía trên cửa chính được dựng theo nền khu xe nên tụt 300 xuống ô cửa.
+// Sau khi dựng khu 01, trả các khối đó về đúng đầu cửa (+2 180 so nền phòng khách): khối nào còn chỗ dưới trần thì nâng 300, khối chạm trần thì co đáy lên 300.
+const liftDoorHead = pre => { const HEAD = LV[1] + ST + 2180, CLg = LV[2] - 510, d = GD, grp = new Map(), v = new THREE.Vector3(); scene.updateMatrixWorld(true);
+  scene.traverse(o => { if (!o.isMesh || o.isInstancedMesh || pre.has(o) || !o.geometry?.attributes?.position) return;
+    const g = o.geometry; if (!g.boundingBox) g.computeBoundingBox(); const bb = g.boundingBox.clone().applyMatrix4(o.matrixWorld);
+    if (bb.max.x / S < 5150 || bb.max.y / S < HEAD - d || bb.min.x / S > 5310) return;
+    const p = g.attributes.position, n = p.count, par = new Int32Array(n), key = new Map(), W = new Float64Array(n * 3), find = i => { while (par[i] !== i) i = par[i] = par[par[i]]; return i; };
+    for (let i = 0; i < n; i++) { par[i] = i; v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld); W[3 * i] = v.x / S; W[3 * i + 1] = -v.z / S; W[3 * i + 2] = v.y / S;
+      const k = Math.round(W[3 * i] * 4) + ',' + Math.round(W[3 * i + 1] * 4) + ',' + Math.round(W[3 * i + 2] * 4), j = key.get(k); if (j === undefined) key.set(k, i); else par[i] = find(j); }
+    const ix = g.index, tn = ix ? ix.count : n; for (let t = 0; t + 2 < tn; t += 3) { const r = find(ix ? ix.getX(t) : t); par[find(ix ? ix.getX(t + 1) : t + 1)] = r; par[find(ix ? ix.getX(t + 2) : t + 2)] = r; }
+    const cs = new Map(); for (let i = 0; i < n; i++) { const r = find(i); let c = cs.get(r); if (!c) cs.set(r, c = { b: [1e9, -1e9, 1e9, -1e9, 1e9, -1e9], ix: [] }); c.ix.push(i); for (let q = 0; q < 3; q++) { const w = W[3 * i + q]; if (w < c.b[2 * q]) c.b[2 * q] = w; if (w > c.b[2 * q + 1]) c.b[2 * q + 1] = w; } }
+    const u = o.userData || {}, gk = u.item || o.uuid; if (!grp.has(gk)) grp.set(gk, []); grp.get(gk).push({ o, W, cs: [...cs.values()].filter(c => c.b[0] >= 5150 && c.b[1] <= 5310 && c.b[4] >= HEAD - d - 5) }); });
+  let moved = 0;
+  for (const list of grp.values()) { if (!list.some(m => m.cs.some(c => c.b[3] > 600 && c.b[2] < 3270 && c.b[4] < HEAD - 5))) continue;
+    for (const { o, W, cs } of list) { let ch = false; for (const c of cs) { const z0 = c.b[4], z1 = c.b[5]; let f = null; if (z1 + d <= CLg + 2) f = z => z + d; else if (z1 - z0 > d + 20) f = z => z1 - (z1 - z) * (z1 - z0 - d) / (z1 - z0); if (!f) continue;
+        for (const i of c.ix) W[3 * i + 2] = f(W[3 * i + 2]); ch = true; moved++; }
+      if (!ch) continue; const g = o.geometry = o.geometry.clone(), p = g.attributes.position, inv = o.matrixWorld.clone().invert();
+      for (let i = 0; i < p.count; i++) { v.set(W[3 * i] * S, W[3 * i + 2] * S, -W[3 * i + 1] * S).applyMatrix4(inv); p.setXYZ(i, v.x, v.y, v.z); } p.needsUpdate = true; g.computeBoundingBox(); g.computeBoundingSphere(); } }
+  window.__lifted = (window.__lifted || 0) + moved; };
 const runRoom = (id, own) => { const c = cur, l = LAYER, sid = styOf(id); K.useStyle(sid); K.begin(id);
   if (sid !== PICK.main && (id === '03' || id === '04')) { const cm = K.styleCtx[sid].mat, to = new Map(Object.entries(K.MAT0).filter(([k, m]) => m?.isMaterial && cm[k]).map(([k, m]) => [m, cm[k]])), ly = id === '03' ? 'bep' : 'tugam'; G[1].traverse(o => { if (o.isMesh && o.userData.layer === ly && to.has(o.material)) o.material = to.get(o.material); }); }   // tủ gốc còn giữ lại theo kiểu của phòng
-  const f = STY?.rooms?.[id]; K.mapOn = !f; K.fd = id === '01' ? GD : 0; try { (f || own)(); } catch (e) { console.error('ROOM ' + id, e.stack || e); } K.fd = 0; cur = c; LAYER = l; K.mapOn = false; };
+  const f = STY?.rooms?.[id]; K.mapOn = !f; K.fd = id === '01' ? GD : 0; const pre = id === '01' ? new Set() : null; if (pre) scene.traverse(o => o.isMesh && pre.add(o)); try { (f || own)(); } catch (e) { console.error('ROOM ' + id, e.stack || e); } K.fd = 0; if (pre) try { liftDoorHead(pre); } catch (e) { console.error('LIFT', e.stack || e); } cur = c; LAYER = l; K.mapOn = false; };
 // ================================================================ 12 KHU, mỗi khu một file nguồn trong rooms/ (23/12/2026)
 runRoom('01', () => {
 // ZONE 01 · KHU XE, CỔNG (T1, x 0 → 5 300, y 100 → 3 920) · màu nhấn ô liu than #5F6355
@@ -6520,7 +6539,7 @@ def('10 · Đông Dương mới', 'cuốn vòm, cửa lá sách', '<b>Ba nhịp 
   document.querySelectorAll('[data-view], #lyr .zn button').forEach(b => b.addEventListener('click', () => { if (on && !b.dataset.wk) exit(); }, true));
   window.__walk = enter; window.__walkExit = exit; window.__spots = SPOTS;
   // tab Nội thất: chọn kiểu cả nhà hoặc trộn theo từng phòng (tải lại trang, giữ nguyên phòng đang đứng)
-  { const el = document.querySelector('#lyr .sty'), load = document.getElementById('styLoad'), V = '?v=2612251708', by = id => STYLES.find(o => o.id === id) || STYLES[0], S0 = by(PICK.main), nMix = Object.keys(PICK.mix).length;
+  { const el = document.querySelector('#lyr .sty'), load = document.getElementById('styLoad'), V = '?v=2612252326', by = id => STYLES.find(o => o.id === id) || STYLES[0], S0 = by(PICK.main), nMix = Object.keys(PICK.mix).length;
     const RL = { '01': 'Khu xe', '02': 'Phòng khách', '03': 'Bếp', '04': 'Cầu thang', '05': 'Phòng ngủ 1', '06': 'WC tầng 2', '07': 'Phòng ngủ 2', '08': 'Ban công', '09': 'Phòng làm việc', '10': 'WC, giặt T3', '11': 'Phòng ngủ 3', '12': 'Sân thượng' };
     const go = id => { const i = SPOTS.findIndex(o => o[5] === id); if (i >= 0) enter(i); };
     let mode = sessionStorage.getItem('styMode') || (nMix ? 'room' : 'all'), room = sessionStorage.getItem('styRoom') || '02', grp = sessionStorage.getItem('styGrp') || '';

@@ -3,7 +3,7 @@
   // ================================================================ 01 · KHU XE, CỔNG: trần nổi có quầng ấm quanh mép, vách tủ óc chó khoét một hốc ngồi óc chó
   '01': () => { const _sn = STY.lib.snap();
     // vách tủ óc chó trục A x 3 190 → 5 290 sâu 350 cao 2 520: hốc ngồi x 3 216 → 4 270, tủ giày cao x 4 296 → 5 264. Trục B màu kem xám: 3 xe chéo 75°, trước tủ điện + sạc EV để trống. Lối giữa y 450 → 1 900
-    cur = G[1]; LAYER = 'xe1'; const L = STY.lib, m = L.m, M = K.M, F = K.F(1), C = K.CL(1), FF = F + 3, nc = { cast: false }, PI = Math.PI, YA = 100, YB = 3920, HD = 2180, H = C - F, TOP = 3400 - F, SW = 1100;
+    cur = G[1]; LAYER = 'xe1'; const L = STY.lib, m = L.m, M = K.M, F = K.F(1), C = K.CL(1), FF = F + 3, nc = { cast: false }, PI = Math.PI, YA = 100, YB = 3920, HD = 2150 - F, H = C - F, TOP = 3400 - F, SW = 1100;
     K.wipe(1, 4400, 5300, 100, 470, ['khach1']); K.relight('gara', 1, 0, 5300, 0, 4020);
     const ball = (x, y, z, r, mat, sc = [1, 1, 1]) => { const o = add(new THREE.SphereGeometry(r * S, 10, 6), mat); o.position.copy(V3([x, y, z])); o.scale.set(sc[0], sc[2], sc[1]); return o; };
     const rb = (x0, x1, y0, y1, z0, z1, r, mat) => { const a = (x1 - x0) * S, b = (z1 - z0) * S, c = (y1 - y0) * S, o = add(new RoundedBoxGeometry(a, b, c, 1, Math.min(r * S, a / 2.01, b / 2.01, c / 2.01)), mat); o.position.copy(V3([(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2])); return o; };
