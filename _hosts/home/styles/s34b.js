@@ -110,7 +110,7 @@ return {
         ['Phòng tắm', 'Sen cây đen mờ, bát tròn 260 cao ≈ 2 110, thanh trộn nhiệt, sen tay. Bệ đá 412 × 572 × 440, kệ gỗ biến tính có đèn giấu. Vách kính sọc khung óc chó 520 × 2 000 bo góc 180 ngăn vườn. NL2 trong khoang trên bệ.'],
         ['Cửa', 'Cửa WC 700 óc chó phủ PU cả sáu mặt. Cửa tắm 690 × 2 150: khung nhôm vân gỗ óc chó, kính sọc cường lực 8, hai thanh ngang.'],
         ['Giếng trời', 'Sỏi cát dày 45, một cây nhiều thân ≈ 2,4 m trong hố trồng có ga riêng Ø90 và lỗ tràn; một chum gốm cao 430.'],
-        ['Đèn', '3 đèn âm lùi sâu, 5 đoạn LED dây 24 V giấu, 1 đèn ngoài trời; tổng 94 W. Nhóm: Sáng · Đêm · Gương · Tắm · Tắm dịu. Vị trí từng đèn, độ rọi, mạch điện: trang <a href="/chieu-sang">Hệ chiếu sáng</a>.'],
+        ['Đèn', '4 đèn âm lùi sâu, 5 đoạn LED dây 24 V giấu, 1 đèn ngoài trời; tổng 108 W. Nhóm: Sáng · Đêm · Gương · Tắm · Tắm dịu. Vị trí từng đèn, độ rọi, mạch điện: trang <a href="/chieu-sang">Hệ chiếu sáng</a>.'],
         ['Bảo trì, chi phí', 'Gạt nước tường và kính sọc sau khi tắm, không dùng chất tẩy axit. Mức chi phí ước tính: trung bình – cao, phần lớn ở khối đá và vách kính.']],
       note: '<b>An toàn điện:</b> RCBO 30 mA riêng cho WC và từng máy nước nóng, nối đẳng thế. Trong phòng tắm tới cao 2 250 dùng thiết bị ≥ IPX5, LED 24 V SELV IP67, nguồn đặt ngoài. Khung cửa, vách trong khu ướt dùng nhôm vân gỗ, không dùng gỗ thật. <b>Cần xác nhận:</b> tâm thoát bồn cầu, kích thước máy nước nóng so với khoang, ke đỡ tủ và khối đá ≈ 120 kg (ước tính).', replaces: ['Tầng 2 · phòng ngủ, WC'] });
       STY.lib.sys('06', _sn);
@@ -224,7 +224,7 @@ return {
         ['Trần, rèm', 'Trần phẳng +2 870. Khe rèm âm 150: voan lanh hai bên, màn cuốn lọc nắng 3 – 5 % hạ từ 14 giờ. Máy lạnh trong hộp liền trục A.'],
         ['Sàn', 'Gỗ kỹ thuật bản 273 nâu ấm #8e6f53 chạy liền vào hốc, nẹp kim loại 6 ở ngưỡng x 6 300. Thảm len bện 1 760 × 1 500.'],
         ['Cửa, lối đi', 'Cánh óc chó 866, khung bo mềm, chặn ở ≈ 84°. Dải dọc tường A trống ≈ 700 – 1 000 từ hốc ra ban công.'],
-        ['Đèn, điện', '5 đèn âm lùi sâu, 2 đoạn LED dây 24 V giấu, 1 đèn đọc đầu nhỏ; tổng 111 W. Nhóm: Bàn · Dịu · Sáng · Đọc. Vị trí từng đèn, độ rọi, mạch điện: trang <a href="/chieu-sang">Hệ chiếu sáng</a>. Dưới bàn 2 ổ đôi và 1 ổ mạng cao 806.'],
+        ['Đèn, điện', '5 đèn âm lùi sâu, 2 đoạn LED dây 24 V giấu, 1 đèn đọc đầu nhỏ; tổng 114 W. Nhóm: Bàn · Dịu · Sáng · Đọc. Vị trí từng đèn, độ rọi, mạch điện: trang <a href="/chieu-sang">Hệ chiếu sáng</a>. Dưới bàn 2 ổ đôi và 1 ổ mạng cao 806.'],
         ['Bảo trì, chi phí', 'Hút bụi len hằng tuần, dầu mặt bàn 6 tháng/lần. Mức chi phí ước tính: trung bình.']],
       note: 'Gọi hình quay lưng về trục A: bật riêng mạch phông họp, tắt downlight phía sau. Len ép chỉ giảm vang, không cách âm với đường phố; chọn loại chậm cháy.', replaces: ['Phòng làm việc tầng 3'] });
       STY.lib.sys('09', _sn);
@@ -300,7 +300,7 @@ return {
         ['Kho', 'Ô kệ óc chó hở 1 223 × 276 kịch trần: 3 cột × 5 đợt, dưới là 3 cánh; giỏ len 330 × 230 × 300 có quai, dán tên. Tủ thấp 285 × 640 × 900 dưới cửa sổ. Nắp thăm gen sau cột phải.'],
         ['Phơi trong nhà', 'Giàn nâng hạ gỗ 1 300 × 460, cao 2 620 khi rút.'],
         ['Giếng trời, NL3', 'Giếng 800 × 800 thông tầng, sơn vôi sáng trên lớp chống thấm, không lối vào. Bình ngang trong hộp óc chó 715 × 312 trên bồn cầu, đáy +2 060, cánh tháo được.'],
-        ['Đèn, chi phí', '3 đèn âm lùi sâu, 2 đoạn LED dây 24 V giấu; tổng 58 W. Nhóm: Sáng · Đêm · Giặt, kho. Vị trí từng đèn, độ rọi, mạch điện: trang <a href="/chieu-sang">Hệ chiếu sáng</a>. Mức chi phí (ước tính): trung bình.']],
+        ['Đèn, chi phí', '3 đèn âm lùi sâu, 2 đoạn LED dây 24 V giấu; tổng 59 W. Nhóm: Sáng · Đêm · Giặt, kho. Vị trí từng đèn, độ rọi, mạch điện: trang <a href="/chieu-sang">Hệ chiếu sáng</a>. Mức chi phí (ước tính): trung bình.']],
       note: '<b>An toàn:</b> RCBO 30 mA riêng cho WC, NL3 và máy giặt sấy; nối đẳng thế; ổ gần chậu có nắp che. Neo tường ô kệ chống lật. Phòng giặt ẩm: hút gió chạy khi phơi, giỏ len chọn sợi tổng hợp chống mốc.' });
       STY.lib.sys('10', _sn);
     },
@@ -351,7 +351,7 @@ return {
         ['Máy lạnh', 'Trong hộp liền sâu 240, nan tháo được, thổi dọc lối đi, không thổi thẳng đầu giường; khe thoáng ≥ 70 %.'],
         ['Sàn, trần', 'Óc chó bản 273 dầu lì, không gờ bậc. Trần phẳng +2 870. Thảm len bện 1 340 × 1 360 có đế chống trượt.'],
         ['Cửa, rèm', 'Cánh óc chó 868, khung bo mềm. Màn cuốn cản sáng và voan lanh hai bên trong hộp phẳng 100.'],
-        ['Đèn', '2 đèn âm lùi sâu, 4 đoạn LED dây 24 V giấu, 1 bóng kính sữa, 2 đèn đọc đầu nhỏ; tổng 87 W. Nhóm: Sáng · Bàn · Dịu · Đọc · Đêm. Vị trí từng đèn, độ rọi, mạch điện: trang <a href="/chieu-sang">Hệ chiếu sáng</a>.'],
+        ['Đèn', '2 đèn âm lùi sâu, 4 đoạn LED dây 24 V giấu, 1 bóng kính sữa, 2 đèn đọc đầu nhỏ; tổng 86 W. Nhóm: Sáng · Bàn · Dịu · Đọc · Đêm. Vị trí từng đèn, độ rọi, mạch điện: trang <a href="/chieu-sang">Hệ chiếu sáng</a>.'],
         ['Bảo trì, chi phí', 'Hút bụi giường bọc 2 tuần/lần, dầu gỗ mỗi năm. Mức chi phí ước tính: trung bình – cao.']],
       note: 'Bậu cửa sổ thấp hơn 900 và có bàn bên dưới: dùng kính dán an toàn, chốt giới hạn mở 100 mm. Nắp băng ngồi dùng bản lề giảm chấn để không kẹp tay trẻ.', replaces: [] });
       STY.lib.sys('11', _sn);
