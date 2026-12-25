@@ -245,7 +245,7 @@ K.item('Bàn thờ ông Táo', () => { const x = 13180, z = NZ0 + 25, red = K.ph
 for (const s of [-1, 1]) K.plant(13180 + s * 165, 3800, NZ0 + 160, { h: 95, r: 66, kind: 'fine', n: 26, hue: [0.13, 0.17], l: [0.4, 0.55] });
 
 // ================= 6. QUẠT TRẦN Ø1 100: bầu champagne, đĩa alabaster
-const QX = 12200, QY = 2150, QZ = CL - 280; K.wipe(1, 11600, 12800, 1550, 2750, ['bep'], 2650, 3300);
+const QX = 12200, QY = 2150, QZ = F + 2920; K.wipe(1, 11600, 12800, 1550, 2750, ['bep'], 2650, 3300);
 K.item('Quạt trần Ø1 100 + đèn alabaster', () => { K.cyl(QX, QY, CL - 34, CL, 68, L.metal); K.cyl(QX, QY, QZ + 50, CL - 30, 11, L.metal); K.lathe(QX, QY, QZ - 24, [[0, 0], [120, 0], [120, 58], [112, 66], [30, 72], [0, 72]], L.metalD, 44); K.cyl(QX, QY, QZ - 6, QZ + 2, 122, L.metal, { seg: 44 });
   for (let i = 0; i < 3; i++) { const g = new THREE.Group(), p = cur; p.add(g); cur = g; K.ext('z', [[112, -46], [500, -66], [548, -40], [550, 50], [530, 62], [112, 38]], 0, 9, L.eucaDH).rotation.x = 0; K.box(100, 190, -30, 26, 9, 14, L.metal); g.rotation.set(0.17, i * 2.0944 + 0.42, 0, 'YXZ'); g.position.copy(V3([QX, QY, QZ + 14])); cur = p; } });
 

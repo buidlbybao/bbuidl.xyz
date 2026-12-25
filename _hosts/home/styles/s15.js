@@ -261,7 +261,7 @@ K.spec({
   rows: [
     ['Sàn', 'Sồi kỹ thuật dạng tấm Versailles 780 × 780, nan đan chéo, phủ mờ; viền sồi sẫm 90 sát tường. Trước lò sưởi lát đá đen 1 280 × 200, bằng mặt sàn.'],
     ['Vách trục B', 'x 5 600 → 7 820: tấm MDF chống ẩm 16 + phào nổi 34 × 15, góc lõm tròn R84; phào lưng ghế +820; ô giữa 1 330 treo tranh. Sơn mờ lau được, cùng màu với phào.'],
-    ['Phào trần, mâm trần', 'Phào thạch cao 118 có răng cưa chạy ba phía; hai khung mảnh trên trần; mâm trần Ø800, 16 cánh. Tỉ lệ thu nhỏ cho trần cao 2 970.'],
+    ['Phào trần, mâm trần', 'Phào thạch cao 118 có răng cưa chạy ba phía; hai khung mảnh trên trần; mâm trần Ø800, 16 cánh. Tỉ lệ thu nhỏ cho trần cao 3 270.'],
     ['Lò sưởi làm kệ TV', '1 790 × 330 × 560, đá trắng vân xám 20 dán lên khung thép hộp. Lòng 920 × 400 lưng gân đen, nến LED, KHÔNG đốt lửa. Hai trụ bên mở được để giấu đầu thu, dây.'],
     ['Khung trumeau', '1 720 × 2 080, gỗ thếp vàng cổ mờ; dưới ôm TV 75", trên là gương an toàn 5 mm dán phim. Neo vào tường gạch, chừa 20 thoáng quanh TV.'],
     ['Sofa, ghế', 'Sofa 2 050 × 900 nhung xanh mực, ngồi ≈ 430, hai lưng khối lệch 780 và 670, một tay trụ Ø256. Ghế trăng khuyết Ø670 lông cừu trắng, ba chân đen.'],

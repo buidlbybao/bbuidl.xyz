@@ -308,7 +308,7 @@
   K.floor(1, 5400, 8120, 100, 3920, M.floorT1);
   const MU = L.paint('mutat');
   L.walls(1, [['x', 5400, 1, 100, 3920, 0, H, M.p1, [[450, 3420, 0, 2180]]], ['y', 200, 1, 7820, 8120, 0, H, M.p1]]);
-  K.on('tuongngan', () => K.item('Mảng tường mù tạt 2 716 × 2 970', () => { K.box(5600, 7820, 3816, 3916, F, CL, MU, nc); K.box(5404, 5600, 3814, 3820, F, CL, MU, nc); K.box(7820, 8120, 3814, 3820, F, CL, MU, nc); K.box(5600, 7820, 3814, 3817, F, CL, MU, nc); }));
+  K.on('tuongngan', () => K.item('Mảng tường mù tạt 2 716 × 3 270', () => { K.box(5600, 7820, 3816, 3916, F, CL, MU, nc); K.box(5404, 5600, 3814, 3820, F, CL, MU, nc); K.box(7820, 8120, 3814, 3820, F, CL, MU, nc); K.box(5600, 7820, 3814, 3817, F, CL, MU, nc); }));
   K.on('tuongngan', () => { wallA.push(K.box(5404, 7820, 100, 200, F, CL, M.p1, nc)); });
   L.skirt(1, [['x', 5404, 1, 3420, 3802], ['y', 3814, -1, 5416, 8018], ['y', 204, 1, 7820, 8120], ['y', 200, 1, 5930, 7820]]);
   // ================= TRẦN: tấm viên thuốc quanh đèn sputnik

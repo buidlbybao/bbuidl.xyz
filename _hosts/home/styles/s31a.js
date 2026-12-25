@@ -170,7 +170,7 @@
       L.blk(x - 70, x + 70, 3850, 3878, z, z + 20, m.oak, 2); L.blk(x - 52, x + 52, 3858, 3874, z + 20, z + 196, red, 2); K.box(x - 34, x + 34, 3856, 3858.5, z + 44, z + 172, m.metal, nc);
       K.lathe(x, 3764, z, [[0, 0], [38, 0], [52, 6], [52, 66], [46, 66], [44, 56], [0, 54]], m.ceram, 28); for (const [d, h] of [[-9, 165], [0, 185], [9, 160]]) K.cyl(x + d, 3764, z + 54, z + h, 1.6, red, { seg: 6 }); for (const s of [-1, 1]) { L.vase(x + s * 150, 3800, z, { h: 104, r: 26 }); for (let q = 0; q < 7; q++) { const a = q * 2.4, r = 6 + (q % 3) * 10; ball(x + s * 150 + Math.cos(a) * r, 3800 + Math.sin(a) * r, z + 124 + (q % 3) * 14, 12, yl); } K.cyl(x + s * 86, 3700, z, z + 26, 18, m.ceram, { seg: 18 }); } });
     // ---- quạt trần ba cánh sồi
-    const QX = 12200, QY = 2150, QZ = CL - 280;
+    const QX = 12200, QY = 2150, QZ = F + 2920;
     K.item('Quạt trần Ø1 100 ba cánh sồi, có đèn', () => { L.blk(QX - 50, QX + 50, QY - 50, QY + 50, CL - 30, CL - 2, m.metal, 2); K.cyl(QX, QY, QZ + 40, CL - 28, 9, m.metal, { seg: 14 }); K.cyl(QX, QY, QZ - 20, QZ + 44, 92, m.metal, { seg: 40 }); for (let i = 0; i < 3; i++) { const a = i * 2.0944 + 0.35, g = L.blk(90, 550, -62, 62, -6, 6, m.oakH, 5), p = g.position.clone(); g.geometry.translate(p.x, 0, 0); g.position.copy(V3([QX, QY, QZ + 14])); g.rotation.set(0.17, a, 0, 'YXZ'); } });
     // ---- tường A: bệ vữa mọc từ tường, kệ sồi, hai đèn hộp lanh, ba ghế đẩu
     K.item('Bệ vữa ăn nhanh 1 700 × 250 × 110', () => L.blk(11640, 13340, 100, 354, F + 960, F + 1070, m.plast, 22)); K.contact(1, 11700, 13300, 110, 400, 0.24);

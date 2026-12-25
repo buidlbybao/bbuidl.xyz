@@ -238,7 +238,7 @@ K.item('Bàn thờ ông Táo', () => { const x = 13180, z = NZ0 + 25, red = K.st
   for (const s of [-1, 1]) { L.vase(x + s * 170, 3790, z, { kind: 'cou', h: 130, mat: cer }); K.lathe(x + s * 100, 3725, z, [[0, 0], [14, 0], [24, 26], [21, 26], [12, 6], [0, 5]], cer, 20); for (let i = 0; i < 6; i++) L.ball(x + s * 170 + Math.cos(i * 2.4) * 20, 3790 + Math.sin(i * 2.4) * 16, z + 140 + (i % 3) * 13, 13, i % 2 ? gold : red); } });
 
 // ---- 6. QUẠT TRẦN Ø1 100 CÓ ĐÈN
-const QX = 12200, QY = 2150, QZ = CL - 300; K.wipe(1, 11600, 12800, 1550, 2750, ['bep'], 2650, 3300); K.on('tran', () => L.rosace(QX, QY, CL - 2, 330));
+const QX = 12200, QY = 2150, QZ = F + 2900; K.wipe(1, 11600, 12800, 1550, 2750, ['bep'], 2650, 3300); K.on('tran', () => L.rosace(QX, QY, CL - 2, 330));
 K.item('Quạt trần đen ba cánh Ø1 100', () => { K.lathe(QX, QY, CL - 90, [[14, 0], [50, 10], [58, 34], [58, 56], [0, 56]], blk); K.cyl(QX, QY, QZ + 60, CL - 60, 11, blk); K.lathe(QX, QY, QZ - 34, [[0, 0], [92, 0], [104, 20], [104, 58], [70, 88], [16, 98], [0, 98]], blk, 40); K.cyl(QX, QY, QZ - 4, QZ + 4, 106, gold, { seg: 40 }); const sh = new THREE.Shape(); sh.moveTo(0.08, -0.026); sh.bezierCurveTo(0.25, -0.085, 0.42, -0.08, 0.55, -0.02); sh.bezierCurveTo(0.56, 0.03, 0.52, 0.05, 0.46, 0.05); sh.bezierCurveTo(0.3, 0.05, 0.2, 0.03, 0.08, 0.026); for (let i = 0; i < 3; i++) { const g = new THREE.ExtrudeGeometry(sh, { depth: 0.01, bevelEnabled: false, curveSegments: 12 }); g.scale(1000 * S, 1000 * S, 1000 * S); g.rotateX(-PI / 2 + 0.16); g.rotateY(i * PI * 2 / 3 + 0.5); const o = add(g, blk); o.position.copy(V3([QX, QY, QZ + 14])); } });
 
 // ---- 7. TRỤC A: quầy đá đứng + gương quán cà phê + hai đôn

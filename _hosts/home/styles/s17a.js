@@ -40,7 +40,7 @@ const runs = [['y', YA, 1, 220, 1000, TOP], ['y', YA, 1, 1000, 2400, CLh], ['y',
   ['y', YB, -1, 220, 1000, TOP], ['y', YB, -1, 1000, 2400, CLh], ['y', YB, -1, 2700, 5290, CLh], ['y', 3820, -1, 2400, 2700, CLh], ['x', 2400, -1, 3820, 3920, CLh], ['x', 2700, 1, 3820, 3920, CLh], ['x', 220, 1, 100, 525, 2600], ['x', 220, 1, 3495, 3920, 2600]];
 L.walls(1, runs.flatMap(([f, c, d, a, b, h]) => [[f, c, d, a, b, 100, H1, TI, [], 8], [f, c, d, a, b, H1, h, P, [], 4]]), 'Sơn, ốp tường');
 L.walls(1, [['y', YA, 1, 3190, 5300, 0, CLh, P, [], 3], ['x', 5300, -1, 100, 450, 0, CLh, P, [], 6], ['x', 5300, -1, 450, 3420, HD, CLh, P, [], 6], ['x', 5300, -1, 3420, 3920, 0, CLh, P, [], 6]], 'Sơn quanh cửa');
-K.on('tuongngan', () => { wallA.push(...K.item('Tam giác vàng 2 100 × 2 970', () => K.ext('y', [[3190, F], [5294, F], [5294, C - 1]], YA + 3, YA + 9, VG, [], nc))); });
+K.on('tuongngan', () => { wallA.push(...K.item('Tam giác vàng 2 100 × 3 270', () => K.ext('y', [[3190, F], [5294, F], [5294, C - 1]], YA + 3, YA + 9, VG, [], nc))); });
 K.item('Len cao su đen + nẹp đỉnh ốp', () => { const r = runs.map(q => q.slice(0, 5)); skirtM(F, r, 100, 12, L.rub); skirtM(F, r, 20, 14, L.lac('den'), H1); skirtM(F, [['y', YA + 9, 1, 3190, 5290], ['x', 5294, -1, 109, 450], ['x', 5294, -1, 3420, 3920]], 100, 10, L.rub); });
 L.number('y', 3916, -1, 3230, F + 1290, 1, { H: 1250, w: 220, col: 'do', t0: 0, t1: 24 });
 L.relief('x', 5294, -1, 1935, F + 2710, [['b', -1460, -300, 1460, -300, 26, 'den', 0, 14], ['o', 1130, 60, 230, 'do', 0, 18], ['v', 560, 0, 330, 330, 'xanh', 0, 18], ['e', 40, 5, 380, 340, 'den', 0, 18]], 'Ba hình trên cửa chính');
@@ -226,7 +226,7 @@ K.item('Bàn thờ ông Táo', () => { const x = 13180, z = NZ0 + 25;
   for (const s of [-1, 1]) { K.lathe(x + s * 160, 3800, z, [[0, 0], [24, 0], [34, 40], [30, 85], [14, 115], [20, 142], [15, 142], [10, 115], [0, 110]], M.ceramicW, 24); K.lathe(x + s * 100, 3725, z, [[0, 0], [14, 0], [24, 26], [21, 26], [12, 6], [0, 5]], M.ceramicW, 20); } });
 for (const s of [-1, 1]) K.plant(13180 + s * 160, 3800, NZ0 + 160, { h: 95, r: 70, kind: 'fine', n: 26, l: [0.2, 0.36] });
 // ================= 5. TRẦN, QUẠT BA MÀU
-const QX = 12200, QY = 2150, QZ = CL - 340, zd = L.ceilPlane(1, 11360, 13040, 1310, 2990, { drop: 60, side: 'x0', k: 0.3 });
+const QX = 12200, QY = 2150, QZ = F + 2860, zd = L.ceilPlane(1, 11360, 13040, 1310, 2990, { drop: 60, side: 'x0', k: 0.3 });
 K.wipe(1, 11600, 12800, 1550, 2750, ['bep'], 2650, 3236);
 K.item('Quạt trần Ø1 120 ba cánh ba màu', () => { const b = L.chrome; L.cap(QX, QY, zd - 40, zd, 70, DEN, 40); K.cyl(QX, QY, QZ + 60, zd - 36, 11, b); L.cap(QX, QY, QZ - 24, QZ + 52, 96, b, 40); L.cap(QX, QY, QZ + 52, QZ + 62, 60, DEN, 32);
   [DO, VA, XA].forEach((m, i) => { const sh = new THREE.Shape([[0.08, -0.04], [0.2, -0.04], [0.24, -0.075], [0.56, -0.075], [0.56, 0.075], [0.24, 0.075], [0.2, 0.04], [0.08, 0.04]].map(p => new THREE.Vector2(...p))), g = new THREE.ExtrudeGeometry(sh, { depth: 0.008, bevelEnabled: false }); g.scale(1000 * S, 1000 * S, 1000 * S); g.rotateX(-Math.PI / 2 + 0.2); g.rotateY(i * 2.0944 + 0.42); add(g, m).position.copy(V3([QX, QY, QZ + 14])); }); });

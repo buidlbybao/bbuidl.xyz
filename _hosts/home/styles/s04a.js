@@ -246,7 +246,7 @@ for (const s of [-1, 1]) K.plant(13180 + s * 160, 3800, NZ0 + 160, { h: 95, r: 7
 
 
 // ================= 5. TRẦN ĐĨA + QUẠT
-const QX = 12200, QY = 2150, QZ = CL - 300, zd = CL - 34;
+const QX = 12200, QY = 2150, QZ = F + 2900, zd = CL - 34;
 K.on('tran', () => K.item('Trần đĩa Ø1 700 viền teak', () => { L.disc(QX, QY, zd, CL - 2, 850, M.p2); K.ext('z', L.circ(QX, QY, 862, 64), zd - 5, CL - 2, M.walnutH, [L.circ(QX, QY, 850, 64)], nc); }));
 K.wipe(1, 11600, 12800, 1550, 2750, ['bep'], 2650, 3236);
 K.item('Quạt trần Ø1 100 + đèn cầu', () => { const b = M.brass; K.lathe(QX, QY, zd - 50, [[14, 0], [40, 4], [66, 30], [70, 50], [0, 50]], b); K.cyl(QX, QY, QZ + 60, zd - 46, 11, b); K.lathe(QX, QY, QZ - 24, [[0, 0], [92, 0], [100, 12], [100, 40], [84, 64], [30, 84], [16, 96], [0, 96]], b, 36);

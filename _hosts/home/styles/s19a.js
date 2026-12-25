@@ -218,7 +218,7 @@ K.item('Thùng tủ dưới trục B', () => { const m = MAT.greigeIn, b = CT - 
         L.rb(x - 85, x + 85, 3850, 3880, z, z + 22, 4, L.cedarH); L.rb(x - 70, x + 70, 3862, 3874, z + 22, z + 225, 5, red); K.box(x - 50, x + 50, 3859, 3862, z + 50, z + 200, gold, nc); L.rb(x - 80, x + 80, 3858, 3878, z + 218, z + 240, 6, red); L.pot(x, 3765, z, 'bowl', 56, L.painted(), 0.9); for (const [d, h] of [[-9, 165], [0, 185], [9, 160]]) K.cyl(x + d, 3765, z + 40, z + h, 1.6, red, { seg: 6 });
       for (const s of [-1, 1]) { L.pot(x + s * 135, 3790, z, 'jar', 115, L.glS, 0.7); L.pot(x + s * 85, 3720, z, 'bowl', 24, L.glW, 0.8); } }); L.bush([[13045, 3790, NZ0 + 170, 44], [13315, 3790, NZ0 + 170, 44]], { n: 26, len: [24, 38], hue: [0.1, 0.13], l: [0.45, 0.6], s: [0.6, 0.8] });
       // ---- quạt 4 cánh lá nhọn, bầu đồng
-      const QX = 12200, QY = 2150, QZ = CL - 280; K.wipe(1, 11600, 12800, 1550, 2750, ['bep'], 2650, 3300);
+      const QX = 12200, QY = 2150, QZ = F + 2920; K.wipe(1, 11600, 12800, 1550, 2750, ['bep'], 2650, 3300);
       K.item('Quạt trần 4 cánh tuyết tùng Ø1 120 + đèn', () => { K.lathe(QX, QY, CL - 60, [[12, 0], [46, 10], [70, 40], [72, 58], [0, 58]], br, 24); K.cyl(QX, QY, QZ + 70, CL - 50, 11, br); K.lathe(QX, QY, QZ - 32, [[0, 0], [90, 0], [116, 16], [108, 40], [84, 58], [90, 70], [60, 92], [24, 108], [0, 108]], L.hammer, 30); for (let i = 0; i < 4; i++) L.at(QX, QY, QZ + 14, i * 90 + 24, () => { const m = K.ext('z', [[150, -34], [220, -58], [430, -78], [500, -50], [560, 0], [500, 50], [430, 78], [220, 58], [150, 34]], -4, 4, L.cedar); m.rotation.x = 0.17; const n = K.ext('z', L.star(420, 0, 34), 4, 6, br, [], nc); n.rotation.x = 0.17; K.bar([90, 0, 0], [220, 0, 4], 34, 7, br); }); });
       // ---- mặt đứng uống trà
       K.item('Mặt đứng uống trà 1 480 × 196', () => { const z = F + 1050; K.ext('z', [[N0 + 12, 106], [N1 - 12, 106], [N1 - 12, 262], [N1 - 60, 302], [N0 + 60, 302], [N0 + 12, 262]], z, z + 34, L.cedarH); K.box(N0 + 60, N1 - 60, 300, 306, z + 8, z + 24, br, nc); for (const x of [N0 + 180, 12500, N1 - 180]) K.ext('x', [[206, z], [286, z], [276, z - 40], [246, z - 60], [236, z - 110], [216, z - 140], [206, z - 190]], x - 18, x + 18, L.cedar); });
@@ -250,7 +250,7 @@ K.item('Thùng tủ dưới trục B', () => { const m = MAT.greigeIn, b = CT - 
           ['Bồn, vòi', 'Bồn đồng thau gò hai hố 1 000 × 450, mặt trước lộ cao 240; vòi cầu hai tay. Đồng đổi màu dần khi gặp axit: nên lót lòng inox 304 mạ màu đồng.'],
           ['Góc trà', 'Tường A đắp 106. Ba hốc vòm 440 × 860 từ +1 090, lòng zellige; mặt đứng 1 476 × 196 cao 1 084, nhô khỏi tường 96. Hai ghế khoét vòm cao 750. Lối cạnh tủ thấp còn 1 010, như cũ.'],
           ['Ông Táo', 'Hộc 560 × 420 từ 1 800, mặt vòm móng ngựa 360, lòng zellige lục lam, LED 2 700 K.'],
-          ['Trần, quạt', 'Trần phẳng cao 2 970, diềm thạch cao chạm 150, nẹp gỗ vẽ 60. Quạt 4 cánh tuyết tùng Ø1 120 bầu đồng, cánh cao 2 690 so với sàn.'],
+          ['Trần, quạt', 'Trần phẳng +3 270, diềm thạch cao chạm 150, nẹp gỗ vẽ 60. Quạt 4 cánh tuyết tùng Ø1 120 bầu đồng, cánh cao 2 920.'],
           ['Đèn', '3 downlight 9 W, 3 spot 7 W, đèn quạt 18 W, LED dưới tủ 10 W/m 3 000 K; chùm 3 đèn đồng đục 4 W trên tủ thấp, LED hốc trà 2 700 K. CRI ≥ 90.'],
           ['Màn', 'Màn xếp lụa đỏ gạch may cố định 330 / 190, tua nghệ, vải chống cháy vì cách mép bếp ≈ 160.'],
           ['Bảo trì · chi phí', 'Lưới gỗ và chạm bám dầu: phủ PU mờ 2 lớp, lau hằng tuần. Đồng lau chanh – muối. Mức chi phí ước tính: cao.']],
