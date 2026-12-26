@@ -402,7 +402,7 @@
     <tr><td>Tủ trên</td><td>Trục B x 11 380 → 13 720 và tường sau y 2 970 → 3 570: sâu 350 (tường sau 330), đáy +1 480 so sàn, <b>đỉnh +2 400</b>, 1 tầng cánh cao 920. Phía trên tới trần +3 160 đóng <b>hộp thạch cao</b> phẳng mặt tủ để không đọng bụi nóc tủ. Trên bồn là tủ chén có giá úp. Hộp che máy hút mùi cùng kiểu. Nẹp bù trước cột B6.</td></tr>
     <tr><td><b>Bàn thờ ông Táo</b></td><td>Hộc mở trong tủ trên trục B, x 12 900 → 13 460, đáy <b>+1 800</b> so sàn, cao 420, sâu 330, hậu óc chó, LED hắt 2 700 K, trần hộc lót inox mờ. Cách mép bếp từ ≈ 700 theo phương ngang (không nằm thẳng trên bếp, không bị hơi nóng). Quay ra trục A (tường đặc).</td></tr>
     <tr><td><b>Cửa sau + cửa sổ bếp</b></td><td>Một khung <b>nhôm đen kính trong</b> phủ nguyên lỗ kết cấu LT-1720E (y 275 → 1 995), cao tới đáy lanh tô (+2 180 so sàn). <b>Cửa đi</b> 1 cánh y 275 → 1 310 (thông thủy ≈ 900), mở ra sân. <b>Cửa sổ hất</b> y 1 310 → 1 995, bậu ngang mặt đá +900, ngay trên khối tủ thấp. <b>Không có tủ trên phía trên cửa</b>: tủ trên tường sau dừng ở mép khung.</td></tr>
-    <tr><td>Bàn ăn</td><td><b>Không đặt.</b> Bản vẽ không có bàn ăn. Phần sàn trống còn lại x 10 970 → 13 210 × y 1 310 → 3 210 (2 240 × 1 900). Bàn 4 chỗ 1 200 × 800 kèm ghế cần khoảng 2 400 × 2 000 cộng lối 900 quanh, không đủ. Lại còn phải chừa lối vào hốc tủ lạnh, lối mở cửa lò nướng, máy rửa bát, tủ kho. Giữa sàn còn có <b>nắp hố ga</b> (x ≈ 11 370 → 12 180, y ≈ 850 → 1 850 theo bản vẽ). Nếu cần chỗ ăn ở bếp thì chỉ nên dùng bàn gấp treo tường hoặc 2 ghế đẩu ở khối tủ thấp.</td></tr>
+    <tr><td>Bàn ăn</td><td><b>Bản gốc không đặt.</b> Riêng kiểu <b>Sang trọng tối</b> có bàn 4 chỗ 1 200 × 700 nối đầu khối tủ thấp (chủ nhà yêu cầu 26/12/2026), chấp nhận lối đi hẹp hơn 900 khi có người ngồi. Bản vẽ không có bàn ăn. Phần sàn trống còn lại x 10 970 → 13 210 × y 1 310 → 3 210 (2 240 × 1 900). Bàn 4 chỗ 1 200 × 800 kèm ghế cần khoảng 2 400 × 2 000 cộng lối 900 quanh, không đủ. Lại còn phải chừa lối vào hốc tủ lạnh, lối mở cửa lò nướng, máy rửa bát, tủ kho. Giữa sàn còn có <b>nắp hố ga</b> (x ≈ 11 370 → 12 180, y ≈ 850 → 1 850 theo bản vẽ). Nếu cần chỗ ăn ở bếp thì chỉ nên dùng bàn gấp treo tường hoặc 2 ghế đẩu ở khối tủ thấp.</td></tr>
   </table>
 
   <h2>Bếp · công năng, kích thước</h2>
@@ -1901,7 +1901,7 @@ const PICK = (() => { const q = new URLSearchParams(location.search), ok = v => 
   const m = ok(main) ? main : '00'; return { main: m, mix: Object.fromEntries(Object.entries(mix).filter(([z, v]) => ZN.includes(z) && ok(v) && v !== m)) }; })();
 const styOf = z => PICK.mix[z] || PICK.main;
 { const MAT0 = { ...MAT }, fresh = K.ctxSave(), CT = {}; let live = null;
-  const get = async (u, need) => { for (let t = 0; ; t++) { try { const r = await fetch(u + '?v=2612260223' + (t ? '&t=' + t : '')); if (r.ok) return await r.text(); if (r.status === 404 && !need) return null; throw new Error(u + ' HTTP ' + r.status); } catch (e) { if (t >= 3) throw e; await new Promise(q => setTimeout(q, 500 * (t + 1))); } } };
+  const get = async (u, need) => { for (let t = 0; ; t++) { try { const r = await fetch(u + '?v=2612262343' + (t ? '&t=' + t : '')); if (r.ok) return await r.text(); if (r.status === 404 && !need) return null; throw new Error(u + ' HTTP ' + r.status); } catch (e) { if (t >= 3) throw e; await new Promise(q => setTimeout(q, 500 * (t + 1))); } } };
   const ids = [...new Set([PICK.main, ...ZN.map(styOf)])], src = {};
   await Promise.all(ids.filter(i => i !== '00').map(async i => { try { src[i] = await Promise.all([get('styles/s' + i + '.js', true), get('styles/s' + i + 'a.js', true), get('styles/s' + i + 'b.js', true)]); } catch (e) { console.error('STYLE ' + i, e); } }));
   const enter = id => { if (live === id) return; if (live) Object.assign(CT[live].k, K.ctxSave()); live = id; const c = CT[id]; K.ctxLoad(c.k); STY = c.sty; if (c.mat) Object.assign(MAT, c.mat); else Object.assign(MAT, MAT0); };
@@ -6583,7 +6583,7 @@ def('10 · Đông Dương mới', 'cuốn vòm, cửa lá sách', '<b>Ba nhịp 
   document.querySelectorAll('[data-view], #lyr .zn button').forEach(b => b.addEventListener('click', () => { if (on && !b.dataset.wk) exit(); }, true));
   window.__walk = enter; window.__walkExit = exit; window.__spots = SPOTS;
   // tab Nội thất: chọn kiểu cả nhà hoặc trộn theo từng phòng (tải lại trang, giữ nguyên phòng đang đứng)
-  { const el = document.querySelector('#lyr .sty'), load = document.getElementById('styLoad'), V = '?v=2612260223', by = id => STYLES.find(o => o.id === id) || STYLES[0], S0 = by(PICK.main), nMix = Object.keys(PICK.mix).length;
+  { const el = document.querySelector('#lyr .sty'), load = document.getElementById('styLoad'), V = '?v=2612262343', by = id => STYLES.find(o => o.id === id) || STYLES[0], S0 = by(PICK.main), nMix = Object.keys(PICK.mix).length;
     const RL = { '01': 'Khu xe', '02': 'Phòng khách', '03': 'Bếp', '04': 'Cầu thang', '05': 'Phòng ngủ 1', '06': 'WC tầng 2', '07': 'Phòng ngủ 2', '08': 'Ban công', '09': 'Phòng làm việc', '10': 'WC, giặt T3', '11': 'Phòng ngủ 3', '12': 'Sân thượng' };
     const go = id => { const i = SPOTS.findIndex(o => o[5] === id); if (i >= 0) enter(i); };
     let mode = sessionStorage.getItem('styMode') || (nMix ? 'room' : 'all'), room = sessionStorage.getItem('styRoom') || '02', grp = sessionStorage.getItem('styGrp') || '';
