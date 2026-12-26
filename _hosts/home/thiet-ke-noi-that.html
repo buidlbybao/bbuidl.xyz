@@ -45,6 +45,7 @@
   @media (max-width:900px) { body.noaside { grid-template-rows:100vh !important; height:100vh !important; overflow:hidden !important; } }
   #lyr .walk .row b { width:48px; font-size:11px; color:#666; }
   #lyr .walk button { margin:1px; }
+  .ltag { display:flex; align-items:center; gap:4px; font-size:11.5px; line-height:1; color:#fff; white-space:nowrap; pointer-events:none; } .ltag i { flex:none; width:12px; height:12px; margin-left:-6px; border-radius:50%; background:#f0a32a; border:2px solid #fff; box-shadow:0 0 0 1px rgba(0,0,0,.55); } .ltag.sp i { background:#d9733f; border-radius:3px; } .ltag b { font-weight:600; background:rgba(24,22,20,.8); border-radius:4px; padding:3px 5px; } .ltag.mini b { display:none; } .ltag.mini i { width:8px; height:8px; margin-left:-4px; border-width:1px; }
   #walkBar { position:absolute; left:50%; bottom:max(14px, env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:5; display:none; background:rgba(20,20,20,.86); color:#fff; border-radius:9px; padding:6px 10px; font-size:12.5px; align-items:center; gap:8px; white-space:nowrap; }
   #walkBar button { font-size:12px; padding:3px 9px; border-radius:6px; }
   body.walking #walkBar { display:flex; }
@@ -193,7 +194,7 @@
       <div class="mat"><span>Tay vịn</span><button data-k="rail" data-v="walnut" class="on">Óc chó</button><button data-k="rail" data-v="oak">Sồi sáng</button></div>
       </div>
       <div class="pane" data-pane="sun">
-      <div data-lightbox hidden><h4>Đèn</h4><div class="btns"><button data-cone aria-pressed="false">Hiện góc chiếu từng đèn</button></div><div style="font-size:12.5px;color:#666;margin-top:4px">Nón sáng đi từ đèn tới đúng chỗ rọi vào. Đứng trong phòng bấm Sáng, Dịu, Đọc, Đêm để đổi nhóm đèn. <a href="/chieu-sang#goc">Bảng góc chiếu</a></div></div>
+      <div data-lightbox hidden><h4>Đèn</h4><div class="btns"><button data-tag aria-pressed="true" hidden>Hiện vị trí, loại đèn</button><button data-cone aria-pressed="false">Hiện góc chiếu từng đèn</button></div><div style="font-size:12.5px;color:#666;margin-top:4px">Nón sáng đi từ đèn tới đúng chỗ rọi vào. Đứng trong phòng bấm Sáng, Dịu, Đọc, Đêm để đổi nhóm đèn. <a href="/chieu-sang#goc">Bảng góc chiếu</a></div></div>
       <h4>Nắng · mặt tiền hướng Tây Bắc (TP.HCM)</h4>
       <div class="sun">
         <div class="btns"><button data-day="80">21/3</button><button data-day="172">21/6 (hè)</button><button data-day="266">23/9</button><button data-day="355">21/12 (đông)</button><button data-day="today">Hôm nay</button></div>
@@ -205,7 +206,7 @@
       </div>
     </div></div>
   <button id="asideTog">Thông tin ▸</button>
-  <div id="walkBar"><button data-wstep="-1" aria-label="Góc trước">‹</button><span data-wn></span><button data-wstep="1" aria-label="Góc sau">›</button><button data-wmat>Vật liệu</button><button data-wnight>Buổi tối</button><span class="wsc" data-wsc hidden role="group" aria-label="Cảnh đèn"><button data-sc="tat">Tắt</button><button data-sc="sang">Sáng</button><button data-sc="toi">Dịu</button><button data-sc="dem">Đêm</button></span><button data-cone hidden aria-pressed="false">Góc chiếu</button><button data-wx>✕ Thoát</button></div>
+  <div id="walkBar"><button data-wstep="-1" aria-label="Góc trước">‹</button><span data-wn></span><button data-wstep="1" aria-label="Góc sau">›</button><button data-wmat>Vật liệu</button><button data-wnight>Buổi tối</button><span class="wsc" data-wsc hidden role="group" aria-label="Cảnh đèn"><button data-sc="tat">Tắt</button><button data-sc="sang">Sáng</button><button data-sc="toi">Dịu</button><button data-sc="dem">Đêm</button></span><button data-tag aria-pressed="true" hidden>Vị trí đèn</button><button data-cone hidden aria-pressed="false">Góc chiếu</button><button data-wx>✕ Thoát</button></div>
   <div id="fchip"><span data-ft></span><button data-fx aria-label="Bỏ lọc">✕</button></div>
   <div id="styLoad">Đang dựng kiểu nội thất…</div>
   <div id="matCard"></div>
@@ -1460,8 +1461,9 @@ cur = G[3];
   LAYER = 'cua'; box(11070, 11930, 230, 270, F + 5, LV[3] + 2190, MAT.walnutV);   // cánh cửa mở 90°
 }
 // ================================================================ BỘ DỰNG PHÒNG (K): vật liệu chung, hình khối, đèn, hồ sơ hoàn thiện (23/12/2026)
-const K = { VIEWS: [], SPECS: [], LIGHTS: [], FX: [], SPOTS: [], BEAMS: [], cone: false, scene: 'sang', id: '' };   // FX: đèn có cảnh sáng (kiểu có bảng đèn riêng), s = { sang, toi, dem }
+const K = { VIEWS: [], SPECS: [], LIGHTS: [], FX: [], SPOTS: [], BEAMS: [], TAGS: [], tag: true, cone: false, scene: 'sang', id: '' };   // FX: đèn có cảnh sáng (kiểu có bảng đèn riêng), s = { sang, toi, dem }
 K.beamLabel = (o, tx, col) => { const e = document.createElement('div'); e.className = 'blab'; e.style.borderColor = col; e.innerHTML = '<b></b><br>'; e.firstChild.textContent = o.id; e.append(tx); const l = new CSS2DObject(e); l.center.set(0.5, 0); return l; };
+K.lampTag = (tx, sp) => { const e = document.createElement('div'); e.className = 'ltag' + (sp ? ' sp' : ''); e.innerHTML = '<i></i><b></b>'; e.lastChild.textContent = tx; const l = new CSS2DObject(e); l.center.set(0, 0.5); return l; };   // nhãn vị trí, loại đèn (27/12/2026)
 K.setScene = k => { K.scene = k; for (const o of K.FX) o.set(k === 'tat' ? 0 : o.s[k] || 0); };
 {
   let seed = 7; const r01 = () => (seed = seed * 16807 % 2147483647) / 2147483647;
@@ -1898,7 +1900,7 @@ const PICK = (() => { const q = new URLSearchParams(location.search), ok = v => 
   const m = ok(main) ? main : '00'; return { main: m, mix: Object.fromEntries(Object.entries(mix).filter(([z, v]) => ZN.includes(z) && ok(v) && v !== m)) }; })();
 const styOf = z => PICK.mix[z] || PICK.main;
 { const MAT0 = { ...MAT }, fresh = K.ctxSave(), CT = {}; let live = null;
-  const get = async (u, need) => { for (let t = 0; ; t++) { try { const r = await fetch(u + '?v=2612270206' + (t ? '&t=' + t : '')); if (r.ok) return await r.text(); if (r.status === 404 && !need) return null; throw new Error(u + ' HTTP ' + r.status); } catch (e) { if (t >= 3) throw e; await new Promise(q => setTimeout(q, 500 * (t + 1))); } } };
+  const get = async (u, need) => { for (let t = 0; ; t++) { try { const r = await fetch(u + '?v=2612270216' + (t ? '&t=' + t : '')); if (r.ok) return await r.text(); if (r.status === 404 && !need) return null; throw new Error(u + ' HTTP ' + r.status); } catch (e) { if (t >= 3) throw e; await new Promise(q => setTimeout(q, 500 * (t + 1))); } } };
   const ids = [...new Set([PICK.main, ...ZN.map(styOf)])], src = {};
   await Promise.all(ids.filter(i => i !== '00').map(async i => { try { src[i] = await Promise.all([get('styles/s' + i + '.js', true), get('styles/s' + i + 'a.js', true), get('styles/s' + i + 'b.js', true)]); } catch (e) { console.error('STYLE ' + i, e); } }));
   const enter = id => { if (live === id) return; if (live) Object.assign(CT[live].k, K.ctxSave()); live = id; const c = CT[id]; K.ctxLoad(c.k); STY = c.sty; if (c.mat) Object.assign(MAT, c.mat); else Object.assign(MAT, MAT0); };
@@ -4763,7 +4765,9 @@ sun.shadow.bias = -0.0005; scene.add(sun, sun.target);
     const L = K.LIGHTS.filter(o => !w || fl(o.p[2]) === f).map(o => [Math.hypot(o.p[0] - v.x, o.p[1] - v.z, (o.p[2] - v.y) * 1.4), o]).filter(a => lv(a[1]) > 0.004).sort((a, b) => a[0] - b[0]);
     pool.forEach((l, i) => { const o = L[i]?.[1]; if (!o) { l.intensity = 0; return; } if (l.userData.o !== o) { l.userData.o = o; l.position.copy(V3(o.p)); l.color.set(o.color); l.distance = o.d; } l.intensity = lv(o); });
     if (spots.length) { const Q = K.SPOTS.filter(o => !w || fl(o.p[2]) === f).map(o => [Math.hypot(o.p[0] + o.u[0] * 1200 - v.x, o.p[1] + o.u[1] * 1200 - v.z, (o.p[2] - v.y) * (w ? 0.3 : 1.4)), o]).filter(a => lv(a[1]) > 0.004).sort((a, b) => a[0] - b[0]); spots.forEach((l, i) => { const o = Q[i]?.[1]; if (!o) { l.intensity = 0; return; } if (l.userData.o !== o) { l.userData.o = o; l.position.copy(V3(o.p)); l.target.position.copy(V3(o.p.map((c, k) => c + o.u[k] * 1000))); l.color.set(o.color); l.distance = o.d; l.angle = Math.min(1.2, o.beam * Math.PI / 360 * 1.5); l.penumbra = 0.75; } l.intensity = lv(o); }); }
-    const cv = camera.position.clone().divide(scene.scale).divideScalar(S); for (const b of K.BEAMS) { const on = K.cone && K.scene !== 'tat' && (b.s[K.scene] || 0) > 0 && (!w || b.st === f && (b.room === K.room || Math.hypot(b.p[0] - v.x, b.p[1] - v.z) < 1300)); b.gr.visible = on; if (b.me) { b.me.material.opacity = w ? 1 : 0.35; const q = [cv.x - b.p[0], cv.z - b.p[1], cv.y - b.p[2]], n = Math.hypot(...q) || 1; b.me.visible = (q[0] * b.u[0] + q[1] * b.u[1] + q[2] * b.u[2]) / n < b.cos - 0.02; } if (b.lab) b.lab.visible = on && (w || b.st === f && !!b.me); } };
+    const cv = camera.position.clone().divide(scene.scale).divideScalar(S); for (const b of K.BEAMS) { const on = K.cone && K.scene !== 'tat' && (b.s[K.scene] || 0) > 0 && (!w || b.st === f && (b.room === K.room || Math.hypot(b.p[0] - v.x, b.p[1] - v.z) < 1300)); b.gr.visible = on; if (b.me) { b.me.material.opacity = w ? 1 : 0.35; const q = [cv.x - b.p[0], cv.z - b.p[1], cv.y - b.p[2]], n = Math.hypot(...q) || 1; b.me.visible = (q[0] * b.u[0] + q[1] * b.u[1] + q[2] * b.u[2]) / n < b.cos - 0.02; } if (b.lab) b.lab.visible = on && (w || b.st === f && !!b.me); }
+    for (const g of K.TAGS) { g.l.visible = K.tag && !K.cone && (!w || g.st === f && (g.room === K.room || Math.hypot(g.p[0] - v.x, g.p[1] - v.z) < 1300)); g.l.element.classList.toggle('mini', !w); } };
+  window.__tag = on => { K.tag = on ?? !K.tag; document.querySelectorAll('[data-tag]').forEach(b => { b.classList.toggle('on', K.tag); b.setAttribute('aria-pressed', K.tag); }); window.__lightTick(true); }; document.querySelectorAll('[data-tag]').forEach(b => { b.hidden = !K.TAGS.length; b.onclick = () => { if (K.cone) { window.__cone(false); window.__tag(true); } else window.__tag(); }; }); if (K.TAGS.length) window.__tag(true);
   window.__cone = on => { K.cone = on ?? !K.cone; document.querySelectorAll('[data-cone]').forEach(b => { b.classList.toggle('on', K.cone); b.setAttribute('aria-pressed', K.cone); }); window.__lightTick(true); }; document.querySelectorAll('[data-cone]').forEach(b => { b.hidden = !K.BEAMS.length; b.onclick = () => window.__cone(); }); document.querySelectorAll('[data-lightbox]').forEach(e => { e.hidden = !K.BEAMS.length; }); if (/[?&]goc=1/.test(location.search)) window.__cone(true);
 }
 // ---------------------------------------------------------------- MÔ PHỎNG NẮNG (22/12/2026)
@@ -6579,7 +6583,7 @@ def('10 · Đông Dương mới', 'cuốn vòm, cửa lá sách', '<b>Ba nhịp 
   document.querySelectorAll('[data-view], #lyr .zn button').forEach(b => b.addEventListener('click', () => { if (on && !b.dataset.wk) exit(); }, true));
   window.__walk = enter; window.__walkExit = exit; window.__spots = SPOTS;
   // tab Nội thất: chọn kiểu cả nhà hoặc trộn theo từng phòng (tải lại trang, giữ nguyên phòng đang đứng)
-  { const el = document.querySelector('#lyr .sty'), load = document.getElementById('styLoad'), V = '?v=2612270206', by = id => STYLES.find(o => o.id === id) || STYLES[0], S0 = by(PICK.main), nMix = Object.keys(PICK.mix).length;
+  { const el = document.querySelector('#lyr .sty'), load = document.getElementById('styLoad'), V = '?v=2612270216', by = id => STYLES.find(o => o.id === id) || STYLES[0], S0 = by(PICK.main), nMix = Object.keys(PICK.mix).length;
     const RL = { '01': 'Khu xe', '02': 'Phòng khách', '03': 'Bếp', '04': 'Cầu thang', '05': 'Phòng ngủ 1', '06': 'WC tầng 2', '07': 'Phòng ngủ 2', '08': 'Ban công', '09': 'Phòng làm việc', '10': 'WC, giặt T3', '11': 'Phòng ngủ 3', '12': 'Sân thượng' };
     const go = id => { const i = SPOTS.findIndex(o => o[5] === id); if (i >= 0) enter(i); };
     let mode = sessionStorage.getItem('styMode') || (nMix ? 'room' : 'all'), room = sessionStorage.getItem('styRoom') || '02', grp = sessionStorage.getItem('styGrp') || '';
