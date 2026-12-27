@@ -1587,7 +1587,7 @@ K.setScene = k => { K.scene = k; for (const o of K.FX) o.set(k === 'tat' ? 0 : o
   K.relight = (r, st, x0, x1, y0, y1, h0, h1) => { const n = K.wipe(st, x0, x1, y0, y1, ['den'], h0, h1); for (let i = LREC.length - 1; i >= 0; i--) if (LREC[i].r === r && !['sw', 'sw2'].includes(LREC[i].t)) LREC.splice(i, 1); RC[r].den = 0; return n; };
   K.rec = (r, t, o) => { if (t === 'read') { (window.__read ||= []).push([K.id, r, o.f, o.c, o.a, o.h]); return; } tally(r, 'den'); LREC.push({ r, t, ...o }); };   // ghi một đèn đặc biệt vào bảng mã: t = 'pendant' | 'floor' | 'table' | 'strip' | 'spot' | 'wall' …, o = { x, y, txt }
   // ---- góc đứng xem (mắt 1 550) và hồ sơ hoàn thiện
-  K.view = (st, name, x, y, to) => K.VIEWS.push({ id: K.id, st, name, x, y, to });          // to = [x, y, cao so sàn?]
+  K.view = (st, name, x, y, to, eye) => K.VIEWS.push({ id: K.id, st, name, x, y, to, eye });          // to = [x, y, cao so sàn?]
   K.spec = o => { if (K.mapOn && K.sty) o = { ...o, palette: o.palette.map(p => { const h = K.map[p[1].toLowerCase()]; return h ? [K.names?.[h.toLowerCase()] || p[0], h, p[2]] : p; }), note: `<b>Kiểu ${K.sty.name}:</b> phòng này giữ bố cục và đồ của bản Gốc, đổi màu và vật liệu theo bảng màu ở trên; tên màu trong bảng dưới là của bản Gốc.<br>` + (o.note || '') }; K.SPECS.push({ id: K.id, ...o }); };
 }
 
@@ -1902,7 +1902,7 @@ const PICK = (() => { const q = new URLSearchParams(location.search), ok = v => 
   const m = ok(main) ? main : '00'; return { main: m, mix: Object.fromEntries(Object.entries(mix).filter(([z, v]) => ZN.includes(z) && ok(v) && v !== m)) }; })();
 const styOf = z => PICK.mix[z] || PICK.main;
 { const MAT0 = { ...MAT }, fresh = K.ctxSave(), CT = {}; let live = null;
-  const get = async (u, need) => { for (let t = 0; ; t++) { try { const r = await fetch(u + '?v=2612280033' + (t ? '&t=' + t : '')); if (r.ok) return await r.text(); if (r.status === 404 && !need) return null; throw new Error(u + ' HTTP ' + r.status); } catch (e) { if (t >= 3) throw e; await new Promise(q => setTimeout(q, 500 * (t + 1))); } } };
+  const get = async (u, need) => { for (let t = 0; ; t++) { try { const r = await fetch(u + '?v=2612280039' + (t ? '&t=' + t : '')); if (r.ok) return await r.text(); if (r.status === 404 && !need) return null; throw new Error(u + ' HTTP ' + r.status); } catch (e) { if (t >= 3) throw e; await new Promise(q => setTimeout(q, 500 * (t + 1))); } } };
   const ids = [...new Set([PICK.main, ...ZN.map(styOf)])], src = {};
   await Promise.all(ids.filter(i => i !== '00').map(async i => { try { src[i] = await Promise.all([get('styles/s' + i + '.js', true), get('styles/s' + i + 'a.js', true), get('styles/s' + i + 'b.js', true)]); } catch (e) { console.error('STYLE ' + i, e); } }));
   const enter = id => { if (live === id) return; if (live) Object.assign(CT[live].k, K.ctxSave()); live = id; const c = CT[id]; K.ctxLoad(c.k); STY = c.sty; if (c.mat) Object.assign(MAT, c.mat); else Object.assign(MAT, MAT0); };
@@ -6540,7 +6540,7 @@ def('10 · Đông Dương mới', 'cuốn vòm, cửa lá sách', '<b>Ba nhịp 
     [3, 'Ban công', 1700, 2000, [2600, 2000]], [3, 'Phòng làm việc', 4900, 1100, [2600, 2600]], [3, 'Sảnh', 6000, 1500, [8500, 600]], [3, 'Phòng ngủ 3', 12600, 1200, [11500, 3400]],
     [4, 'Sân thượng trước', 4500, 2000, [1000, 2000]], [4, 'Sân thượng sau', 12500, 2000, [13900, 2000]],
   ];
-  const SPOTS = K.VIEWS.length ? K.VIEWS.map(v => [v.st, v.name, v.x, v.y, v.to, v.id]) : OLD;
+  const SPOTS = K.VIEWS.length ? K.VIEWS.map(v => [v.st, v.name, v.x, v.y, v.to, v.id, v.eye]) : OLD;
   const FL = { 1: 'Tầng 1', 2: 'Tầng 2', 3: 'Tầng 3', 4: 'Tum' };
   const box = document.querySelector('#lyr .walk'); let html = '';
   // gom góc nhìn theo phòng: bấm tên phòng = góc đầu tiên, ‹ › để đổi góc
@@ -6555,12 +6555,12 @@ def('10 · Đông Dương mới', 'cuốn vòm, cửa lá sách', '<b>Ba nhịp 
   const W = v => V3(v).multiply(scene.scale);
   const look = (pos, dir) => { camera.position.copy(pos); controls.target.copy(pos).add(dir.setLength(0.05)); controls.update(); };
   function enter(i) {
-    const [st, name, x, y, t] = SPOTS[i];
-    zf = (st === 4 ? LV[4] : LV[st]) + ST + EYE - fdrop(st, x);
+    const [st, name, x, y, t] = SPOTS[i], ey = SPOTS[i][6] ?? EYE;   // ey: tầm mắt riêng của góc nhìn (nằm giường)
+    zf = (st === 4 ? LV[4] : LV[st]) + ST + ey - fdrop(st, x);
     const first = !on; if (!on) { on = true; document.body.classList.add('walking'); camera.fov = 66; camera.updateProjectionMatrix();
       Object.assign(controls, { rotateSpeed: -0.35, enableZoom: false, enablePan: false, minDistance: 0, maxDistance: Infinity }); }
     wallA.forEach(m => m.visible = true); roof.visible = true;
-    const p = W([x, y, zf]); look(p, W([t[0], t[1], t[2] === undefined ? zf : zf - EYE + t[2]]).sub(p)); if (first) { xrPrev = localStorage.getItem('xray') !== '0'; window.__xray?.(false); window.__sunApply?.(); } window.__walkRoom?.(SPOTS[i][5]);
+    const p = W([x, y, zf]); look(p, W([t[0], t[1], t[2] === undefined ? zf : zf - ey + t[2]]).sub(p)); if (first) { xrPrev = localStorage.getItem('xray') !== '0'; window.__xray?.(false); window.__sunApply?.(); } window.__walkRoom?.(SPOTS[i][5]);
     const g = GR.find(q => q.v.includes(i)), k = g.v.indexOf(i); now = i; wn.innerHTML = `<b>${g.n}</b><br><small>${FL[st]} · ${name} (${k + 1}/${g.v.length})</small>`; bar.querySelectorAll('[data-wstep]').forEach(b => b.style.display = g.v.length > 1 ? '' : 'none');
     box.querySelectorAll('[data-wk]').forEach(b => b.classList.toggle('on', +b.dataset.wk === g.v[0]));
   }
@@ -6589,7 +6589,7 @@ def('10 · Đông Dương mới', 'cuốn vòm, cửa lá sách', '<b>Ba nhịp 
   document.querySelectorAll('[data-view], #lyr .zn button').forEach(b => b.addEventListener('click', () => { if (on && !b.dataset.wk) exit(); }, true));
   window.__walk = enter; window.__walkExit = exit; window.__spots = SPOTS;
   // tab Nội thất: chọn kiểu cả nhà hoặc trộn theo từng phòng (tải lại trang, giữ nguyên phòng đang đứng)
-  { const el = document.querySelector('#lyr .sty'), load = document.getElementById('styLoad'), V = '?v=2612280033', by = id => STYLES.find(o => o.id === id) || STYLES[0], S0 = by(PICK.main), nMix = Object.keys(PICK.mix).length;
+  { const el = document.querySelector('#lyr .sty'), load = document.getElementById('styLoad'), V = '?v=2612280039', by = id => STYLES.find(o => o.id === id) || STYLES[0], S0 = by(PICK.main), nMix = Object.keys(PICK.mix).length;
     const RL = { '01': 'Khu xe', '02': 'Phòng khách', '03': 'Bếp', '04': 'Cầu thang', '05': 'Phòng ngủ 1', '06': 'WC tầng 2', '07': 'Phòng ngủ 2', '08': 'Ban công', '09': 'Phòng làm việc', '10': 'WC, giặt T3', '11': 'Phòng ngủ 3', '12': 'Sân thượng' };
     const go = id => { const i = SPOTS.findIndex(o => o[5] === id); if (i >= 0) enter(i); };
     let mode = sessionStorage.getItem('styMode') || (nMix ? 'room' : 'all'), room = sessionStorage.getItem('styRoom') || '02', grp = sessionStorage.getItem('styGrp') || '';
