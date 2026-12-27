@@ -302,7 +302,7 @@
     <tr><td>Phía bếp (cả 3 tầng)</td><td><span class="sw" style="background:#ebe6de"></span><b>Tường gạch 100 xây trên mép ngoài vế 3 và CN2</b> (lòng thang còn 800). Cả 3 tầng làm giống nhau: chân tường chạy theo CN2 và vế 3, đầu tường kín lên đáy sàn tầng 2, giữa dầm T-1 và cột B5. Trát sơn trắng, không làm lan can. <b>Dưới gầm thang để trống</b> (riêng tầng 1 làm hệ tủ gầm thang: tủ lạnh dưới CN2, tủ kho dưới vế 3, xem mục Bếp tầng 1). Tầng 2, 3 và tum có lan can 1 000 dọc mép sàn phía bếp vì bên dưới là gầm thang trống.</td></tr>
     <tr><td>Tay vịn</td><td><span class="sw" style="background:#4a2f1f"></span><b>Gỗ óc chó</b> (hoặc gỗ tần bì nhuộm óc chó) 45 × 60, bo R10, phủ PU mờ, chạy liền qua chiếu nghỉ như ảnh. Nếu muốn hợp tông nội thất gỗ sáng thì chuyển sang <span class="sw" style="background:#b98b5e"></span>sồi.</td></tr>
     <tr><td>Hông + bụng thang</td><td>Trát phẳng, sơn trắng ngà. Hông bản thang chạy chỉ đen 10 dọc mép dưới cho khớp màu lan can.</td></tr>
-    <tr><td>Trần</td><td><span class="sw" style="background:#f7f5f1"></span><b>Trần thạch cao</b> khung xương chìm, hạ <b>500</b> tính từ mặt dưới sàn bê tông xuống (chủ nhà chốt 26/12/2026; sàn dày 120 nên đáy trần cách mặt sàn trên 620) để che dầm T-1, D-1, D-2 và chừa chỗ ống, điều hoà. Quanh lỗ thang bo viền thạch cao thẳng đứng xuống tới mặt trần. Đáy trần: tầng 1 +3,610, tầng 2 +7,010, tầng 3 +10,410. Thông thủy từ sàn hoàn thiện: phòng khách, bếp khoảng 3,16 m; khu xe khoảng 3,61 m; tầng 2 và 3 khoảng 2,76 m.</td></tr>
+    <tr><td>Trần</td><td><span class="sw" style="background:#f7f5f1"></span><b>Trần thạch cao</b> khung xương chìm, hạ <b>500</b> tính từ mặt dưới sàn bê tông xuống (chủ nhà chốt 26/12/2026; sàn dày 120 nên đáy trần cách mặt sàn trên 620) để che dầm T-1, D-1, D-2 và chừa chỗ ống, điều hoà. Quanh lỗ thang bo viền thạch cao thẳng đứng xuống tới mặt trần. Đáy trần: tầng 1 +3,610, tầng 2 +7,010, tầng 3 +10,410. Thông thủy từ sàn hoàn thiện: phòng khách, bếp khoảng 3,16 m; khu xe khoảng 3,61 m; tầng 2 và 3 khoảng 2,76 m. <b>Riêng kiểu 05 "Sang trọng tối" (chủ nhà chốt 28/12/2026): mọi phòng tầng 2, 3 trần cao 2 850</b>, hạ 410 dưới mặt dưới sàn bê tông, đáy trần +7,100 và +10,500.</td></tr>
     <tr><td>Tường</td><td><b>Tầng 1:</b> mặt trước (phía phòng khách) tường dưới vế 1 + CN1; mặt sau (phía bếp) tường trên vế 3 + CN2. <b>Tầng 2, 3, tum:</b> mặt trước và mặt sau tường gạch 100 kín từ sàn lên trần. Tường bao trục A và trục B xây kín. Mô hình chỉ dựng đoạn từ trục 3 tới trục 6 quanh thang.</td></tr>
     <tr><td>Đèn</td><td>Đèn hắt chân bậc âm tường trục B (2 700 K) mỗi 2 bậc. Có thể dùng thêm 1 dải LED dưới mũi đá chiếu nghỉ.</td></tr>
   </table>
@@ -543,7 +543,9 @@ const LV = { 1: -50, 2: 3750, 3: 7150, 4: 10550 }, TUM = 13950;   // số mô h�
 const GD = 450, SWD = 600, XG = 5300;
 // 26/12/2026 (chủ nhà): trần thạch cao hạ 500 tính từ MẶT DƯỚI sàn bê tông (sàn dày 120) → đáy trần = mặt sàn kết cấu trên − CD;
 // cửa chính khu xe ↔ phòng khách cao DOOR1 = 2 800 so nền phòng khách (rộng lọt lòng 2 970)
-const CD = 620, DOOR1 = 2800;
+// 28/12/2026 02:09 (chủ nhà, kiểu 05): trần mọi phòng tầng 2, 3 cao 2 850 → hạ 410 dưới đáy sàn (CD 530); tầng 1 và các kiểu khác giữ 500
+const S05 = /^05$/.test(new URLSearchParams(location.search).get('style') ?? (() => { try { return localStorage.getItem('style'); } catch (e) { return ''; } })() ?? '');
+const CDS = st => S05 && (st === 2 || st === 3) ? 530 : 620, CD = 620, DOOR1 = 2800;
 const fdrop = (st, x) => st === 1 && x < XG ? GD : 0;   // độ hạ nền tại điểm x của tầng 1
 const LV_ = LV;   // sàn mái
 const T = 250, W = 900, TS = 100, ST = 20;          // mặt bậc, bề rộng vế, bản thang, đá
@@ -810,7 +812,7 @@ for (const st of [1, 2, 3]) {
   LAYER = 'san'; slabHoles([1000, 13920, 0, 4020], opens, z1, z1 + ST, MAT.tile);
   LAYER = 'tran';
   // trần thạch cao hạ 500 dưới đáy sàn bê tông (chủ nhà 26/12/2026) che dầm, viền thạch cao quanh lỗ thang
-  const zc = z1 - CD + 10;
+  const zc = z1 - CDS(st) + 10;
   slabHoles([1000, 13920, 100, 3920], opens, zc - 10, zc, MAT.gyp);
   box(xA, xE, yS - 10, yS, zc - 10, z1 - 120, MAT.gyp, { cast: false });
   box(xA - 10, xA, yS, 3920, zc - 10, z1 - 120, MAT.gyp, { cast: false });
@@ -1323,7 +1325,7 @@ Object.assign(MAT, {
   t2Mirror: new THREE.MeshStandardMaterial({ color: '#cfd8db', roughness: 0.12, metalness: 0.6 }),
 });
 {
-  const F = LV[2] + ST, CL = LV[3] - CD, nc = { cast: false };   // sàn hoàn thiện +3 770, đáy trần +6 530
+  const F = LV[2] + ST, CL = LV[3] - CDS(2), nc = { cast: false };   // sàn hoàn thiện +3 770, đáy trần +6 530
   const cyl = (x, y, z0, z1, r, mat, opt) => { const m = add(new THREE.CylinderGeometry(r * S, r * S, (z1 - z0) * S, 24), mat, opt); m.position.copy(V3([x, y, (z0 + z1) / 2])); return m; };
   const ell = (x, y, rx, ry, z0, z1, mat, opt) => { const m = add(new THREE.CylinderGeometry(S, S, (z1 - z0) * S, 32), mat, opt); m.scale.set(rx, 1, ry); m.position.copy(V3([x, y, (z0 + z1) / 2])); return m; };
   // giường: bệ lùi, khung óc chó cao 300, nệm 220, đầu giường bọc vải dày 80 cao 1 050 tựa tường tại y1
@@ -1420,7 +1422,7 @@ Object.assign(MAT, {
 LAYER = 'tang3';
 cur = G[3];
 {
-  const F = LV[3] + ST, CL = LV[4] - CD, nc = { cast: false };
+  const F = LV[3] + ST, CL = LV[4] - CDS(3), nc = { cast: false };
   // giường: bệ lùi, khung óc chó cao 300, nệm 220, đầu giường bọc vải dày 80 cao 1 050 tựa tường tại y1
   const bed = (x0, x1, y0, y1) => {
     box(x0 + 60, x1 - 60, y0 + 60, y1 - 80, F, F + 120, MAT.walnutIn);
@@ -1559,7 +1561,7 @@ K.setScene = k => { K.scene = k; for (const o of K.FX) o.set(k === 'tat' ? 0 : o
     for (const o of keep) { o.updateMatrixWorld(true); const mt = o.matrixWorld.clone(); o.removeFromParent(); mt.decompose(o.position, o.quaternion, o.scale); o.userData.item = id; o.userData.name = name; cur.add(o); out.push(o); } return out; };
   K.on = (layer, f) => withL(layer, f)();
   // ---- HOÀN THIỆN BỀ MẶT
-  K.fd = 0; const F0 = st => (st === 4 ? LV[4] : LV[st]) + ST - (st === 1 ? K.fd : 0); K.F = F0; K.GD = GD; K.SWD = SWD; K.CL = st => st < 4 ? LV[st + 1] - CD : TUM - 120; K.DH = DOOR1;   // sàn hoàn thiện · đáy trần
+  K.fd = 0; const F0 = st => (st === 4 ? LV[4] : LV[st]) + ST - (st === 1 ? K.fd : 0); K.F = F0; K.GD = GD; K.SWD = SWD; K.CL = st => st < 4 ? LV[st + 1] - CDS(st) : TUM - 120; K.DH = DOOR1;   // sàn hoàn thiện · đáy trần
   // sàn: phủ 3 mm trên lớp lát chung
   K.floor = (st, x0, x1, y0, y1, mat, t = 3) => K.on('san', () => K.box(x0, x1, y0, y1, F0(st), F0(st) + t, mat, { cast: false }));
   // da tường (sơn, gạch, ốp mỏng): f 'x' mặt tại x = c, a là y; f 'y' mặt tại y = c, a là x; d = ±1 hướng vào phòng; h0, h1 tính từ sàn hoàn thiện; holes [[a0, a1, h0, h1]…]
@@ -1627,7 +1629,7 @@ const tally = (r, k, n = 1) => { RC[r][k === 'sw2' ? 'sw' : k] += n; };
 const LREC = [];   // bản ghi đèn, công tắc để lập bảng mã (21/12/2026)
 {
   const nc = { cast: false };
-  const CLz = (st) => st < 4 ? LV[st + 1] - CD : TUM - 120;    // đáy trần thạch cao (tum: đáy sàn mái)
+  const CLz = (st) => st < 4 ? LV[st + 1] - CDS(st) : TUM - 120;    // đáy trần thạch cao (tum: đáy sàn mái)
   const setG = (st) => { cur = G[Math.min(st, 3)]; };
   const cyl2 = (x, y, z0, z1, r, mat) => { const m = add(new THREE.CylinderGeometry(r * S, r * S, (z1 - z0) * S, 20), mat, nc); m.position.copy(V3([x, y, (z0 + z1) / 2])); return m; };
   // vật trên mặt tường: f 'x' = mặt tường tại x = c (pháp tuyến ±x, d = ±1 hướng vào phòng), a = toạ độ y; f 'y' = mặt tại y = c, a = toạ độ x
@@ -1902,7 +1904,7 @@ const PICK = (() => { const q = new URLSearchParams(location.search), ok = v => 
   const m = ok(main) ? main : '00'; return { main: m, mix: Object.fromEntries(Object.entries(mix).filter(([z, v]) => ZN.includes(z) && ok(v) && v !== m)) }; })();
 const styOf = z => PICK.mix[z] || PICK.main;
 { const MAT0 = { ...MAT }, fresh = K.ctxSave(), CT = {}; let live = null;
-  const get = async (u, need) => { for (let t = 0; ; t++) { try { const r = await fetch(u + '?v=2612280142' + (t ? '&t=' + t : '')); if (r.ok) return await r.text(); if (r.status === 404 && !need) return null; throw new Error(u + ' HTTP ' + r.status); } catch (e) { if (t >= 3) throw e; await new Promise(q => setTimeout(q, 500 * (t + 1))); } } };
+  const get = async (u, need) => { for (let t = 0; ; t++) { try { const r = await fetch(u + '?v=2612280211' + (t ? '&t=' + t : '')); if (r.ok) return await r.text(); if (r.status === 404 && !need) return null; throw new Error(u + ' HTTP ' + r.status); } catch (e) { if (t >= 3) throw e; await new Promise(q => setTimeout(q, 500 * (t + 1))); } } };
   const ids = [...new Set([PICK.main, ...ZN.map(styOf)])], src = {};
   await Promise.all(ids.filter(i => i !== '00').map(async i => { try { src[i] = await Promise.all([get('styles/s' + i + '.js', true), get('styles/s' + i + 'a.js', true), get('styles/s' + i + 'b.js', true)]); } catch (e) { console.error('STYLE ' + i, e); } }));
   const enter = id => { if (live === id) return; if (live) Object.assign(CT[live].k, K.ctxSave()); live = id; const c = CT[id]; K.ctxLoad(c.k); STY = c.sty; if (c.mat) Object.assign(MAT, c.mat); else Object.assign(MAT, MAT0); };
@@ -5160,7 +5162,7 @@ view.appendChild(dimR.domElement); window.__dimR = dimR; { const r = view.getBou
 // Toạ độ mm: x từ chỉ giới vào nhà, y từ trục A sang trục B, z cao độ.
 {
   const F2 = LV[2] + ST, F3 = LV[3] + ST, F4 = LV[4] + ST;          // sàn hoàn thiện 3 770, 7 170, 10 570
-  const C1 = LV[2] - CD, C2 = LV[3] - CD, C3 = LV[4] - CD;       // đáy trần thạch cao gara / ban công: 3 130, 6 530, 9 930
+  const C1 = LV[2] - CD, C2 = LV[3] - CDS(2), C3 = LV[4] - CDS(3);       // đáy trần thạch cao gara / ban công: 3 130, 6 530, 9 930
   const P2 = F2 + 1200, P3 = F3 + 900, PT = F4 + 1200;              // đỉnh tường lan can: 4 970, 8 070, 11 770
   let seed = 11; const r01 = () => (seed = (seed * 16807) % 2147483647) / 2147483647, R = (a, b) => a + r01() * (b - a);
   // ---------------- texture vẽ bằng canvas, UV theo mm (repeat = 1 / kích thước ô mẫu)
@@ -5368,7 +5370,7 @@ view.appendChild(dimR.domElement); window.__dimR = dimR; { const r = view.getBou
   const restore = () => { ORIG.forEach((m, mesh) => { mesh.material = m; }); ORIG.clear(); };
   const applyOv = o => o.ov.forEach(([list, mat]) => list.forEach(m => { if (!ORIG.has(m)) ORIG.set(m, m.material); m.material = mat; }));
   // ốp trần ban công (và trần gara phần dưới ban công) bằng ván gỗ; đèn âm trần hạ theo
-  const soffit = (mat, sts = [1, 2, 3]) => { for (const st of sts) { const c = LV[st + 1] - CD;
+  const soffit = (mat, sts = [1, 2, 3]) => { for (const st of sts) { const c = LV[st + 1] - CDS(st);
     TB(1000, 2400, 100, 3920, c - 14, c, mat, { cast: false });
     for (const o of LAMPS) { const x = o.position.x / S, y = o.position.z / S, z = o.position.y / S;
       if (x > 1000 && x < 2400 && y > 100 && y < 3920 && z > c - 60 && z < c + 1) { const m = o.clone(); m.position.y -= 14 * S; cur.add(m); } } } };
@@ -5922,7 +5924,7 @@ def('7 · Rèm ngói cũ', 'ngói tái dùng, cánh xoay', '<b>Một tấm rèm 
     TB(1000, 1110, 100, 3920, LV[k], f + 880, LIME); TB(990, 1120, 100, 3920, f + 880, f + 900, STEEL);
     bar(1030, 1080, 100, 3920, f + 1188, f + 1200);
     for (let i = 1; i < 41; i++) { const y = 100 + 3820 * i / 41; bar(1051, 1059, y - 4, y + 4, f + 900, f + 1188); } }
-  for (const k of [2, 3, 4]) TB(988, 1000, 0, 4020, LV[k] - CD, LV[k] + ST, LIME);
+  for (const k of [2, 3, 4]) TB(988, 1000, 0, 4020, LV[k] - CDS(k - 1), LV[k] + ST, LIME);
 
   // ---- viên ngói ống: cung tròn dây cung W, cao H, dày T (đơn vị mm, đùn sâu D theo x)
   const tile = (W, H, T, D, part) => { const Ro = (W * W / 4 + H * H) / (2 * H), Ri = Ro - T, cv = H - Ro, a = Math.acos((Ro - H) / Ro), n = part ? 4 : 7;
@@ -6589,7 +6591,7 @@ def('10 · Đông Dương mới', 'cuốn vòm, cửa lá sách', '<b>Ba nhịp 
   document.querySelectorAll('[data-view], #lyr .zn button').forEach(b => b.addEventListener('click', () => { if (on && !b.dataset.wk) exit(); }, true));
   window.__walk = enter; window.__walkExit = exit; window.__spots = SPOTS;
   // tab Nội thất: chọn kiểu cả nhà hoặc trộn theo từng phòng (tải lại trang, giữ nguyên phòng đang đứng)
-  { const el = document.querySelector('#lyr .sty'), load = document.getElementById('styLoad'), V = '?v=2612280142', by = id => STYLES.find(o => o.id === id) || STYLES[0], S0 = by(PICK.main), nMix = Object.keys(PICK.mix).length;
+  { const el = document.querySelector('#lyr .sty'), load = document.getElementById('styLoad'), V = '?v=2612280211', by = id => STYLES.find(o => o.id === id) || STYLES[0], S0 = by(PICK.main), nMix = Object.keys(PICK.mix).length;
     const RL = { '01': 'Khu xe', '02': 'Phòng khách', '03': 'Bếp', '04': 'Cầu thang', '05': 'Phòng ngủ 1', '06': 'WC tầng 2', '07': 'Phòng ngủ 2', '08': 'Ban công', '09': 'Phòng làm việc', '10': 'WC, giặt T3', '11': 'Phòng ngủ 3', '12': 'Sân thượng' };
     const go = id => { const i = SPOTS.findIndex(o => o[5] === id); if (i >= 0) enter(i); };
     let mode = sessionStorage.getItem('styMode') || (nMix ? 'room' : 'all'), room = sessionStorage.getItem('styRoom') || '02', grp = sessionStorage.getItem('styGrp') || '';
